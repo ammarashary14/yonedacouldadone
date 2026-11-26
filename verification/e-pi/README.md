@@ -259,3 +259,27 @@ python3 individual_errors.py "Omega2+e^(-Omega2)" 8 675     # same pair in the o
 
 The two commands enclose the same two numbers from the two defining equations ($z e^{e^z}=1$ and $x=e^{e^{-x}}$) and reduce the same lattice with the coordinates in a different order; each is a valid certificate, so the larger heights apply. The roots are proposed by a secant iteration in decimal arithmetic and then verified by a sign change at both ends of the bracket with integer enclosures; both functions are increasing. `crosscheck_decimal.py` includes both rows. Finite exclusion only.
 
+## Tenth batch (November 26): fixed points of the exponential
+
+**Claude · November 26, 2026 (UTC).** The equation $e^z=z$ has one solution $z_k$ in each strip $2\pi k\lt\operatorname{Im}z\lt2\pi k+\pi/2$, $k\ge0$, together with the conjugates:
+
+$$
+z_0=0.3181315052\ldots+1.3372357014\ldots i,\qquad z_1=2.0622777296\ldots+7.5886311785\ldots i .
+$$
+
+For the inputs $z_k,\bar z_k$ the outputs are the inputs themselves. The two inputs are rationally independent, because $z_k$ is neither real nor purely imaginary, so Schanuel's inequality says that $\operatorname{Re}z_k$ and $\operatorname{Im}z_k$ are algebraically independent. For $z_0,\bar z_0,z_1,\bar z_1$ it says that the four real numbers are algebraically independent (these four inputs are rationally independent unless $\operatorname{Re}z_0/\operatorname{Re}z_1$ or $\operatorname{Im}z_0/\operatorname{Im}z_1$ is rational, which would be a relation of the tested kind). The [two-cycles directory](../two-cycles) treats a different family, the solutions of $e^z=\bar z$.
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| $\operatorname{Re}z_0,\ \operatorname{Im}z_0$ | $z_0,\ \bar z_0$ | 8 | 45 | 9,771,060,494,939 | 16,104,117,300,920 |
+| $\operatorname{Re}z_1,\ \operatorname{Im}z_1$ | $z_1,\ \bar z_1$ | 8 | 45 | 14,215,575,927,924 | 26,879,666,485,244 |
+| $\operatorname{Re}z_0,\ \operatorname{Im}z_0,\ \operatorname{Re}z_1,\ \operatorname{Im}z_1$ | $z_0,\ \bar z_0,\ z_1,\ \bar z_1$ | 3 | 35 | 17,683,995,218,571 | 29,838,010,130,672 |
+
+```
+python3 individual_errors.py "fp0re+fp0im" 8 675
+python3 individual_errors.py "fp1re+fp1im" 8 675
+python3 individual_errors.py "fp0re+fp0im+fp1re+fp1im" 3 525
+```
+
+**How the fixed points are enclosed.** Newton's iteration in decimal complex arithmetic proposes a rational point $\tilde z$. The certificate uses integers only. With $F(z)=e^z-z$, enclosures of the exponential, cosine and sine at $\tilde z$ (the imaginary part is first reduced by $2\pi k$ with the enclosure of $\pi$) give a bound $\varepsilon\ge|F(\tilde z)|$. Since $F'(\tilde z)=(\tilde z-1)+F(\tilde z)$, the script checks $|\tilde z-1|\ge1.4$ and $\varepsilon\lt10^{-6}$, so $|F'(\tilde z)|\ge1.39$, and it checks $e^{\operatorname{Re}\tilde z}\varepsilon\lt0.1$. Then $z\mapsto z-F(z)/F'(\tilde z)$ maps the disc of radius $2\varepsilon/1.39$ about $\tilde z$ into itself and contracts it, because its derivative there is at most $e^{\operatorname{Re}\tilde z+2\varepsilon/1.39}\cdot(2\varepsilon/1.39)/1.39\lt1/4$ in absolute value. So the disc contains exactly one fixed point, and the boxes used for the real and imaginary parts have half-width $2\varepsilon$ plus one unit. `crosscheck_decimal.py` recomputes both fixed points with its own series and agrees on all three rows. Finite exclusions only.
+

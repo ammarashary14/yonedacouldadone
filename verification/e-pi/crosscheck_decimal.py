@@ -45,6 +45,21 @@ def dcos(x, prec):
     return total
 
 
+def fixed_point(prec, x0, y0):
+    """Newton's iteration for exp(z) = z in decimal complex arithmetic."""
+    x, y = Decimal(x0), Decimal(y0)
+    for _ in range(prec.bit_length() + 8):
+        getcontext().prec = prec + 30
+        ex = x.exp()
+        cs, sn = dcos(y, prec), dsin(y, prec)
+        getcontext().prec = prec + 30
+        u, v = ex * cs, ex * sn
+        fr, fi, dr, di = u - x, v - y, u - 1, v
+        den = dr * dr + di * di
+        x, y = x - (fr * dr + fi * di) / den, y - (fi * dr - fr * di) / den
+    return x, y
+
+
 def constants(prec):
     pi = pi_agm(prec)
     getcontext().prec = prec + 30
@@ -70,6 +85,8 @@ def constants(prec):
     c['Omega'] = x
     c['cos(Omega)'] = dcos(x, prec)
     c['cos(sqrt2)'] = dcos(Decimal(2).sqrt(), prec)
+    c['fp0re'], c['fp0im'] = fixed_point(prec, "0.3181315052", "1.3372357014")
+    c['fp1re'], c['fp1im'] = fixed_point(prec, "2.0622777296", "7.5886311785")
     getcontext().prec = prec + 30
     u = Decimal("1.3")
     for _ in range(prec.bit_length() + 6):                  # Newton for u - exp(exp(-u)) = 0
@@ -131,7 +148,8 @@ def interval_rows():
             ("pi+e^pi+e^sqrt2", 4, 525), ("pi+e^pi+cos(sqrt2)", 4, 525), ("pi+e^pi+cos1", 4, 525),
             ("pi+e^pi+e+e^sqrt2", 3, 525), ("pi+e^pi+e^sqrt2+cos(sqrt2)", 3, 525),
             ("pi+e^pi+log1p(e^pi)+2atan(e^pi)", 3, 525), ("e+e^e+cos1", 4, 525),
-            ("Omega2+e^(-Omega2)", 8, 675), ("zeta+e^zeta", 8, 675)]
+            ("Omega2+e^(-Omega2)", 8, 675), ("zeta+e^zeta", 8, 675),
+            ("fp0re+fp0im", 8, 675), ("fp1re+fp1im", 8, 675), ("fp0re+fp0im+fp1re+fp1im", 3, 525)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

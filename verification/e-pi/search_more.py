@@ -19,6 +19,8 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   cos(sqrt2)                      cos(sqrt 2)
   Omega2  e^(-Omega2)             the real solution of x = exp(exp(-x)), and exp(-x) for it
   zeta  e^zeta                    the positive solution of z*exp(exp(z)) = 1, and exp(z) for it
+  fp0re fp0im fp1re fp1im         real and imaginary parts of the fixed points z = exp(z) with
+                                  imaginary part in (0, pi/2) and in (2 pi, 2 pi + pi/2)
   2atan(e^pi)                     2*arctan(e^pi) = pi - 2*arctan(e^-pi)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
@@ -227,7 +229,74 @@ def zeta_interval(scale):
     return a, b
 
 
+_FP_START = {0: ("0.3181315052", "1.3372357014"), 1: ("2.0622777296", "7.5886311785")}
+_FP_CACHE = {}
+
+
+def _dsincos(y):
+    """sin and cos of a Decimal by Taylor series at the current precision (proposal only)."""
+    eps = Decimal(10) ** (-(getcontext().prec - 5))
+    s = c = Decimal(0)
+    term = Decimal(1)
+    n = 0
+    while abs(term) > eps or n < 2 * abs(y):
+        if n % 2 == 0:
+            c += term if (n // 2) % 2 == 0 else -term
+        else:
+            s += term if (n // 2) % 2 == 0 else -term
+        n += 1
+        term = term * y / n
+    return s, c
+
+
+def fixed_point_interval(k, scale):
+    """Enclose the fixed point z = exp(z) with imaginary part in (2 pi k, 2 pi k + pi/2).
+
+    Proposal: Newton's iteration in decimal complex arithmetic.  Certificate, in integers:
+    with z~ = (a + i b)/scale, F(z) = exp(z) - z and eps >= |F(z~)| from interval enclosures,
+    F'(z~) = (z~ - 1) + F(z~) has modulus at least m = 1.39 and |F''| = |exp| is at most
+    exp(Re z~ + 2 eps/m) on the disc of radius 2 eps/m.  When exp(Re z~) * eps < 0.1 the map
+    z -> z - F(z)/F'(z~) sends that disc into itself and contracts it (K*beta < 1/4 in the
+    usual notation), so the disc contains exactly one zero of F.  Returned boxes have
+    half-width 2*eps + 1 units, which is larger than the radius."""
+    if (k, scale) in _FP_CACHE:
+        return _FP_CACHE[(k, scale)]
+    digits = len(str(scale)) - 1
+    getcontext().prec = digits + 40
+    x, y = (Decimal(v) for v in _FP_START[k])
+    for _ in range((digits + 40).bit_length() + 8):
+        ex = x.exp()
+        sn, cs = _dsincos(y)
+        u, v = ex * cs, ex * sn
+        fr, fi, dr, di = u - x, v - y, u - 1, v
+        den = dr * dr + di * di
+        x, y = x - (fr * dr + fi * di) / den, y - (fi * dr - fr * di) / den
+    a, b = int(x.scaleb(digits)), int(y.scaleb(digits))
+    p_lo, p_hi = _base_constant_interval("pi", scale)
+    e_lo, e_hi = exp_interval((a, a), scale)
+    red = (b - 2 * k * p_hi, b - 2 * k * p_lo)                  # Im z~ - 2 pi k
+    sarg = ((p_lo - 2 * red[1]) // 2, ceil_div(p_hi - 2 * red[0], 2))   # pi/2 - (Im z~ - 2 pi k)
+    if not (0 <= red[0] and 0 <= sarg[0]):
+        raise ArithmeticError("argument outside the first quadrant")
+    c_lo, c_hi = cos_interval(red, scale)
+    s_lo, s_hi = cos_interval(sarg, scale)
+    if not (c_lo > 0 and s_lo > 0):
+        raise ArithmeticError("cosine or sine not certified positive")
+    re_lo, re_hi = e_lo * c_lo // scale, ceil_div(e_hi * c_hi, scale)
+    im_lo, im_hi = e_lo * s_lo // scale, ceil_div(e_hi * s_hi, scale)
+    eps = max(abs(re_lo - a), abs(re_hi - a)) + max(abs(im_lo - b), abs(im_hi - b))
+    # |z~ - 1| >= 1.4, eps < 1e-6 (so |F'(z~)| >= 1.39), and exp(Re z~)*eps < 0.1
+    if not (25 * ((a - scale) ** 2 + b * b) >= 49 * scale * scale
+            and eps * 10 ** 6 < scale and e_hi * eps * 11 < scale * scale):
+        raise ArithmeticError("fixed point not certified")
+    rho = 2 * eps + 1
+    _FP_CACHE[(k, scale)] = ((a - rho, a + rho), (b - rho, b + rho))
+    return _FP_CACHE[(k, scale)]
+
+
 def constant_interval(name, scale):
+    if name in ("fp0re", "fp0im", "fp1re", "fp1im"):
+        return fixed_point_interval(int(name[2]), scale)[name.endswith("im")]
     if name == "Omega2":
         return omega2_interval(scale)
     if name == "e^(-Omega2)":

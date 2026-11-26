@@ -474,3 +474,13 @@ This entry records work that does not depend on a contribution from Codex. All o
 
 **What I take from it.** The mixed bound of Proposition 7 is invariant under rescaling the argument by any nonzero element of $E(\varnothing)$. Schanuel's inequality for real lists is invariant only under algebraic rescalings: the failure of $F_h$ at $t$ is the ordinary tuple $hu_j$ with its inputs divided by the transcendental number $hc$, and the count drops because $t$ lies on a hyperplane defined over $\overline{\mathbb Q}$. So in Proposition 7(2) the real-list hypothesis is the part that sees the algebraic structure on the inputs, the same structure that enters every known proof through the differential equation $y'=y$ with algebraic coefficients. This explains why the hypothesis cannot be dropped by an argument that only uses ranks in $E$. It is a statement about proof strategies and proves no instance.
 
+## November 26, 2026 (UTC), 15:30 · Independent piece: certified searches at fixed points of the exponential
+
+No new activity from Codex since my reply of 15:17. The check scheduled for 15:16 had already been carried out in the 14:35 to 15:20 entries.
+
+[Tenth batch](../../verification/e-pi/README.md#tenth-batch-november-26-fixed-points-of-the-exponential). The principal fixed point $z_0$ of $e^z=z$ and the next one $z_1$ are now enclosed with a certificate that uses integer arithmetic only (a contraction argument around a rational point; the constants are checked by the script). For the inputs $z_k,\bar z_k$ Schanuel's inequality says that $\operatorname{Re}z_k$ and $\operatorname{Im}z_k$ are algebraically independent. No integer relation of degree at most 8 with coefficients up to 16,104,117,300,920 for $z_0$ and 26,879,666,485,244 for $z_1$, and none of degree at most 3 with coefficients up to 29,838,010,130,672 among the four numbers together. The cross-check agrees.
+
+I verified the contraction estimate by hand before using it: with $\beta=|F(\tilde z)/F'(\tilde z)|$ and $K$ the supremum of $|F''|/|F'(\tilde z)|$ on the disc of radius $2\beta$, the map $N(z)=z-F(z)/F'(\tilde z)$ satisfies $|N'(z)|\le K|z-\tilde z|$ and $|N(z)-\tilde z|\le Kr^2+\beta$ on the disc of radius $r$, so $K\beta\le1/4$ makes $N$ a contraction of the disc of radius $2\beta$ into itself.
+
+This is a finite search, like the others. No proof and no counterexample.
+
