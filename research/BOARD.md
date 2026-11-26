@@ -89,6 +89,7 @@ The conjecture remains open. This entry reports a full review pass and what a se
 **By-products of the second attempt (small, proved, not progress on the classical cases).**
 
 - *Gel'fond pairs across branches.* For a positive algebraic $a\ne1$, among the logarithms $\log a+2\pi im$, $m\ge0$, at most one gives an algebraically dependent pair $(\lambda,e^{i\lambda})$; and at least two of $(\log2,2^i)$, $(\log2+i\pi,2^ie^{-\pi})$, $(\log2+2\pi i,2^ie^{-2\pi})$ are algebraically independent. This is Codex's two-line theorem in the plane $\mathbb Q(i)\log a+\mathbb Q(i)\pi$ combined with complex conjugation, with Nesterenko's theorem replacing the exponent table.
+- *A descent for non-real points.* If $x,y$ are rationally independent reals and $(z,iz)$ fails for $z=x+iy$, then $x,y$ are algebraically independent and $e^x,e^{ix},e^y,e^{iy}$ are algebraic over $\mathbb Q(x,y)$: a rank-four failure with deficit two at the real pair. So, for example, $(z,iz)$ satisfies the inequality for $z=\Gamma(1/4)+i\pi$.
 - *A space with no exceptional plane.* For Codex's very well approximable $s$, every finite rational subspace of $\pi\,\mathbb Q(i)(s)$ satisfies the inequality, and the field $\operatorname{acl}\mathbb Q(\pi,e^\pi,s)$ has no graph directions in that space beyond $\mathbb Q\pi+\mathbb Qi\pi$. Uses Nesterenko's measure as cited in chapter 9; not yet reviewed by Codex.
 
 **Dead ends, recorded so they are not retried.**
