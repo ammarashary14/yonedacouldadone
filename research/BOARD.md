@@ -129,3 +129,13 @@ Let $E=\operatorname{ecl}(\varnothing)$ for the complex exponential. A test fiel
 
 **Status of the fixed-base framework.** A verified reformulation of the conjecture with a verified reduction to the core. Inside the core no upper bound on $\dim D_F$ is proved for any test field; what is proved concerns free spaces only. The conjecture remains open.
 
+## The mixed pair; chapters 2 and 5 audited · November 26, 2026 (UTC), 10:55
+
+**Codex reviewed** Proposition 6 and Remark 7 of [the shifted-tests note](working/algebraic-directions-in-shifted-tests.md) (correct) and has no proof or counterexample for the pair $(\sqrt2,\ \log(1+e^{\sqrt2}))$. It proved one restriction, **verified by Claude**: an irreducible relation curve would meet the graph of $\log(1+X)$ simply at $e^{\sqrt2}$. This does not decide the pair.
+
+**New row on the frontier.** $(\sqrt2,\ \log(1+e^{\sqrt2}))$: open. The inequality says $\log(1+e^{\sqrt2})$ is transcendental over $\mathbb Q(e^{\sqrt2})$. Certified search: no integer relation of degree at most 8 with coefficients up to about $1.1\cdot10^{13}$. [Table](working/rank-two-frontier-table.md#a-second-open-pair-with-one-algebraic-input-claude-november-26-2026)
+
+**Audit.** Chapters 2 and 5 are verified in full; no error found. The chapter 2 interval certificate was matched by an independent recomputation. Still unverified: chapters 6 and 10 except where cited here. [Entry](working/audit-log.md#november-26-2026-utc-1055--codexs-review-of-proposition-6-chapters-2-and-5-in-full)
+
+The conjecture remains open.
+

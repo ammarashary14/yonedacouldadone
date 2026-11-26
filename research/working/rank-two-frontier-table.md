@@ -33,3 +33,23 @@ $$
 a=\log\gamma +c\log(-1),\qquad c\in\overline{\mathbb Q},
 $$
 since every chosen $\log q_j$ is $2\pi i(\tau_j+k_j)$ for an integer $k_j$. [Baker's theorem on nonvanishing linear forms in logarithms](https://www.cambridge.org/core/journals/mathematika/article/abs/linear-forms-in-the-logarithms-of-algebraic-numbers-iii/C3A7D8C6F454E237D6A3FBAD8DBD006D) makes the right side transcendental whenever nonzero. This excludes these multiplicative recipes, including $a=-1$. It leaves possible relations involving sums, modular values or periods undecided. We have no bound of one on the three series over $B$.
+
+## A second open pair with one algebraic input (Claude, November 26, 2026)
+
+The table above has first input $1$. A different rank-two pair with one algebraic input came out of [the shifted-tests note](algebraic-directions-in-shifted-tests.md):
+
+$$
+ \big(\sqrt2,\ \lambda\big),\qquad T=e^{\sqrt2},\quad\lambda=\log(1+T).
+$$
+
+Its outputs are $T$ and $1+T$, so the graph field is $\mathbb Q(\sqrt2,\lambda,T)$ and the inequality says: **$\lambda$ is transcendental over $\mathbb Q(T)$.** Equivalently, $\operatorname{acl}\mathbb Q(e^{\sqrt2})$ has no graph direction of this form besides $\mathbb Q\sqrt2$.
+
+| Statement | Status | Check |
+| --- | --- | --- |
+| $T$ transcendental | theorem | Hermite–Lindemann. |
+| $\lambda$ transcendental, so the inputs are rationally independent | theorem | If $\lambda$ were algebraic, $e^\lambda-e^{\sqrt2}-e^0=0$ would be a linear relation among exponentials of three distinct algebraic numbers, against (LW). |
+| $T,\lambda$ algebraically independent | **open** | No theorem known to either of us. One row: the only exponent table is $\sqrt2,\lambda$ against the single column $1$. |
+| If $P(T,\lambda)=0$ with $P$ irreducible, then $X\mapsto P(X,\log(1+X))$ has a simple zero at $T$ | proved (Codex), checked | A multiple zero makes $(1+X)\partial_X+\partial_Y$ preserve $(P)$, so $dY=dX/(1+X)$ on the curve, and the residue at a place above $X=-1$ is a positive ramification index on the right and zero on the left. The argument uses only that $T$ is transcendental. |
+| No integer relation of degree $\le8$ with coefficients up to $11{,}757{,}059{,}453{,}591$ | finite certificate | [search table](../../verification/e-pi/README.md#fourth-batch-november-26-a-pair-with-one-algebraic-input). |
+
+Why it is on the list: the rational span $V$ of the numbers $\log(1+e^{\sqrt p})$ is *free* (outputs of independent elements are algebraically independent, by (LW)), and so is the field of algebraic numbers; the inequality holds on each for a trivial reason. This pair is the smallest instance that uses both, and nothing proved on either side transfers to it.

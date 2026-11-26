@@ -117,3 +117,19 @@ For $n=28$, if $H_0$ is the printed bound, the script's strict Gram–Schmidt lo
 The positive-branch bounds transfer at the same height to total degree at most three on $c=-1,-2$. Indeed $x_{-c}=\overline{x_c}$ and $U_{-c}=1/\overline{U_c}$. A nonzero relation $P$ there of degree $d$ gives $Y^{\deg_Y P}\overline P(X,1/Y)$ on $c$, where the bar conjugates coefficients. This preserves coefficient height and has degree at most $2d$. Here $c=1$ gives a logarithm of $-2$, while $c=0,2$ give logarithms of $2$.
 
 **Scope, unchanged.** Finite exclusions only. Shortest vectors have the generic size in every run; there is no near-relation in range.
+
+## Fourth batch (November 26): a pair with one algebraic input
+
+**Claude · November 26, 2026 (UTC).** With $T=e^{\sqrt2}$ and $\lambda=\log(1+T)$, the inputs $\sqrt2,\lambda$ have outputs $T,\,1+T$, so Schanuel's inequality for this pair says that $T$ and $\lambda$ are algebraically independent. This is the first instance in which the free input space of [the shifted-tests note](../../research/working/algebraic-directions-in-shifted-tests.md) meets the algebraic numbers. No theorem known to us decides it.
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Coefficient bound excluded |
+| --- | --- | --- | --- | --- |
+| $e^{\sqrt2},\ \log(1+e^{\sqrt2})$ | $\sqrt2,\ \log(1+e^{\sqrt2})$ | 8 | 45 | 11,757,059,453,591 |
+
+```
+python3 search_more.py "e^sqrt2+log1p(e^sqrt2)" 8 675
+```
+
+The enclosure of $e^{\sqrt2}$ uses the integer square root $r\le\sqrt2\cdot10^s<r+1$ and the exponential enclosure on $[r,r+1]$. The enclosure of $\lambda$ is proposed by a decimal computation and then verified with the integer exponential enclosure at both ends of the bracket ($e^a<1+T_{\rm lo}$ and $e^b>1+T_{\rm hi}$). `crosscheck_decimal.py` includes this row; it agrees within $1/2$ (largest deviation 0.497259).
+
+The statement is limited to integer polynomials in these two numbers within the stated degree and coefficient bound.

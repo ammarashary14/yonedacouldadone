@@ -61,6 +61,9 @@ def constants(prec):
         ex = x.exp()
         x = x - (x * ex - 1) / (ex * (x + 1))
     c['Omega'] = x
+    t = Decimal(2).sqrt().exp()
+    c['e^sqrt2'] = t
+    c['log1p(e^sqrt2)'] = (1 + t).ln()
     return c
 
 
@@ -82,7 +85,8 @@ def interval_rows():
             ("e+e^e", 8, 675), ("pi+e^(pi^2)", 8, 675), ("e+pi+ln2", 4, 525),
             ("ln2+cos(ln2)", 8, 675), ("ln3+cos(ln3)", 8, 675), ("ln6+-cos(ln6)", 8, 675),
             ("Omega+e", 8, 675), ("Omega+pi", 8, 675), ("Omega+ln2", 8, 675),
-            ("e+pi+e^pi", 4, 525), ("ln2+ln3+ln5", 4, 525), ("pi+e^pi+e^(pi*sqrt2)", 4, 525)]
+            ("e+pi+e^pi", 4, 525), ("ln2+ln3+ln5", 4, 525), ("pi+e^pi+e^(pi*sqrt2)", 4, 525),
+            ("e^sqrt2+log1p(e^sqrt2)", 8, 675)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

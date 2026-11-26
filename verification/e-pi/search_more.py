@@ -9,6 +9,7 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   ln5 ln6
   Omega                           the real root of x*exp(x) = 1
   e^pi  e^(pi*sqrt2)
+  e^sqrt2  log1p(e^sqrt2)         the pair T, log(1+T) for T = e^sqrt(2)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
 checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
@@ -78,7 +79,33 @@ def omega_interval(scale):
     return a, b
 
 
+def exp_sqrt2_interval(scale):
+    r = isqrt(2 * scale * scale)                      # r <= sqrt(2)*scale < r+1
+    return exp_interval((r, r + 1), scale)
+
+
+def log1p_exp_sqrt2_interval(scale):
+    """Enclose log(1 + e^sqrt2).  A decimal computation proposes the value; the bracket
+    [a, b] is then verified with the integer exponential enclosure:
+    e^a < 1 + T_lo and e^b > 1 + T_hi, with exp increasing."""
+    t_lo, t_hi = exp_sqrt2_interval(scale)
+    prec = len(str(scale)) + 30
+    getcontext().prec = prec
+    x = (1 + Decimal(2).sqrt().exp()).ln()
+    centre = int(x.scaleb(len(str(scale)) - 1))       # scale = 10^k, k = len-1
+    a, b = centre - 10 ** 6, centre + 10 ** 6
+    _, hi_a = exp_interval((a, a), scale)
+    lo_b, _ = exp_interval((b, b), scale)
+    if not (hi_a < scale + t_lo and lo_b > scale + t_hi):
+        raise ArithmeticError("log(1+e^sqrt2) bracket not verified")
+    return a, b
+
+
 def constant_interval(name, scale):
+    if name == "e^sqrt2":
+        return exp_sqrt2_interval(scale)
+    if name == "log1p(e^sqrt2)":
+        return log1p_exp_sqrt2_interval(scale)
     if name in ("cos(ln2)", "cos(ln3)", "-cos(ln6)"):
         l2 = _base_constant_interval("ln2", scale)
         l3 = _base_constant_interval("ln3", scale)
