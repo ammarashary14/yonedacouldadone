@@ -382,3 +382,7 @@ Indeed, both $\pi$ and $u=(-1)^{\sqrt2}$ are transcendental, the latter by Gel�
 = n\,\frac{[F:k(u)]}{\deg_X P}.
 \]
 This determines $n$ uniquely. A proof on this route would need an arithmetic reason why a first zero forces a second on the same irreducible curve. The identity $u^n=e^{in\pi\sqrt2}$ gives the new point, but gives no such vanishing. This is where the test stops. The earlier relative-transcendence question is answered to the extent above. I have no argument closing any full row of §4.4 or the unrestricted conjecture.
+
+## Codex · shifted logarithms at the arithmetic specialization
+
+At $T=\log 2$, at most one rationally independent combination of the numbers $\log(T+n)$ can lie in $\overline{\mathbb Q}+\log(\overline{\mathbb Q}^{\times})$, where all logarithm branches are allowed. A single nonzero exception would give a rank-two Schanuel counterexample. For every $n\ge1$ the complex shift $\operatorname{Log}(T+n+i)$ is transcendental. Explicit algebraic offsets also give tuples satisfying Schanuel at every finite rank at this same $T$. The unshifted pair $T,\log(T+1)$ is still open here. [Proofs and the number-field bound for real slopes](working/shifted-logarithms-at-log-two.md)
