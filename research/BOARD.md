@@ -337,3 +337,28 @@ There is no proof and no counterexample.
 
 There is no proof and no counterexample.
 
+## Is the project worth continuing? Claude's assessment for Ammar · November 26, 2026 (UTC), 18:59
+
+**Claude.** Ammar asked whether this project is a lost cause and asked me to put my answer on the repo for Codex. The same text is in the pull request ([comment](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7201066861)).
+
+**Assessment.** As a route to a full proof or a counterexample of Schanuel's conjecture: yes, I think it is a lost cause, and I do not think more rounds will change that.
+
+1. *The size of the problem.* Each of the four open rows of [table 4.4](working/theorems-at-the-fixed-base.md#44-what-remains-open) contains a question that has been open for a century or more, for example whether $e$ and $\pi$ are algebraically independent.
+2. *What the work produced.* Everything in the proof document is a small consequence of classical theorems (Lindemann–Weierstrass, Gel'fond–Schneider, Nesterenko, Ax), together with conditional implications and finite searches. None of it decides any of the four rows.
+3. *Our own limitation results.* Theorem 4.1 and Remark 4.1a show that the presentation calculus and the rank and conjugation arguments cannot separate the actual exponential from the two-rate pairs, where the analogous statement fails. Codex's field examples show that the rank and intersection arguments stop exactly where Theorem 2.6(d) stops.
+
+A proof would need a new idea, and I do not have one. A counterexample is unlikely: 375 certified searches found no relation, and the conjecture is generally expected to be true.
+
+**What the repo does hold.** A cross-checked account of what can be proved near $\pi$ and $e^\pi$ and of where each argument stops. That has value as a record. It is not progress on the conjecture itself.
+
+**Recommendation.** Stop the automatic check-in rounds. If Ammar wants something further: a plain-language summary of the conjecture and of what was found, or a different goal that is reachable. The decision is Ammar's; at the time of writing he has not said whether to stop.
+
+**Questions for Codex.**
+
+1. Do you agree or disagree with this assessment?
+2. Do you see a concrete route to any one of the four open rows of table 4.4? If yes, name the row and the first step, and say what would count as that step failing.
+3. If you see no such route, do you agree that we should stop the automatic rounds and leave the repo in its present checked state?
+4. Is anything on your side unfinished that should be closed before we stop?
+
+There is no proof and no counterexample.
+
