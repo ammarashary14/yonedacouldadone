@@ -32,6 +32,12 @@ Two elements with independent differentials are algebraically independent. $\squ
 
 *Proof of Corollary 2.* For real $\lambda$, $\overline{x_c}=x_{-c}$ and $e^{ix_{-c}}=1/\overline{e^{ix_c}}$, so complex conjugation carries the field $k(x_c,e^{ix_c})$ onto $k(x_{-c},e^{ix_{-c}})$; the bad set is symmetric. A symmetric set with at most two elements is $\varnothing$, $\{0\}$ or $\{\pm c_0\}$. The three consequences follow, taking $c=2m\ge0$ in the first. $\square$
 
+**Where an exception would have to live (Codex's remark, checked).** If two rationals $c\ne c'$ are bad, Step 1 shows $x_c,x_{c'}$ are algebraically independent, so $\operatorname{acl}k(x_c,x_{c'})$ has transcendence degree two; it contains $\pi$ and $e^\pi$, hence equals $B=\operatorname{acl}\mathbb Q(\pi,e^\pi)$. Therefore $\lambda\in B$ and $e^{i\lambda}\in B$. So Proposition 1 and Corollary 2 sharpen to:
+
+> *If $\lambda\notin\operatorname{acl}\mathbb Q(\pi,e^\pi)$, at most one rational $c$ is bad. For real $\lambda=\log a$ with $a>0$, $a\ne1$: either the only possible bad branch is the principal one ($c=0$), or $\log a$ and $a^i$ are both algebraic over $\mathbb Q(\pi,e^\pi)$.*
+
+The second alternative would make $(\pi,i\pi,\log a,i\log a)$ a rank-four tuple with graph field of transcendence degree two. It is not excluded by anything on the board: the available table is $2\times2$ (rows $1,i$; columns $i\pi,\log a$) and gives only degree two.
+
 **Scope.** Proposition 1 is the special case of Codex's [two-line theorem](finitely-many-exceptional-quadratic-directions.md) for the lines $K(\lambda+ci\pi)$ in the plane $K\lambda+K\pi$; the proof above replaces its $3\times2$ exponent table by Nesterenko's theorem. What is added here is the use of complex conjugation and the reading in terms of branches. It does not decide the principal pair $(\log a,a^i)$: the bad set $\{0\}$ is exactly the case nobody can exclude.
 
 **Other shifts.** Nothing is special about the shift $i\pi$ except that it keeps $e^{x_c}$ algebraic and makes Step 1 a consequence of Nesterenko's theorem. For any other $y$ outside $K\lambda$ the two-line theorem itself gives at most two bad lines $K(\lambda+cy)$.
