@@ -273,9 +273,45 @@ def branch_rows():
     return ok
 
 
+def five_term_rows():
+    """The fifteen numbers of five_term_search.py for eighteen of its shapes, recomputed in decimal."""
+    import five_term_search as ft
+    digits = 225
+    scale = 10 ** (digits + 60)
+    pi_i, q_i, one, trig, monomial, mul = ft.enclosures(scale)
+    prec = digits + 140
+    c = constants(prec)
+    getcontext().prec = prec + 30
+    pi, q, x1, x2 = c['pi'], c['e^pi'], c['e^(pi^2)'], c['e^(1/pi)']
+    theta = (q, pi * q)
+    b_pairs = [((1, 0), (0, 1)), ((1, 0), (1, 1)), ((1, 0), (1, -1)), ((0, 1), (1, 1)), ((0, 1), (1, -1)), ((1, 1), (1, -1))]
+    a_pairs = [((1, 0), (0, 1)), ((-1, 1), (1, 1)), ((0, -1), (-1, -1))]
+    worst = Decimal(0)
+    for b1, b2 in b_pairs:
+        for a1, a2 in a_pairs:
+            shapes = [(one, Decimal(1))]
+            for a, b in ((a1, b1), (a2, b2)):
+                angle = b[0] * theta[0] + b[1] * theta[1]
+                cs, sn = dcos(angle, prec), dsin(angle, prec)
+                getcontext().prec = prec + 30
+                mon = x1 ** a[0] * x2 ** a[1]
+                shapes.append((mul(monomial[a], trig[b][0]), mon * cs))
+                shapes.append((mul(monomial[a], trig[b][1]), mon * sn))
+            for g_i, g_d in shapes:
+                for m_i, m_d in ((one, Decimal(1)), (pi_i, pi), (q_i, q)):
+                    lo, hi = mul(m_i, g_i)
+                    rounded = (2 * 10 ** digits * lo + scale) // (2 * scale)
+                    worst = max(worst, abs(Decimal(rounded) - (m_d * g_d).scaleb(digits)))
+    good = worst <= Decimal('0.5') + Decimal('1e-20')
+    print(f"five-term script 18 shapes, 15 numbers each: max deviation {float(worst):.6f} (allowance 1/2)  "
+          f"{'OK' if good else 'MISMATCH'}")
+    return good
+
+
 if __name__ == '__main__':
     a = interval_rows()
     b = original_rows()
     c = branch_rows()
-    print("ALL CONSISTENT" if a and b and c else "INCONSISTENCY FOUND")
-    sys.exit(0 if a and b and c else 1)
+    d = five_term_rows()
+    print("ALL CONSISTENT" if a and b and c and d else "INCONSISTENCY FOUND")
+    sys.exit(0 if a and b and c and d else 1)

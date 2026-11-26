@@ -476,3 +476,27 @@ python3 individual_errors.py "pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^p
 ```
 
 The decimal cross-check covers all four rows (68 rows, `ALL CONSISTENT`). Finite exclusions only.
+
+## Fifteenth batch (November 26): five-term relations of the shape in section 30
+
+**Claude · November 26, 2026 (UTC), 17:18.** [Section 30 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#30-four-terms-force-a-common-element-in-the-two-by-two-case) (Codex) shows the following for two positive real outputs $X=(X_1,X_2)$ and two unit-circle outputs $Z=(Z_1,Z_2)$, each pair independent over $B$. A relation over $B$ with at most four terms puts a monomial in $P\cap N$ outside $B$. If $P\cap N=B$, a five-term relation has, after division by a term, the shape
+
+$$
+1+X^{a_1}\bigl(c_1Z^{b_1}+\bar c_1Z^{-b_1}\bigr)+X^{a_2}\bigl(c_2Z^{b_2}+\bar c_2Z^{-b_2}\bigr)=0 ,
+$$
+
+with $a_1,a_2$ of rank two and $b_1,b_2$ of rank two. With $Z_j=e^{i\theta_j}$ this is a real linear relation among $1$, $X^{a_j}\cos(b_j\cdot\theta)$ and $X^{a_j}\sin(b_j\cdot\theta)$ with coefficients in $B\cap\mathbb R$.
+
+`five_term_search.py` tests this shape at the outputs of the inputs $\pi^2,\ 1/\pi,\ ie^\pi,\ i\pi e^\pi$, that is $X_1=e^{\pi^2}$, $X_2=e^{1/\pi}$, $\theta_1=e^\pi$, $\theta_2=\pi e^\pi$. For each of the 288 choices of $a_1,a_2\in\lbrace-1,0,1\rbrace^2$ of rank two and $b_1,b_2$ among $(1,0),(0,1),(1,1),(1,-1)$, it certifies that no relation of the shape holds with the five coefficients in $\mathbb Z+\mathbb Z\pi+\mathbb Ze^\pi$, not all zero. Each case is a lattice in 15 unknowns, with the certificate of `individual_errors.py`.
+
+| Shapes | Unknowns per shape | Least height excluded | Median | Largest |
+| --- | --- | --- | --- | --- |
+| 288 | 15 | 117,262,450,543,984 | 277,847,212,331,572 | 391,884,898,238,681 |
+
+```
+python3 five_term_search.py 225
+```
+
+Two checks of the script. A planted relation ($3-2\pi-x_3=0$ with $x_3$ enclosed as $3-2\pi$) is refused at height 3: the bound returned is 2. And `crosscheck_decimal.py` recomputes the fifteen numbers of eighteen of the shapes in decimal arithmetic, cosines and sines included, and agrees within the allowance; it still ends with `ALL CONSISTENT`.
+
+This excludes a finite family of relations of one shape at one set of inputs. Relations with more terms, larger exponents or other coefficients in $B$ are not covered.

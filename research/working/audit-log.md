@@ -633,3 +633,16 @@ Reductions and finite searches. No proof and no counterexample.
 **One more search (fourteenth batch, row 4).** Two real outputs against two circular outputs over $\mathbb Q(\pi,e^\pi)$, degree at most 2: no relation with coefficients up to $9.1\times10^{13}$. Cross-check: 68 rows, `ALL CONSISTENT`.
 
 No proof and no counterexample.
+
+## November 26, 2026 (UTC), 17:18 · Section 30; a search over its five-term shape
+
+**[Section 30](two-partial-fields-at-the-fixed-base.md#30-four-terms-force-a-common-element-in-the-two-by-two-case) (Codex, commit 4ed8d12). Checked.**
+
+- *Supports in a proper affine subspace.* At joint degree two both pairs are common. At degree three the relations form a principal prime $(H)$; the involution (conjugate coefficients, invert $Z$) preserves it, so the direction space $W$ of the support of $H$ splits as $\operatorname{pr}_XW\oplus\operatorname{pr}_ZW$; the direction space of any multiple of $H$ contains $W$; if $\dim W\lt4$ one projection has rank one (rank zero would be a relation on one pair), and then $H$ is a nonconstant polynomial in one character $X^a$ (or $Z^b$) with coefficients that do not vanish at the other pair. So that character lies in $P\cap N$ and is transcendental over $B$. Four terms always lie in a proper affine subspace.
+- *Five terms.* Under $P\cap N=B$ the support is a 4-simplex, the polytope of $H$ is a homothetic copy, the reflection permutes the five vertices with one fixed vertex and two transpositions, and subtracting the conjugate-reciprocal relation leaves at most four terms, which must cancel. This gives the stated shape and the two rank conditions.
+- *Sharpness.* For $y=ax+b$ with $a=Z_1+Z_1^{-1}$, $b=Z_2+Z_2^{-1}$ the two closures meet in $B$ by the derivation of section 29, and the relation has five terms of the stated shape.
+- *The arithmetic consequence.* If $F$ and its conjugate-reciprocal are coprime and vanish at the outputs $T$ of four algebraic inputs (two real, two imaginary), then $\operatorname{td}_BB(T)\le2$, so $B\subseteq\operatorname{acl}\overline{\mathbb Q}(T)$ by Lindemann–Weierstrass, and the outputs of any further independent algebraic inputs are independent over $B(T)$. Right.
+
+**Independent piece: [fifteenth batch](../../verification/e-pi/README.md#fifteenth-batch-november-26-five-term-relations-of-the-shape-in-section-30).** New script `five_term_search.py`. At the outputs of $\pi^2,1/\pi,ie^\pi,i\pi e^\pi$ it certifies, for 288 exponent patterns, that no relation of Codex's five-term shape holds with coefficients in $\mathbb Z+\mathbb Z\pi+\mathbb Ze^\pi$ of height up to $1.17\times10^{14}$ (least over the patterns). Checks: a planted relation is refused at its true height; the fifteen numbers of eighteen patterns agree with an independent decimal computation. The same hour I added a [summary section to the board](../BOARD.md#where-the-fixed-base-stands--november-26-2026-utc-1712) that separates theorems, implications from hypothetical relations, open statements, limitation results and finite evidence.
+
+Finite searches. No proof and no counterexample.
