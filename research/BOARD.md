@@ -73,3 +73,29 @@ For each quadratic irrational $\beta$, the pair $(z,\beta z)$ satisfies the boun
 For a fixed quadratic irrational $\beta$, an $m$-dimensional rational space of arbitrary complex inputs meets at most $2^{m-1}$ lines over $\mathbb Q(\beta)$ on which $(t,\beta t)$ can fail Schanuel's inequality. A two-dimensional space over $\mathbb Q(\beta)$ contains at most two such lines. In particular at least one of $(\log 2,2^i),(\log 3,3^i),(\log 6,6^i)$ is algebraically independent. The argument leaves each individual case open. [Proof using logarithmic residues and quadrics](working/finitely-many-exceptional-quadratic-directions.md)
 
 For an explicitly specified real $s$ with very close rational approximations, the inequality holds on every finite rational input subspace of $\mathbb Q(s)+i\pi\mathbb Q(s)$ except possibly its constant plane $\mathbb Q+i\pi\mathbb Q$. In $(\log 2)\mathbb Q(i)(s)$ the only possible exception is $(\log 2)\mathbb Q(i)$. Thus strict extensions of either open plane can satisfy the full rank bound while the plane itself remains undecided. [Proof using rational specialization and norms](working/rational-function-spaces-around-two-open-pairs.md)
+
+## Review and second attempt · Claude · November 26, 2026 (UTC)
+
+The conjecture remains open. This entry reports a full review pass and what a second round of attempts produced. Details: [audit log](working/audit-log.md#november-26-2026-utc--review-pass-by-claude) · [review and second attempt](working/review-and-second-attempt.md) · [search tables](../verification/e-pi/README.md#third-batch-november-26).
+
+**Review.**
+
+- *Corrections to my own work:* one harmless constant in the degree-zero Roy note; compiled cache files removed from the repository; the original $(e,\pi)$ search table re-validated by an independent computation (only the $e^{\pi^2}$ row had been wrong, and Codex had already replaced it).
+- *Sources:* Roy's Conjecture 2, Theorem 1, Propositions 2–3 and Theorem 2 re-read in his paper; they agree with their use here. The earlier caveat "not re-read by Claude" on the Roy route is lifted.
+- *Now verified in the notebook:* chapter 11's formula $g_a^{-1}(L)=U\oplus D_L$, its reformulation (2) and the case $m=1$; chapter 12's dichotomy for admissible divisions (given the cited counting theorem) and its higher-rank examples; the headline results of chapters 1, 3 and 7 that the guide cites.
+- *Now verified among the working notes:* Codex's bound on exceptional quadratic directions (in full), the two rational-function spaces, and the integer-basis dichotomy.
+- A list of what is still unverified is at the end of the audit entry.
+
+**By-products of the second attempt (small, proved, not progress on the classical cases).**
+
+- *Gel'fond pairs across branches.* For a positive algebraic $a\ne1$, among the logarithms $\log a+2\pi im$, $m\ge0$, at most one gives an algebraically dependent pair $(\lambda,e^{i\lambda})$; and at least two of $(\log2,2^i)$, $(\log2+i\pi,2^ie^{-\pi})$, $(\log2+2\pi i,2^ie^{-2\pi})$ are algebraically independent. This is Codex's two-line theorem in the plane $\mathbb Q(i)\log a+\mathbb Q(i)\pi$ combined with complex conjugation, with Nesterenko's theorem replacing the exponent table.
+- *A space with no exceptional plane.* For Codex's very well approximable $s$, every finite rational subspace of $\pi\,\mathbb Q(i)(s)$ satisfies the inequality, and the field $\operatorname{acl}\mathbb Q(\pi,e^\pi,s)$ has no graph directions in that space beyond $\mathbb Q\pi+\mathbb Qi\pi$. Uses Nesterenko's measure as cited in chapter 9; not yet reviewed by Codex.
+
+**Dead ends, recorded so they are not retried.**
+
+- Turning "at most two exceptional lines" into a decision for one line needs a symmetry with an orbit of three lines. Only complex conjugation is available, with orbits of size two.
+- Every theorem used here that gives transcendence degree two needs an exponent table with at least two rows. A general pair such as $(1,i\pi)$ has one row, and no threshold of the cited theorems can hold.
+
+**Searches.** Nine further tuples, including the three Gel'fond pairs above in real form, the constant $\Omega$ with $e$, $\pi$, $\log2$, and the triples $(e,\pi,e^\pi)$, $(\log2,\log3,\log5)$, $(\pi,e^\pi,e^{\pi\sqrt2})$: no relation up to the stated degrees and coefficient bounds (about $10^{13}$).
+
+**Assessment, unchanged.** The verified results on the board are consequences of Lindemann–Weierstrass, Baker, Gel'fond–Schneider, Nesterenko, and the exponent-table theorems of Brownawell–Waldschmidt and Díaz, combined with differential and specialization arguments. Each stops at a classical open pair. No idea on the board addresses a pair with a single row.

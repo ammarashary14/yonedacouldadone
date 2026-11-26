@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Further certified relation searches, reusing the interval pipeline of search_relations.py.
+
+usage: python3 search_more.py NAME DEGREE DIGITS
+NAME is a '+'-joined list from the constants of search_relations.py and
+
+  cos(ln2)  cos(ln3)  -cos(ln6)   real parts of 2^i, 3^i, 6^i (sign changed for ln 6
+                                  so that every constant is positive)
+  ln5 ln6
+  Omega                           the real root of x*exp(x) = 1
+  e^pi  e^(pi*sqrt2)
+
+Every constant is enclosed by integer endpoints at a working scale; the pipeline then
+checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
+it uses, and certifies the exclusion exactly as described in README.md.
+
+Claude, November 25-26, 2026.
+"""
+import sys
+from decimal import Decimal, getcontext
+from math import isqrt
+
+import search_relations as sr
+from search_relations import ceil_div, arc_series, exp_interval
+
+_base_constant_interval = sr.constant_interval
+
+
+def cos_point(x, scale):
+    """Enclosure of scale*cos(x/scale) for an exact scaled point 0 <= x < 3*scale."""
+    if not 0 <= x < 3 * scale:
+        raise ValueError("cos_point expects 0 <= x < 3")
+    lo = hi = scale                      # term j = 0
+    lower = upper = scale
+    x2 = x * x
+    s2 = scale * scale
+    j = 0
+    while True:
+        j += 1
+        d = s2 * (2 * j - 1) * (2 * j)
+        lo = lo * x2 // d
+        hi = ceil_div(hi * x2, d)
+        if j % 2:
+            lower -= hi
+            upper -= lo
+        else:
+            lower += lo
+            upper += hi
+        # from here on the terms decrease: x^2 < (2j+1)(2j+2) since x < 3 and j >= 1 gives 12 > 9
+        if hi <= 1:
+            # alternating remainder is bounded by the next term, itself at most the current one
+            return lower - 1, upper + 1
+
+
+def cos_interval(arg, scale):
+    """cos is decreasing on [0, 3]."""
+    x_lo, x_hi = arg
+    return cos_point(x_hi, scale)[0], cos_point(x_lo, scale)[1]
+
+
+def omega_interval(scale):
+    """Enclose the real root of x e^x = 1.  A decimal Newton iteration proposes the value;
+    the bracket is then verified with the integer exponential enclosure (x e^x is increasing)."""
+    prec = len(str(scale)) + 30
+    getcontext().prec = prec
+    x = Decimal("0.5671432904097838729999686622")
+    for _ in range(prec.bit_length() + 4):
+        ex = x.exp()
+        x = x - (x * ex - 1) / (ex * (x + 1))
+    centre = int(x.scaleb(len(str(scale)) - 1))       # scale = 10^k, k = len-1
+    # The exponential enclosure at a point is a few hundred units wide at this scale,
+    # so the bracket is taken much wider than that; it is still far below the target unit.
+    a, b = centre - 10 ** 6, centre + 10 ** 6
+    _, hi_a = exp_interval((a, a), scale)
+    lo_b, _ = exp_interval((b, b), scale)
+    if not (a * hi_a < scale * scale < b * lo_b):
+        raise ArithmeticError("Omega bracket not verified")
+    return a, b
+
+
+def constant_interval(name, scale):
+    if name in ("cos(ln2)", "cos(ln3)", "-cos(ln6)"):
+        l2 = _base_constant_interval("ln2", scale)
+        l3 = _base_constant_interval("ln3", scale)
+        if name == "cos(ln2)":
+            return cos_interval(l2, scale)
+        if name == "cos(ln3)":
+            return cos_interval(l3, scale)
+        lo, hi = cos_interval((l2[0] + l3[0], l2[1] + l3[1]), scale)
+        return -hi, -lo
+    if name == "ln6":
+        l2 = _base_constant_interval("ln2", scale)
+        l3 = _base_constant_interval("ln3", scale)
+        return l2[0] + l3[0], l2[1] + l3[1]
+    if name == "ln5":
+        l2 = _base_constant_interval("ln2", scale)
+        a, b = arc_series(9, scale, False)            # atanh(1/9) = (1/2) ln(5/4)
+        return 2 * l2[0] + 2 * a, 2 * l2[1] + 2 * b
+    if name == "Omega":
+        return omega_interval(scale)
+    if name in ("e^pi", "e^(pi*sqrt2)"):
+        p = _base_constant_interval("pi", scale)
+        if name == "e^pi":
+            return exp_interval(p, scale)
+        r = isqrt(2 * scale * scale)                  # r <= sqrt(2)*scale < r+1
+        return exp_interval((p[0] * r // scale, ceil_div(p[1] * (r + 1), scale)), scale)
+    return _base_constant_interval(name, scale)
+
+
+sr.constant_interval = constant_interval
+
+if __name__ == "__main__":
+    sr.run(sys.argv[1].split("+"), int(sys.argv[2]), int(sys.argv[3]))

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Independent cross-check of every scaled monomial used by the certified searches.
+
+The certified scripts enclose the constants with integer interval arithmetic.  This
+script recomputes them with Python's decimal module (libmpdec) and different
+algorithms (Gauss-Legendre for pi, library exp/ln, a decimal Taylor series for cos,
+decimal Newton iteration for Omega), forms each monomial, and reports the largest
+deviation between 10^digits * monomial and the integer the certified script used.
+
+It is a consistency check, not part of any certificate: a deviation above the stated
+allowance would reveal an implementation error in one of the two computations.
+
+usage: python3 crosscheck_decimal.py            (all tables in README.md, about 15 s)
+
+Claude, November 26, 2026 (UTC).
+"""
+import sys
+from decimal import Decimal, getcontext
+from itertools import product
+
+import search_relations as sr
+import search_more as sm            # extends sr.constant_interval
+from search_e_pi import pi_fixed, e_fixed
+
+
+def pi_agm(prec):
+    getcontext().prec = prec + 30
+    a = Decimal(1); b = Decimal(1) / Decimal(2).sqrt(); t = Decimal(1) / 4; p = Decimal(1)
+    for _ in range(max(6, prec.bit_length() + 2)):
+        an = (a + b) / 2
+        b = (a * b).sqrt()
+        t -= p * (a - an) ** 2
+        a = an
+        p *= 2
+    return (a + b) ** 2 / (4 * t)
+
+
+def dcos(x, prec):
+    getcontext().prec = prec + 30
+    term = Decimal(1); total = Decimal(1); j = 0
+    while abs(term) > Decimal(10) ** (-(prec + 25)):
+        j += 1
+        term = -term * x * x / ((2 * j - 1) * (2 * j))
+        total += term
+    return total
+
+
+def constants(prec):
+    pi = pi_agm(prec)
+    getcontext().prec = prec + 30
+    e = Decimal(1).exp()
+    c = {'pi': pi, 'e': e, 'ln2': Decimal(2).ln(), 'ln3': Decimal(3).ln(), 'ln5': Decimal(5).ln(),
+         'ln6': Decimal(6).ln(), 'e^e': e.exp(), 'e^(pi^2)': (pi * pi).exp(),
+         'e^pi': pi.exp(), 'e^(pi*sqrt2)': (pi * Decimal(2).sqrt()).exp()}
+    c['cos(ln2)'] = dcos(c['ln2'], prec)
+    c['cos(ln3)'] = dcos(c['ln3'], prec)
+    c['-cos(ln6)'] = -dcos(c['ln6'], prec)
+    getcontext().prec = prec + 30
+    x = Decimal("0.567143290409783873")
+    for _ in range(prec.bit_length() + 4):
+        ex = x.exp()
+        x = x - (x * ex - 1) / (ex * (x + 1))
+    c['Omega'] = x
+    return c
+
+
+def deviation(names, powers_list, values, digits):
+    prec = digits + 140
+    c = constants(prec)
+    getcontext().prec = prec + 30
+    worst = Decimal(0)
+    for powers, v in zip(powers_list, values):
+        m = Decimal(1)
+        for nm, k in zip(names, powers):
+            m *= c[nm] ** k
+        worst = max(worst, abs(Decimal(v) - m.scaleb(digits)))
+    return worst
+
+
+def interval_rows():
+    rows = [("e+pi", 8, 675), ("pi+ln2", 8, 675), ("e+ln2", 8, 675), ("ln2+ln3", 8, 675),
+            ("e+e^e", 8, 675), ("pi+e^(pi^2)", 8, 675), ("e+pi+ln2", 4, 525),
+            ("ln2+cos(ln2)", 8, 675), ("ln3+cos(ln3)", 8, 675), ("ln6+-cos(ln6)", 8, 675),
+            ("Omega+e", 8, 675), ("Omega+pi", 8, 675), ("Omega+ln2", 8, 675),
+            ("e+pi+e^pi", 4, 525), ("ln2+ln3+ln5", 4, 525), ("pi+e^pi+e^(pi*sqrt2)", 4, 525)]
+    ok = True
+    for name, deg, digits in rows:
+        names = name.split('+')
+        values, error_twice = sr.monomial_column(names, deg, digits)
+        powers = [p for p in product(range(deg + 1), repeat=len(names)) if sum(p) <= deg]
+        worst = deviation(names, powers, values, digits)
+        good = worst <= Decimal(error_twice) / 2 + Decimal('1e-20')
+        ok &= good
+        print(f"interval script  {name:22s} deg<={deg}: {len(values):2d} monomials, "
+              f"max deviation {float(worst):.6f} (allowance {error_twice}/2)  {'OK' if good else 'MISMATCH'}")
+    return ok
+
+
+def original_rows():
+    """The first table of README.md was produced by search_e_pi.py, which rounds
+    truncated fixed-point products and allows an error of 1.5 units per monomial."""
+    ok = True
+    for deg, digits in [(2, 90), (3, 150), (4, 225), (5, 315), (6, 420), (8, 675), (10, 990), (4, 1500)]:
+        prec = digits + 20
+        P0 = pi_fixed(prec, 0); E = e_fixed(prec); one = 10 ** prec
+        powers = [(a, b) for a in range(deg + 1) for b in range(deg + 1 - a)]
+
+        def power(x, k):
+            r = one
+            for _ in range(k):
+                r = r * x // one
+            return r
+        values = [(power(E, a) * power(P0, b) // one + 5 * 10 ** 19) // 10 ** 20 for a, b in powers]
+        worst = deviation(['e', 'pi'], powers, values, digits)
+        good = worst <= Decimal('1.5')
+        ok &= good
+        print(f"original script  e+pi deg<={deg:2d} digits={digits:4d}: {len(values):2d} monomials, "
+              f"max deviation {float(worst):.6f} (allowance 1.5)  {'OK' if good else 'MISMATCH'}")
+    return ok
+
+
+if __name__ == '__main__':
+    a = interval_rows()
+    b = original_rows()
+    print("ALL CONSISTENT" if a and b else "INCONSISTENCY FOUND")
+    sys.exit(0 if a and b else 1)

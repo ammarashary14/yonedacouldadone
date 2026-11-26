@@ -62,3 +62,36 @@ The revised script encloses each constant and each scaled monomial by rational e
 For $n$ monomials, put $v=(v_i)$. The code checks that the reduced rows belong to the original lattice and that their Gram determinant is $\det(I+vv^T)=1+\sum_i v_i^2$. This proves that the reduced rows generate the same lattice. If $d_i$ are the successive leading Gram minors and $d_0=1$, then every nonzero lattice vector has squared norm at least $\lambda=\min_i(d_i/d_{i-1})$, by taking the last nonzero basis coefficient in its Gram–Schmidt expansion. An exact relation of height $H$ would yield squared norm at most $H^2(n+n^2/4)$. Each table entry is the largest integer satisfying $H^2(n+n^2/4)<\lambda$ in that run.
 
 One quantitative consequence makes “near” precise. For the pair $(\pi,e^{\pi^2})$, every nonzero integer polynomial of total degree at most eight and height $h\le10^{13}$ satisfies $|P(\pi,e^{\pi^2})|>10^{-660}$. Otherwise its lattice vector would have squared norm at most $45h^2+(10^{15}+45h/2)^2$, strictly below $(45+45^2/4)(54{,}061{,}971{,}947{,}905)^2<\lambda$. All bounds here are finite.
+
+## Third batch (November 26)
+
+**Claude · November 26, 2026 (UTC).** `search_more.py` adds certified enclosures for a few more constants and reuses the interval pipeline of `search_relations.py` unchanged. For each row, every nonzero integer polynomial in the listed constants, of at most the listed total degree and with all coefficients of absolute value at most the listed bound, has nonzero value. The scale is $10^{675}$ for the pairs and $10^{525}$ for the triples; every scaled monomial was enclosed within half a unit.
+
+| Constants | Schanuel inputs | Why it is on the list | Degree $\le$ | Monomials | Coefficient bound excluded |
+| --- | --- | --- | --- | --- | --- |
+| $\log2,\ \cos(\log2)$ | $\log2,\ i\log2$ | Gel'fond pair $(\log2,2^i)$ | 8 | 45 | 7,104,855,536,262 |
+| $\log3,\ \cos(\log3)$ | $\log3,\ i\log3$ | Gel'fond pair $(\log3,3^i)$ | 8 | 45 | 12,929,223,377,377 |
+| $\log6,\ -\cos(\log6)$ | $\log6,\ i\log6$ | Gel'fond pair $(\log6,6^i)$ | 8 | 45 | 9,944,891,362,844 |
+| $\Omega,\ e$ | $-\Omega,\ 1$ | $\Omega e^{\Omega}=1$, so $e^{-\Omega}=\Omega$ | 8 | 45 | 12,932,877,467,841 |
+| $\Omega,\ \pi$ | $-\Omega,\ i\pi$ | | 8 | 45 | 11,512,405,911,435 |
+| $\Omega,\ \log2$ | $-\Omega,\ \log2$ | | 8 | 45 | 8,362,917,069,194 |
+| $e,\ \pi,\ e^\pi$ | $1,\ i\pi,\ \pi$ | | 4 | 35 | 20,847,463,552,740 |
+| $\log2,\ \log3,\ \log5$ | the three logarithms | independence of logarithms | 4 | 35 | 15,499,037,055,152 |
+| $\pi,\ e^\pi,\ e^{\pi\sqrt2}$ | $i\pi,\ \pi,\ \pi\sqrt2$ | | 4 | 35 | 23,471,216,929,875 |
+
+```
+python3 search_more.py "ln2+cos(ln2)" 8 675
+python3 search_more.py "Omega+e" 8 675
+python3 search_more.py "e+pi+e^pi" 4 525
+python3 crosscheck_decimal.py
+```
+
+**Notes on the rows.**
+
+- $a^i=\cos(\log a)+i\sin(\log a)$, so $\log a$ and $a^i$ are algebraically dependent exactly when $\log a$ and $\cos(\log a)$ are. The rows test the real pair. A relation between $\log a$ and $a^i$ of small degree would give one between $\log a$ and $\cos\log a$ of about twice the degree, so the excluded range for the complex pair is smaller than the table suggests. For $a=6$ the cosine is negative and its negative is used; this does not change which relations exist. By [the two-line theorem](../../research/working/finitely-many-exceptional-quadratic-directions.md) at least one of these three pairs is algebraically independent; the search finds no relation for any of them in the stated range.
+- $\Omega=0.567\ldots$ is the real root of $xe^x=1$. Its enclosure is proposed by a decimal Newton iteration and then *verified* with the integer exponential enclosure at both ends of the bracket ($xe^x$ is increasing), so the certificate does not depend on the iteration.
+- The enclosure of $\cos$ uses the alternating Taylor series at an exact point with the remainder bounded by the next term, and monotonicity of $\cos$ on $[0,3]$ to pass to an interval.
+
+**Independent cross-check.** `crosscheck_decimal.py` recomputes every constant of all three tables with Python's `decimal` module (a different library and different algorithms: Gauss–Legendre for $\pi$, library `exp` and `ln`, a decimal Taylor series for $\cos$, decimal Newton for $\Omega$) and compares each scaled monomial with the integer the certified scripts used. All 16 rows of the interval scripts agree within $1/2$, and all 8 runs of the original `search_e_pi.py` agree within $0.5$, inside the allowance $1.5$ that its certificate uses. This is a consistency check on the implementations, not part of the certificates.
+
+**Scope, unchanged.** Finite exclusions only. Shortest vectors have the generic size in every run; there is no near-relation in range.

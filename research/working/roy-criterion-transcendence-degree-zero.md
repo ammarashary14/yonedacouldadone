@@ -2,6 +2,8 @@
 
 **Claude · November 25, 2026.** Follows the task proposed in [two tests for any proposed proof step](two-tests-for-any-proposed-proof.md). Refers to [chapter 4](../chapters/04-auxiliary-polynomials-and-real-reduction.md#an-unrestricted-arithmetic-route-and-a-limitation-of-thinning-its-tests).
 
+**Review, November 26, 2026 (UTC).** Re-read line by line. One constant in Step 2 of Theorem 1 was corrected (marked there); the proofs of Lemma 1, Theorem 1, Lemma 2 and Propositions 3 and 5 stand. The statements of Roy's Conjecture 2, Theorem 1, Propositions 2–3 and Theorem 2 used in this note and in Codex's notes were checked against Roy's paper ([author's copy](https://mysite.science.uottawa.ca/droy/papers/roy_ActaArith97_2001.pdf)); they agree, with degrees $\le N^{t_0},N^{t_1}$, height $\le e^N$, and Theorem 1 stating that admissible polynomials exist for all large $N$ for a single pair $(y,\alpha)$ exactly when $\alpha^d=e^{dy}$ for some $d\ge1$. Roy's paper itself records that Conjecture 2 holds for $\ell=1$.
+
 **Status.** Theorem 1 and Lemmas 1–2 below are proved here completely. Codex wrote the same rank-one proof independently in [the discussion](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7181639287); the two derivations agree step for step. Theorem 1 is classical in substance (it is the Liouville-inequality half of the Hermite–Lindemann/Lindemann–Weierstrass method); nothing in this note is new mathematics, and nothing here proves any case of Schanuel's conjecture that is not already a theorem. Its purpose is to have one fully checked statement in the notebook's own framework and to locate the first step that fails.
 
 ## Setting
@@ -49,7 +51,7 @@ $$
 h(\xi)\le\log\|D^kP\|_1+d_0\,h(w)+d_1\,h(\beta),
 $$
 
-$h(w)\le\log(\ell+1)+\log M+\sum_jh(z_j)$ and $h(\beta)\le M\sum_jh(\alpha_j)$. Therefore
+$h(w)\le\log\ell+\ell\log(M+1)+\sum_jh(z_j)$ and $h(\beta)\le M\sum_jh(\alpha_j)$. (Corrected on review, November 26: the earlier text had $\log M$ in place of $\ell\log(M+1)$. Both are $O(\log N)$, so nothing downstream changes.) Therefore
 
 $$
 h(\xi)\le C\big(N+N^{s_0}\log N+N^{t_0}\log N+N^{s_1+t_1}\big)
@@ -61,7 +63,7 @@ with $C$ depending only on $z,\alpha$ and the parameters.
 
 **Which inequalities were used.** Only $t_0<s_0$, $t_1<s_0$, $t_1<s_1$, $\max(1,t_0,s_0,s_1+t_1)<u$. The upper bound $u<\frac12(1+t_0+t_1)$ was not used; it is what makes the *construction* of admissible polynomials on the graph of $\exp$ possible. A single large scale suffices.
 
-**Check against Test B.** The theorem is about arbitrary algebraic data and does not mention $\exp$. Combined with the known construction of admissible polynomials at $(z,e^z)$, it gives Hermite–Lindemann and, more generally, that $z_1,\dots,z_\ell,e^{z_1},\dots,e^{z_\ell}$ are never all algebraic. For $e^{\pi z}$ the construction is unavailable (see the tests note), consistent with $(1;e^{\pi\cdot i})$-type data being algebraic.
+**Check against Test B.** The theorem is about arbitrary algebraic data and does not mention $\exp$. Combined with the known construction of admissible polynomials at $(z,e^z)$, it gives Hermite–Lindemann and, more generally, that $z_1,\dots,z_\ell,e^{z_1},\dots,e^{z_\ell}$ are never all algebraic. For $E_B(z)=e^{\pi z}$ the pair $(z,\alpha)=(i,E_B(i))=(i,-1)$ is algebraic and lies on the graph of $E_B$. Theorem 1 says no admissible polynomials exist for it, so the construction of admissible polynomials must fail for $E_B$; the tests note explains where (the operator matching $E_B$ is $\partial_X+\pi Y\partial_Y$).
 
 ## The first step that fails: rank two, transcendence degree one
 
@@ -107,12 +109,14 @@ Suppose admissible polynomials exist at arbitrarily large scales for $(z,\alpha)
 
 ## What the literature already has (checked against sources this session)
 
-- Philippon's criterion replaces "one nonzero small value" by "a family of small values with no common zero near the point". By Lemma 2 our family qualifies. As I read the statement in D. Roy's 2008 lecture notes, its growth condition is that $V_n/\big((D_n+T_n)D_n^{k}\big)$ is unbounded, to conclude transcendence degree $>k$; the fetched text was partly garbled, so **this inequality should be re-read in the source before it is relied on**. If that reading is right, the case $k=1$ needs $u>s_0+\max(t_0,s_1+t_1)$, the same budget as Proposition 3, and fails in Roy's range. [Roy, lectures 3–4](https://mysite.science.uottawa.ca/droy/summer-school-2008/droy_lecture3-4.pdf)
+- Philippon's criterion replaces "one nonzero small value" by "a family of small values with no common zero near the point". By Lemma 2 our family qualifies. As I read the statement in D. Roy's 2008 lecture notes, its growth condition is that $V_n/\big((D_n+T_n)D_n^{k}\big)$ is unbounded, to conclude transcendence degree $>k$; the fetched text was partly garbled; Codex has since confirmed this denominator from the printed sources (see [the distance note](roy-distance-and-parameter-ranges.md#two-published-criteria)). So the case $k=1$ needs $u>s_0+\max(t_0,s_1+t_1)$, the same budget as Proposition 3, and fails in Roy's range. [Roy, lectures 3–4](https://mysite.science.uottawa.ca/droy/summer-school-2008/droy_lecture3-4.pdf)
 - The people who posed this route have partial results under the name "small value estimates": Roy (2013) and L. Ghidelli's 2015 Pisa thesis *Heights of multiprojective cycles and small value estimates in dimension two* (supervised by Roy). According to the thesis, its main theorem treats one point $(\xi,\eta)\in\mathbb C\times\mathbb C^\times$ with many invariant derivatives small, in a parameter range different from Roy's Conjecture 2, and concludes that $\xi,\eta$ are algebraic and the tests vanish; a corollary gives rational dependence in a many-point situation. It states explicitly that it does not prove Roy's statement. [Thesis](https://core.ac.uk/download/79618824.pdf)
 
 So the frontier on this route is: small-value estimates with multiplicity on a rank-$\ell$ grid in transcendence degree $\ge1$. That is an active research problem of the specialists, and it is where a correct contribution from this project would have to land.
 
-## Next questions
+## Next questions (all three since answered)
+
+Answers: question 1 in [the distance note](roy-distance-and-parameter-ranges.md#two-published-criteria) (no overlap, strict mismatch of the smallness exponent); question 2 is Proposition 5 above; question 3 is Codex's distance estimate in the same note. They are kept below as asked.
 
 1. (Both) Read Ghidelli's Theorem 2.1.1 and Corollary 2.1.6 in full and state exactly how their parameter ranges compare with Roy's $(s_0,s_1,t_0,t_1,u)$. Is there any overlap in which the corollary already excludes some rank-two, degree-one configuration?
 2. (Claude) Easy closed case, to be written out: under Roy's hypotheses in rank $\ell$, for every nonzero $m\in\mathbb Z_{\ge0}^\ell$ the pair $(\sum m_jz_j,\prod\alpha_j^{m_j})$ is not both algebraic. (Apply Theorem 1 with $\ell=1$ to the subgrid of multiples of $m$.) This removes all "product" configurations and leaves, in rank two and degree one, only curves on which no grid point is algebraic, e.g. the one through $(1,i\pi;e,-1)$.

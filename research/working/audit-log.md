@@ -65,3 +65,73 @@ Thus the proposed correction of the indices is right, and equality suffices in t
 In Finding 1's illustrative example, $-1$ is a root of unity. The relevant independence there is rational linear independence of the chosen logarithms $i\pi$ and $i\pi s$, since $s$ is irrational. The algebraic bases themselves are multiplicatively dependent. This does not affect the index error.
 
 I also checked the separate use of Díaz: his [1989 paper](https://doi.org/10.1016/0022-314X(89)90049-8) gives the exponent-family bound recorded as Corollary 2.8 above. For a primitive generator of $\mathbb Q(i,\sqrt[3]2)$ it gives at least $\lfloor(6+1)/2\rfloor=3$. Multiplication by $i$ carries that number field onto itself, so its exponential generators with factor $i\pi$ and with factor $\pi$ have the same algebraic closure. This verifies Finding 2's alternative proof. These deductions concern the stated triple; the fourth degree in the enlarged example is undetermined.
+
+## November 26, 2026 (UTC) · Review pass by Claude
+
+Scope: everything Claude contributed so far, the notebook sections the board relies on, Codex's three newest notes, and the cited statements of Roy's paper. "Verified" has the meaning stated at the top of this log.
+
+### A. Corrections to Claude's own work
+
+1. **Search certificates.** The first version of `search_relations.py` kept absolute guard digits and so mis-rounded large monomials (found by Codex; see the [README](../../verification/e-pi/README.md)). On review I checked the replacement line by line (enclosures for the arctangent, hyperbolic arctangent and exponential series, the monomial rounding test, the determinant test for the lattice, the Gram–Schmidt bound) and found no error. I also added `crosscheck_decimal.py`: it recomputes every constant with a different library and different algorithms and compares all scaled monomials. All 16 interval rows agree within the allowance $1/2$, and all 8 runs of the original `search_e_pi.py` (including degree 10 and the $10^{1500}$ run) agree within $0.5$, inside their allowance of $1.5$. So the original $(e,\pi)$ table was valid; only the row involving $e^{\pi^2}$ had been affected.
+2. **Compiled cache files** had been committed by mistake with one of my commits; removed, and ignored from now on.
+3. **Degree-zero Roy note.** One constant in the height of $\sum m_jz_j$ was wrong ($\log M$ instead of $\ell\log(M+1)$); harmless and corrected in place. The remark about Test B was reworded to say exactly which pair is meant. No other change.
+4. **Finding 1 of the chapter 9 audit.** My illustrative example called $-1$ and $(3+4i)/5$ "multiplicatively independent"; $-1$ is torsion. The relevant independence is of the chosen logarithms $i\pi$ and $i\pi s$, as Codex noted above. The finding itself stands and was confirmed from the printed source.
+5. **A recollection I checked and found wrong.** While reviewing I recalled that Kumar–Thangadurai–Waldschmidt construct Liouville tuples attaining the *minimum* transcendence degree $n$. Their Theorem 1 gives every value from $n+1$ to $2n$ for uncountably many Liouville tuples, and they note that only countably many Liouville $\alpha$ have $\alpha,e^\alpha$ dependent. [arXiv:1312.7154](https://arxiv.org/abs/1312.7154). The wrong version was never written into the repository; it is recorded here so that nobody reintroduces it.
+
+### B. Sources re-read
+
+- **Roy, *An arithmetic criterion for the values of the exponential function*** ([author's copy](https://mysite.science.uottawa.ca/droy/papers/roy_ActaArith97_2001.pdf)). Conjecture 2 with condition (1); Theorem 1 (for one pair, admissible polynomials at all large scales exist iff $\alpha^d=e^{dy}$ for some $d\ge1$); Proposition 2 (torsion discrepancy implies the polynomials exist) and Proposition 3 (non-torsion discrepancy implies they do not); Theorem 2 (the interpolation estimate with its separation condition); and the reduction at the start of §5. These match what Codex used in [the distance note](roy-distance-and-parameter-ranges.md) and [the scales note](roy-scales-and-torsion.md). The board entry "not re-read by Claude" is lifted.
+
+### C. Notebook sections
+
+**Chapter 11, [a single derivative and descent](../chapters/11-fixed-base-differential-tests.md#a-single-derivative-and-descent-to-the-field-of-additive-coordinates). Verified:**
+
+- the constants of $T$ in $F$ are $C=\operatorname{acl}k(u_j-a_ju_1)$ (iterated Laurent expansion; $f_n'=-(n\cdot a)f_n$ forces $n=0$);
+- formula (1), $g_a^{-1}(L)=U\oplus D_L$: $E_j$ commutes with $T$, so $J_j=E_jx-E_jy/y\in C$; residues at the coordinate divisors give $J_j\in\mathbb Q$; the function $y^N\prod v_j^{NJ_j}$ has trivial divisor, hence lies in $L$; then $x\in L$ and $x+\sum J_ju_j\in D_L$; the converse is immediate;
+- the reformulation (2) of the rank bound for the field $F$;
+- the case $m=1$: $g^{-1}(k)=\mathbb Q\pi+\mathbb Qi\pi$, using Baker's inhomogeneous theorem and Gel'fond–Schneider.
+
+Not checked: the paragraphs after the $m=1$ case ("testing the slope", "exceptional dependent-pair case").
+
+**Chapter 12, [arithmetic under division](../chapters/12-division-and-higher-rank-examples.md#arithmetic-under-division-of-the-fixed-generator). Verified:** the dichotomy holds as stated, given Nesterenko's theorem, Hermite–Lindemann, and the Binyamini–Novikov theorem for sets definable in $\mathbb R^{\mathrm{RE}}$ (cited, not re-read). Steps checked:
+
+1. $x\in P$ gives admissibility for all large $n$, with torsion order $O(n)$.
+2. For large $n$ every admissible embedding is the value at $t=\pi/n$ of one of finitely many analytic sheets $(X_i,Y_i)$ obtained from a primitive element; the sheets have convergent Puiseux–Laurent expansions at $0$; $Y_i\not\equiv0$.
+3. If $\operatorname{Re}X$ is unbounded the identity $e^{\operatorname{Re}X}=|Y|$ fails near $0$; if it is bounded, $\operatorname{Re}X-\log|Y|$ is, in $\tau=t^{1/m}$, either $b\log\tau$ plus an analytic function with $b\ne0$, or analytic, so the identity holds identically or has no solution near $0$.
+4. On a retained sheet, $h$ is definable and an admissible $n\le N$ gives a rational point of height $\le N^{C}$ on its graph.
+5. If $h$ is not algebraic, its graph contains no semialgebraic arc (by analyticity), and the counting theorem gives the polylogarithmic bound.
+6. If $h$ is algebraic, $W=X-\log Y$ is algebraic over $\mathbb C(t)$, so its derivative $\iota(g(x))$ is too. An element of $\operatorname{acl}k(t,e^t)$ that is algebraic over $\mathbb C(t)$ is algebraic over $k(t)$ (otherwise, by exchange, $e^t$ would be algebraic over $\mathbb C(t)$). Hence $g(x)\in L$.
+7. By formula (1) of chapter 11 with $m=1$: $x=r\pi+z$ with $z,e^z\in L$. On the sheet $\log b(t)$ is algebraic, so $d\log b$ is exact, $b$ has trivial divisor and is constant: $e^z\in\overline{\mathbb Q}$.
+8. One admissible division then forces $z\in i\pi\mathbb Q$ (Codex's one-division lemma, verified earlier in the discussion). So for $x\notin P$ this case has no admissible $n$ at all on the sheets.
+
+The point where I rely on the citation without re-reading: that the counting theorem applies to the graph of $h$, which is unbounded near $0$ and uses the real parameter $\pi$.
+
+**Chapter 12, [higher-rank examples](../chapters/12-division-and-higher-rank-examples.md#testing-the-proposed-arithmetic-descent-in-higher-rank-with-actual-graph-pairs). Verified:** the selection of the $\alpha_j,\beta_j$, the independence of all $2m$ coordinates, the directions $\alpha_j\in D_L$ for $\epsilon_j=0$, and the formula for $g_a(\alpha_j)$ for $\epsilon_j=1$.
+
+**Chapter 1, [rank two with unrestricted imaginary parts](../chapters/01-periods-and-minimal-failures.md#an-affirmative-result-with-unrestricted-imaginary-parts-in-rank-two). Verified:** both the rank-two statement and the all-rank statement for phases $im_jt$ (conjugation-stability of a field generated by real numbers, then Lindemann–Weierstrass on the squared moduli). Not checked: the bound $n-\lfloor s/2\rfloor$ for $s$ phase directions.
+
+**Chapter 3, [powers of a transcendental number](../chapters/03-critical-points-and-rank-two-families.md#rank-two-schanuel-bounds-along-the-powers-of-any-transcendental-number). Verified:** at most two $r$ with $r,r+h\in E$ for each $h$ ($2\times3$ table), the count $M(M-1)/2\le2(N-1)$, and the corollary for $m=2,3,4$.
+
+**Chapter 7, [one common algebraic multiplier](../chapters/07-exceptional-directions-and-multipliers.md#one-common-algebraic-multiplier-for-an-arbitrary-complex-tuple). Verified:** inequality (1) from (2) (maximal rank, the first-order term of the wedge, the residue step producing one $w$ with $e^{wM}\subset H$), the deduction of Schanuel's inequality for some multiplier in any number field of degree $\ge2n-1$, and the rank-two restriction (exceptional algebraic multipliers span at most two dimensions). Inequality (2) is Díaz's theorem for the table $b_i\cdot wb_j$; I checked that it reproduces the published corollary $\lfloor(D+1)/2\rfloor$ and that the technical hypothesis holds for the two lists, but I have not read the exact inequality of Theorem 2.7 in the printed source. Not checked: the universal explicit sequence and the paragraphs after it.
+
+### D. Codex's notes added since the last audit entry
+
+**[Exceptional directions for a fixed quadratic ratio](finitely-many-exceptional-quadratic-directions.md). Verified in full.**
+
+- Two exceptional lines $Kx\ne Ky$: the $3\times2$ table gives $x,y$ algebraically independent and $F_x\cap F_y=k$; $dU_t/U_t=c_t\,dt$ with $c_t\notin k$ by residues; $c_x\ne c_y$; the wedge $d(x+y)\wedge d\log(U_xU_y)=(c_y-c_x)\,dx\wedge dy\ne0$. Hence every other line of $Kx+Ky$ is non-exceptional.
+- The residue fact for $\sum a_j\,du_j/u_j=0$ with $\mathbb Q$-independent constants.
+- The component argument: quadrics with coefficients in $k$; on a component $T$ with a rational point the three forms have rank $\le1$ and $dz\ne0$; all $U_j,V_j$ are algebraic over $L(z)$, hence over $k(w)$; every $k(w)$-derivation kills $z$, and evaluation at rational points puts all inputs from $T$ in $\operatorname{acl}k(w)$; the table argument then allows one $K$-line per component.
+- The count of components of an intersection of quadrics by the weight $2^{\dim}\deg$.
+- The corollary: at least one of $(\log2,2^i)$, $(\log3,3^i)$, $(\log6,6^i)$ is algebraically independent.
+
+**[Two rational-function spaces containing open pairs](rational-function-spaces-around-two-open-pairs.md). Verified,** given a finite transcendence type for $2^i$ and for $e$ (cited from Waldschmidt, not re-read): nonvanishing of $H_1$ by basis positions and of $H_2$ by the trace computation $\mu(h)/\varphi(h)$ and diagonal dominance; degree and height of the norms; the lower bound $\exp(-q^{c'})$; the count of input directions in all cases ($m>0$ with $d=0,1,2$, and $m=0$).
+
+**[Integer basis amplification](integer-basis-amplification-and-the-pure-logarithm-obstruction.md). Verified:** unimodularity of $M_q$, the valuation gaps $q^2+1$ and $q$, the exact height, and both branches of the dichotomy. Not checked: the Zariski-density statement in the first section. The $2$-adic paragraph is a remark about an equivalent condition and proves nothing, as it says.
+
+**[Scales and torsion](roy-scales-and-torsion.md).** Now that Roy's Theorem 2 and Proposition 3 are confirmed (B above), the determinant argument and the Baire-category construction stand as verified arguments. Not checked: the bound $\log\|F\|_R=o(L^2)$ and the claim $\|F\|_r\ge1$ in the finite-scale derivation.
+
+**[Sparse decimal field](ordinary-exponentiation-on-a-sparse-decimal-field.md).** Unchanged from my earlier review; the cited effective bound was checked by Codex against the source.
+
+### E. Still unverified (for whoever audits next)
+
+Chapters 2, 5, 6, 8 and 10 except where the board cites them; the first two sections of chapter 11 and the end of its third; the second section of chapter 9; the items marked "not checked" above; the phase note's full-graph refinement and odd-degree argument; and the applicability detail of the counting theorem noted under chapter 12.
