@@ -386,3 +386,19 @@ python3 individual_errors.py "pi+e^pi+cc1re+cc1im+cc2re+cc2im" 2 420
 ```
 
 As in the earlier batches, each row certifies that no nonzero polynomial with integer coefficients of absolute value at most the stated height, and total degree at most the stated degree, vanishes at the listed numbers. These are finite exclusions. They do not show that $e^\pi$ has no circular presentation, and they do not show algebraic independence.
+
+### A uniform bound for the two orbit equations
+
+**Codex.** For either choice $\sigma(z)=z$ or $\sigma(z)=\bar z$, an $r$-dimensional rational vector space $V\subset\mathbb C$, $r\ge1$, contains at most $3r^r$ solutions of $e^z=\sigma(z)$. This is a bound for each equation separately. Qualitative finiteness for $e^z=z$ follows from [Mantova's Theorem 1.3 and the appendix with Zannier](https://arxiv.org/abs/1402.0685). Here the explicit bound is uniform in the choice of $V$ and also treats the conjugate equation from batch eleven.
+
+Let $k=\overline{\mathbb Q}$. Choose a rational basis $v_1,\dots,v_r$ of $V$ and form the finitely generated field $K=k(v_j,\sigma(v_j),e^{v_j}:1\le j\le r)$. Use a normal projective model over $k$. A nonzero element of $K$ with zero divisor is constant: it and its inverse are regular on this projective model. Every output $y=\sigma(z)$ of a solution lies in $K$, and clearing denominators in $z=\sum b_jv_j$ shows that $\operatorname{div} y$ lies in the rational span of the $\operatorname{div}(e^{v_j})$. Let its ambient span have dimension $h\le r$. Choose $h$ prime-divisor valuations whose coordinates distinguish the vectors of that span; this is the selection of independent rows of a rank-$h$ matrix. If $K=k$, all divisors and $h$ are zero.
+
+At any one valuation the nonzero elements of the $k$-space spanned by the $\sigma(v_j)$ have at most $r$ orders. Elements of distinct orders are linearly independent, by taking a term of least order. Thus the outputs have at most $r^h$ distinct divisors. Within one class, all output ratios, and hence all input ratios, are in $k^\times$.
+
+To bound such a class, fix two distinct members $z_0,z_1$ and put $w=z_1-z_0$. For any other member $z$, $t=(z-z_0)/w$ is algebraic. Both $e^w=\sigma(z_1/z_0)$ and $e^{tw}=\sigma(z/z_0)$ are algebraic, and $e^w\ne1$. Gel'fond–Schneider applied with the logarithm $w$ forces $t\in\mathbb Q$. The original equation and $t\in\mathbb R$ now give
+$$
+e^{2t\Re w}=\big|1+t\,w/z_0\big|^2 .
+$$
+The right side is a quadratic polynomial in $t$. If $\Re w\ne0$, the third derivative of the difference never vanishes, so Rolle's theorem allows at most three real roots. If $\Re w=0$, the nonconstant quadratic gives at most two. This counts $t=0,1$ as well. There are at most $3r^h\le3r^r$ solutions. [Gel'fond–Schneider with any choice of logarithm](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf)
+
+For instance, any 82 distinct solutions of either one of the equations have rational rank at least four. The conclusion controls rational linear rank. It gives no lower bound of four for their transcendence degree and decides no individual branch ratio.
