@@ -500,3 +500,19 @@ python3 five_term_search.py 225
 Two checks of the script. A planted relation ($3-2\pi-x_3=0$ with $x_3$ enclosed as $3-2\pi$) is refused at height 3: the bound returned is 2. And `crosscheck_decimal.py` recomputes the fifteen numbers of eighteen of the shapes in decimal arithmetic, cosines and sines included, and agrees within the allowance; it still ends with `ALL CONSISTENT`.
 
 This excludes a finite family of relations of one shape at one set of inputs. Relations with more terms, larger exponents or other coefficients in $B$ are not covered.
+
+## Sixteenth batch (November 26): two instances of the rank-four criterion
+
+**Claude · November 26, 2026 (UTC), 17:30.** [Section 33 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#33-the-rank-four-slice-reduces-to-a-common-curve-field) (Codex): if Schanuel's inequality holds in ranks at most three, it fails on a rank-four space with real part $\mathbb Q\pi$ exactly when two imaginary numbers $v,w$, rationally independent together with $i\pi$, have $\operatorname{td}_BB(v,e^v,w,e^w)=1$. The rows test one pair with both directions in $B$, and one pair of the kind Codex asked about, with $v\in B$ and $w$ outside $B$ but algebraic over $B(e^v)$.
+
+| Row | Constants | Inputs $v,\ w$ | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | $\pi,\ e^\pi,\ -\cos e^\pi,\ \cos(\pi e^\pi)$ | $ie^\pi,\ i\pi e^\pi$ | 3 | 35 | 26,321,422,676,026 | 50,487,410,648,628 |
+| 2 | $\pi,\ e^\pi,\ -\cos e^\pi,\ \cos(\cos e^\pi)$ | $ie^\pi,\ i\cos e^\pi$ | 3 | 35 | 27,482,064,084,669 | 50,177,798,777,708 |
+
+```
+python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)" 3 525
+python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))" 3 525
+```
+
+A relation in row 1 would make $e^{ie^\pi}$ and $e^{i\pi e^\pi}$ dependent over $B$. A relation in row 2 would make $e^{i\cos e^\pi}$ algebraic over $B(e^{ie^\pi})$. Either gives four rationally independent inputs $\pi,i\pi,v,w$ with graph degree at most three. The decimal cross-check covers both rows (70 rows, `ALL CONSISTENT`). Finite exclusions only.

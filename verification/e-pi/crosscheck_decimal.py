@@ -97,6 +97,7 @@ def _constants(prec):
     c['-cos(ln6)'] = -dcos(c['ln6'], prec)
     c['cos1'] = dcos(Decimal(1), prec)
     c['cos(pi^2)'] = dcos(pi * pi, prec)
+    c['cos(cos(e^pi))'] = dcos(dcos(c['e^pi'], prec), prec)
     c['e^(1/pi)'] = (1 / pi).exp()
     c['cos(1/pi)'] = dcos(1 / pi, prec)
     c['cos(pi*e^pi)'] = dcos(pi * c['e^pi'], prec)
@@ -194,7 +195,8 @@ def interval_rows():
             ("pi+cos1", 8, 675), ("pi+cos(pi^2)", 8, 675), ("pi+cos(1/pi)", 8, 675),
             ("pi+e^pi+e^(pi^2)+cos(e^pi-7pi)", 3, 525), ("pi+e^pi+e+cos(e^pi-7pi)", 3, 525),
             ("pi+e^pi+e^(1/pi)+cos(pi*e^pi)", 3, 525),
-            ("pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^pi)", 2, 420)]
+            ("pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^pi)", 2, 420),
+            ("pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)", 3, 525), ("pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))", 3, 525)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

@@ -282,6 +282,7 @@ These use Lindemann–Weierstrass, Gel'fond–Schneider, Nesterenko, Ax, complex
 | $x\in B\cap\mathbb R$ lies outside $\mathbb Q\pi+\overline{\mathbb Q}$, $v\in B\cap i\mathbb R$ lies outside $A=\operatorname{acl}\mathbb Q(\pi)$, and each output is algebraic over $B$ with the other adjoined | $e^\pi\in\operatorname{ecl}_-(e^x)$ and $\pi\in\operatorname{ecl}_+(e^v)$; both outputs lie in $(P\cap N)\setminus B$ if $\pi\notin E_+$ and $e^\pi\notin E_-$ | Codex, §26, §27; Claude, §28 |
 | a trinomial relation between $e^x$ and $e^v$ has a support without the reflection symmetry | both numbers lie in $B$ | Codex, §27 |
 | the inequality fails on a space $V$ with $\operatorname{Re}V=\mathbb Q\pi$ (respectively $\operatorname{Im}V=\mathbb Q\pi$) | it fails on an imaginary (respectively real) subspace of $V$, or $e^\pi\in E_-$ (respectively $\pi\in E_+$) | Claude, §34, using Codex's §19 and Lemma 3; rank four exactly in Codex, §33 |
+| the inequality holds for imaginary spaces and fails on some $V$ with $\operatorname{Re}V=\mathbb Qa$, $a$ real | $a$ and $e^a$ lie in $E_-$ (and conversely, unconditionally); so only countably many real lines are exceptional | Codex, §35 |
 
 For the mixed pair with the stated input exclusions, a dependence gives four rationally independent inputs $\pi,i\pi,x,v$ and graph degree at most three. This is the contradiction to Schanuel. Membership in a closure that already names an output must be interpreted with its hypotheses.
 

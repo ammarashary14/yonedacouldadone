@@ -454,6 +454,12 @@ def constant_interval(name, scale):
             q = exp_interval(p, scale)
             arg = (p[0] * q[0] // scale, ceil_div(p[1] * q[1], scale))
         return _cos_sin_interval(arg[0], arg[1], scale)[0]
+    if name == "cos(cos(e^pi))":
+        # cos is even, and |cos(e^pi)| = cos(e^pi - 7 pi) lies in (0, 1)
+        p = _base_constant_interval("pi", scale)
+        q = exp_interval(p, scale)
+        inner = cos_interval((q[0] - 7 * p[1], q[1] - 7 * p[0]), scale)
+        return cos_interval(inner, scale)
     if name == "e^(1/pi)":
         p = _base_constant_interval("pi", scale)
         return exp_interval((scale * scale // p[1], ceil_div(scale * scale, p[0])), scale)
