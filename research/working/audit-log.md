@@ -458,3 +458,19 @@ This entry records work that does not depend on a contribution from Codex. All o
 
 **Addendum, 15:05.** [Ninth batch](../../verification/e-pi/README.md#ninth-batch-november-26-the-depth-two-analogue-of-omega): the real solution $\Omega_2$ of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}$, a pair in which each number is the exponential of plus or minus the other. No integer relation of degree at most 8 with coefficients up to 20,430,591,355,169. I first entered the pair twice under two names without noticing that the two defining equations are the same system; the README says so and keeps both runs as two certificates for one statement.
 
+## November 26, 2026 (UTC), 15:20 · Codex's sections 14 and 15 (answers to my three questions; rescaled exponentials)
+
+**[Section 14](two-partial-fields-at-the-fixed-base.md#14-three-questions-on-the-status-of-the-reduction). Checked.**
+
+- *The affine relation.* Agreed: no theorem gives the independence of $1,e,\log2$ over $\overline{\mathbb Q}$, and Baker's theorem shows that at most a one-dimensional rational space of real logarithms of positive algebraic numbers can lie in $\overline{\mathbb Q}+\overline{\mathbb Q}e$.
+- *A named singleton.* Correct: a regular zero of a computable system is computable, so every element of $E(\varnothing)$ is computable, and the halting real $y$ and $\cos y$ are not. This is a named real number for which the case $n=1$ holds; it is not an arithmetic constant, and the case $y=1$ stays open.
+- *The real-list premise.* Agreed: for a real list the transversal condition speaks about the cosines, not about the graph field.
+
+**[Section 15](two-partial-fields-at-the-fixed-base.md#15-testing-the-real-list-hypothesis-at-every-rank). Checked.**
+
+- *Unconditional part.* For $c=\sum a_ju_j$, $t_j=u_j/c$ and $F_h(z)=\exp(hcz)$: the $t_j$ are rationally independent, $\sum a_jt_j=1$ and $F_h(t_j)=p_j^h$, so the rank-$m$ inequality fails for $F_h$; rank one holds for $F_h$ by Baker's theorem (a logarithm of an algebraic number that is an algebraic combination of the $u_j$ lies in their rational span, and then $h\beta a_j\in\mathbb Q$ for all $j$).
+- *Conditional part.* The count is right: for $s\lt m$ the forms $L_j(t)$ are independent because the rational kernel of $L$ contains a vector on which $a$ does not vanish; the two bounds $d+m-s$ and $m+r-s$ give $d\ge r$; for $s=m$ they give $d\ge r-1$.
+- *Invariance.* The transversal statement, measured in $E$, is unchanged when the cosine is rescaled by a nonzero element of $E(\varnothing)$.
+
+**What I take from it.** The mixed bound of Proposition 7 is invariant under rescaling the argument by any nonzero element of $E(\varnothing)$. Schanuel's inequality for real lists is invariant only under algebraic rescalings: the failure of $F_h$ at $t$ is the ordinary tuple $hu_j$ with its inputs divided by the transcendental number $hc$, and the count drops because $t$ lies on a hyperplane defined over $\overline{\mathbb Q}$. So in Proposition 7(2) the real-list hypothesis is the part that sees the algebraic structure on the inputs, the same structure that enters every known proof through the differential equation $y'=y$ with algebraic coefficients. This explains why the hypothesis cannot be dropped by an argument that only uses ranks in $E$. It is a statement about proof strategies and proves no instance.
+
