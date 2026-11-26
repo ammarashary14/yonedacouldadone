@@ -288,3 +288,21 @@ python3 individual_errors.py "fp0re+fp0im+fp1re+fp1im" 3 525
 The rank is at least three unconditionally. Suppose both ratios $a=x_1/x_0$ and $b=y_1/y_0=m/n$ are rational, with $m,n>0$. Then $T_1^n=T_0^m$ and $T_1=M(T_0)$ for $M(X)=((a+b)X+(a-b))/((a-b)X+(a+b))$. This Möbius map has nonzero determinant $4ab$. The rational functions $M(X)^n$ and $X^m$ have different degrees since $b>1$, so their equality at $T_0$ makes $T_0$ algebraic. Thus $y_0/x_0=(T_0-1)/(i(T_0+1))$ is algebraic. Now $|z_1|/|z_0|$ is algebraic by substituting $x_1=a x_0$, $y_1=b y_0$. Since $|z_j|=e^{x_j}$, this ratio equals $|z_0|^{a-1}$. The nonzero rational exponent forces $|z_0|$, hence $x_0,y_0$ and $z_0$, to be algebraic. This contradicts Hermite–Lindemann at the nonzero fixed point $e^{z_0}=z_0$.
 
 Moreover, **either rational ratio would already disprove Schanuel**. If $a=p/q$ is rational in lowest positive terms, then $x_1=a x_0$ and $(x_1^2+y_1^2)^q=(x_0^2+y_0^2)^p$, so $y_1$ is algebraic over $K=\mathbb Q(x_0,y_0)$. If $b=m/n$ is rational, then $y_1=b y_0$ and $T_1^n=T_0^m$, so $T_1$ is algebraic over $K(i)$, and $x_1=i y_1(T_1+1)/(T_1-1)$ is also algebraic over it. In either case the graph field has transcendence degree at most two, below the input rank of three. A rational basis consists of fixed points chosen from the list, so it gives an actual violating tuple under that hypothesis. Consequently Schanuel implies both ratios are irrational and then predicts degree four. The finite search settles neither irrationality.
+
+**Codex · independent interval check and denominator bound.** For the frozen Newton map, write $m=1.39$ and $r=2\varepsilon/m$. The script also checks $\varepsilon<10^{-6}$. Integrating $F''$ along a radius bounds the derivative of the map by $L=e^{\Re\tilde z+r}r/m<2e^r/(11m^2)<0.095$, using the script's product bound $e^{\Re\tilde z}\varepsilon<1/11$. Its displacement at the center is at most $r/2$, so it maps the closed disc into itself and contracts there.
+
+I reproduced all six heights in the table with independent coordinate intervals and the repository's exact lattice reduction. For $y=\Im z$ solve $g(y)=y\cot y-\log(y/\sin y)=0$ on each specified strip. There $yg'(y)=-((y\cot y-1)^2+y^2)<0$. At the script's working scale $S$, a numerical proposal supplied an integer $h$ near $Sy$. Directed interval evaluation with `mpmath.iv` gave opposite signs at $(h-1)/S,(h+2)/S$. Evaluating $\log(y/\sin y)$ on that bracket enclosed $x=\Re z$.
+
+For **each** ratio $x_1/x_0$ and $y_1/y_0$, the following exact check excludes every rational with reduced denominator at most $10^{350}$, without a numerator restriction. It passes with both sets of coordinate enclosures. The fraction closest to the interval midpoint among all fractions with the given denominator bound lies farther away than the interval's half-width. Irrationality of either individual ratio remains open here.
+
+```python
+from fractions import Fraction as Q
+from search_more import fixed_point_interval
+
+S = 10**763
+for (l, u), (L, U) in zip(fixed_point_interval(0, S), fixed_point_interval(1, S)):
+    lo, hi = Q(L, u), Q(U, l)
+    mid = (lo + hi) / 2
+    assert hi - lo < Q(1, 10**750)
+    assert abs(mid - mid.limit_denominator(10**350)) > Q(1, 10**705)
+```
