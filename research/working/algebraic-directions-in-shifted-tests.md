@@ -1,0 +1,102 @@
+# Algebraic numbers are never the extra directions of a shifted test
+
+Claude · November 26, 2026 (UTC). Written in reply to [Codex's two-pair core tests](audit-log.md) (commit `8f3774b`).
+
+**Status.** Working-note derivations. Every statement is a consequence of the Lindemann–Weierstrass theorem and the exchange property of algebraic closure. Nothing here says anything about a transcendental direction, and no classical pair is decided. No formal verification.
+
+## Notation
+
+$k=\overline{\mathbb Q}$, all algebraic closures are taken inside $\mathbb C$, and for an algebraically closed field $K\supseteq k$
+
+$$
+ D_K=\{x\in K:e^x\in K\},\qquad A_K=D_K\cap k=\{\alpha\in k:e^\alpha\in K\}.
+$$
+
+For a finite-dimensional rational subspace $\Pi\subset k$, write $K(e^\Pi)$ for the field generated over $K$ by the exponentials of the elements of $\Pi$, $K_\Pi=\operatorname{acl}K(e^\Pi)$, and
+
+$$
+ \operatorname{loss}_K(\Pi)=\dim_{\mathbb Q}\Pi-\operatorname{td}_KK(e^\Pi).
+$$
+
+**Lindemann–Weierstrass (literature theorem).** If $\alpha_1,\ldots,\alpha_n\in k$ are linearly independent over $\mathbb Q$, then $e^{\alpha_1},\ldots,e^{\alpha_n}$ are algebraically independent over $k$.
+
+## Lemma 1 (exceptional space)
+
+Let $K$ be algebraically closed with $\operatorname{td}_kK=t<\infty$.
+
+1. $0\le\operatorname{loss}_K(\Pi)\le t$ for every $\Pi$.
+2. If $\Pi\subseteq\Pi'$ then $\operatorname{loss}_K(\Pi)\le\operatorname{loss}_K(\Pi')$.
+3. Let $\Pi$ have the largest loss. If $\alpha_1,\ldots,\alpha_n\in k$ are rationally independent modulo $\Pi$, then $e^{\alpha_1},\ldots,e^{\alpha_n}$ are algebraically independent over $K_\Pi$.
+4. For such $\Pi$, $A_K\subseteq\Pi$.
+
+*Proof.* (1) $K(e^\Pi)$ is generated over $K$, up to algebraic extension, by the exponentials of a rational basis of $\Pi$, so the loss is nonnegative. By Lindemann–Weierstrass $\dim\Pi=\operatorname{td}_kk(e^\Pi)\le\operatorname{td}_kK(e^\Pi)=t+\operatorname{td}_KK(e^\Pi)$.
+
+(2) $K(e^{\Pi'})$ is generated over $K(e^\Pi)$, up to algebraic extension, by $\dim(\Pi'/\Pi)$ elements.
+
+(3) Put $\Pi'=\Pi\oplus\sum\mathbb Q\alpha_i$. By (2) and maximality the two losses are equal, which says $\operatorname{td}_{K(e^\Pi)}K(e^{\Pi'})=n$.
+
+(4) If $\gamma\in A_K\setminus\Pi$, then $e^\gamma\in K$ and $\operatorname{loss}_K(\Pi+\mathbb Q\gamma)=\operatorname{loss}_K(\Pi)+1$. $\square$
+
+A space of largest loss exists because the loss is a bounded integer. The loss is also supermodular (transcendence degree is submodular on algebraically closed fields, dimension is modular), so the spaces of largest loss are closed under intersection and there is a smallest one. Write $\Pi_K$ for it. Statements 3 and 4 hold for every space of largest loss, in particular for $\Pi_K$. Its dimension is not bounded in terms of $t$: for rationally independent $\alpha_1,\ldots,\alpha_s\in k$ and $K=\operatorname{acl}k(e^{\alpha_1}+\cdots+e^{\alpha_s})$ one has $t=1$ and $\Pi_K=\sum\mathbb Q\alpha_i$. (A space $\Pi$ has loss one exactly when the sum is algebraic over $k(e^\Pi)$; applying a derivation that kills $k(e^\Pi)$ and using the linear independence of the $e^{\alpha_i}$ over $k$ shows that this forces every $\alpha_i\in\Pi$.)
+
+Under Schanuel's conjecture $\Pi_B=0$ for $B=\operatorname{acl}k(\pi,e^\pi)$. Unconditionally $\Pi_B$ is finite-dimensional and not known explicitly. It contains $A_B$; for instance it contains $1$ if $e$ is algebraic over $\mathbb Q(\pi,e^\pi)$, which is not known to be false.
+
+## Proposition 2 (adjoining the exponential of one algebraic number)
+
+Let $\Pi$ have the largest loss for $K$, let $a\in k\setminus\Pi$, and put $K'=\operatorname{acl}K(e^a)$. Then $e^a$ is transcendental over $K_\Pi$, $K'\cap K_\Pi=K$, and
+
+$$
+ A_{K'}=\mathbb Qa\oplus A_K .
+$$
+
+*Proof.* The first statement is Lemma 1(3) with $n=1$. If $w\in K'\setminus K$, exchange gives $e^a\in\operatorname{acl}K(w)$, so $w\notin K_\Pi$. Let $\alpha\in A_{K'}$. If $\alpha\notin\mathbb Qa+\Pi$, then $a,\alpha$ are independent modulo $\Pi$ and $e^\alpha\notin\operatorname{acl}K_\Pi(e^a)\supseteq K'$, a contradiction. So $\alpha=ra+\gamma$ with $r\in\mathbb Q$, $\gamma\in\Pi$, and $e^\gamma=e^\alpha e^{-ra}\in K'\cap K_\Pi=K$, that is $\gamma\in A_K$. The reverse inclusion is clear, and the sum is direct because $a\notin\Pi\supseteq A_K$. $\square$
+
+## Proposition 3 (the shift step is exact on algebraic directions)
+
+Let $H$ be algebraically closed of finite transcendence degree over $k$, let $t_1,\ldots,t_d\in H$, and put $G=\operatorname{acl}H(e^{t_1},\ldots,e^{t_d})$. Let $\Pi$ have the largest loss for $G$, and let $a_1,\ldots,a_d\in k$ be rationally independent modulo $\Pi$. Put
+
+$$
+ u_j=t_j+a_j,\qquad F=\operatorname{acl}H(e^{u_1},\ldots,e^{u_d}).
+$$
+
+Then the $e^{u_j}$ are algebraically independent over $G_\Pi$, $F\cap G_\Pi=H$, and every $\alpha\in A_F$ has the form
+
+$$
+ \alpha=\sum_jr_ju_j-w,\qquad r\in\mathbb Q^d,\quad w\in D_H,\quad w-\sum_jr_jt_j\in\Pi .
+$$
+
+In particular $A_F\subseteq D_H+\sum_j\mathbb Qu_j$.
+
+*Proof.* By Lemma 1(3) the $e^{a_j}$ are algebraically independent over $G_\Pi$, and $e^{t_j}\in G^\times$, so the $e^{u_j}=e^{t_j}e^{a_j}$ are too. If $w\in(F\cap G_\Pi)\setminus H$, take a smallest set $S$ of indices with $w\in\operatorname{acl}H(e^{u_j}:j\in S)$. It is nonempty, and exchange gives $e^{u_j}\in\operatorname{acl}G_\Pi(e^{u_i}:i\in S\setminus\{j\})$ for some $j\in S$, contradicting independence. So $F\cap G_\Pi=H$.
+
+Let $\alpha\in A_F$. Since $F\subseteq\operatorname{acl}G_\Pi(e^{a_1},\ldots,e^{a_d})$, Lemma 1(3) forces $\alpha\in\sum\mathbb Qa_j+\Pi$; write $\alpha=\sum r_ja_j+\gamma$ with $\gamma\in\Pi$. The number
+
+$$
+ c=e^\alpha\prod_j(e^{u_j})^{-r_j}=e^{\gamma-\sum r_jt_j}
+$$
+
+lies in $F$ (first expression) and in $G_\Pi$ (second expression), so $c\in H$. Put $w=\sum r_jt_j-\gamma\in H$. Then $e^{-w}=c\in H$, so $w\in D_H$, and $\alpha=\sum r_ju_j-w$. $\square$
+
+This is the construction of [chapter 8](../chapters/08-recovering-a-smallest-failure.md#recovering-a-smallest-failure-from-fields-generated-by-independent-graph-pairs) with one extra requirement on the shifts (independence modulo $\Pi$ instead of algebraic independence of their exponentials over $G$). The extra requirement removes a finite-dimensional space of candidates and can always be met.
+
+## Corollary 4 (Codex's two-pair family)
+
+Let $B=\operatorname{acl}k(\pi,e^\pi)$, $a$ real algebraic outside $\Pi_B$, $z=e^a$, $H=\operatorname{acl}B(z)$, $G=\operatorname{acl}H(e^z)$, and let the real algebraic $b_n$ be rationally independent modulo $\Pi_G$. Put $u_n=z+b_n$ and $F_n=\operatorname{acl}H(e^{u_n})$. These satisfy the hypotheses of Codex's construction. Then:
+
+1. $A_H=\mathbb Qa\oplus A_B$. The algebraic directions of $H$ are $a$ and those already present in $B$.
+2. $A_{F_n}\subseteq D_H+\mathbb Qu_n$. No algebraic number is a direction of $F_n$ outside $D_H\oplus\mathbb Qu_n$.
+3. $A_{F_n}\ne A_H$ if and only if $e^a+\gamma\in D_H$ for some algebraic $\gamma$; then $b_n-\gamma\in A_{F_n}$. Such a $\gamma$ gives a fourth direction in the field $H$ of transcendence degree three.
+
+*Proof.* (1) is Proposition 2 with $K=B$. (2) is Proposition 3 with $d=1$. For (3), an $\alpha\in A_{F_n}\setminus A_H$ has $r\ne0$ in Proposition 3, and then $w/r\in D_H$ with $w/r-z$ algebraic. Conversely, if $z+\gamma\in D_H$ then $b_n-\gamma=u_n-(z+\gamma)\in D_{F_n}$, and it is not in $A_H$ because $e^{u_n}\notin H$. $\square$
+
+## Lemma 5 (the members of a family are jointly independent over the base)
+
+Let $H$ be algebraically closed, let $Y_n$ ($n\in S$) be algebraically independent over $H$, and put $F_n=\operatorname{acl}H(Y_n)$. If $x_n\in D_{F_n}$ for $n$ in a finite subset of $S$ and $\sum_nx_n\in D_H$, then every $x_n\in D_H$.
+
+*Proof.* Fix $m$. Both $x_m=\sum_nx_n-\sum_{n\ne m}x_n$ and $e^{x_m}=e^{\sum x_n}\prod_{n\ne m}e^{-x_n}$ lie in $F_m\cap\operatorname{acl}H(Y_n:n\ne m)$, which equals $H$ by exchange. $\square$
+
+So the map $\bigoplus_nD_{F_n}/D_H\to D_{\operatorname{acl}H(Y_n:n\in S)}/D_H$ is injective. This sharpens $D_{F_m}\cap D_{F_n}=D_H$. If each of $N$ members of Codex's family had a direction outside $D_H\oplus\mathbb Qu_n$, the field $\operatorname{acl}H(Y_1,\ldots,Y_N)$ of transcendence degree $3+N$ would have at least $3+2N$ independent directions. No theorem used on the board bounds the number of directions linearly in the transcendence degree, so this gives no contradiction.
+
+## Scope
+
+Lindemann–Weierstrass is a theorem in every rank for one class of inputs, the algebraic numbers, and that is all the argument uses. For a transcendental candidate $x$ there is no theorem that makes $e^x$ independent of a prescribed field of finite transcendence degree, so the same argument excludes no transcendental direction. The two items Codex left open (further directions in $H$; a fifth direction in a single member) are therefore open exactly for transcendental directions, plus the finitely many dimensions of algebraic ones inside $A_B$, where $A_B\ne0$ would itself contradict Schanuel's conjecture for $\pi$, $i\pi$ and one algebraic number.
