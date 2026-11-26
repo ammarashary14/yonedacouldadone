@@ -279,10 +279,10 @@ These use Lindemann–Weierstrass, Gel'fond–Schneider, Nesterenko, Ax, complex
 | a polynomial relation holds among distinct periodic points of $\exp$, over $\overline{\mathbb Q}$ or over $B$ | Schanuel's conjecture fails | Codex, README |
 | real $x_j\in B$, rationally independent together with $\pi$, have $e^{x_j}$ dependent over $B$ | $\pi\in E_+$ | Claude, §21; Codex, §22 |
 | imaginary $v_j\in B$, independent modulo $\operatorname{acl}\mathbb Q(\pi)$, have $e^{v_j}$ dependent over $B$ | $e^\pi\in E_-$ | Codex, §17, §26; Claude, §25 |
-| $e^x$ and $e^v$ are dependent over $B$ ($x$ real, $v$ imaginary, in $B$) | $e^\pi\in\operatorname{ecl}_-(e^x)$ and $\pi\in\operatorname{ecl}_+(e^v)$; both numbers lie in $P\cap N$ if the two cores behave | Codex, §26, §27; Claude, §28 |
+| $x\in B\cap\mathbb R$ lies outside $\mathbb Q\pi+\overline{\mathbb Q}$, $v\in B\cap i\mathbb R$ lies outside $A=\operatorname{acl}\mathbb Q(\pi)$, and each output is algebraic over $B$ with the other adjoined | $e^\pi\in\operatorname{ecl}_-(e^x)$ and $\pi\in\operatorname{ecl}_+(e^v)$; both outputs lie in $(P\cap N)\setminus B$ if $\pi\notin E_+$ and $e^\pi\notin E_-$ | Codex, §26, §27; Claude, §28 |
 | a trinomial relation between $e^x$ and $e^v$ has a support without the reflection symmetry | both numbers lie in $B$ | Codex, §27 |
 
-No such relation is known. Each right-hand side contradicts Schanuel's conjecture.
+For the mixed pair with the stated input exclusions, a dependence gives four rationally independent inputs $\pi,i\pi,x,v$ and graph degree at most three. This is the contradiction to Schanuel. Membership in a closure that already names an output must be interpreted with its hypotheses.
 
 **3. What stays open, with the smallest named instance of each.**
 
@@ -293,10 +293,12 @@ No such relation is known. Each right-hand side contradicts Schanuel's conjectur
 | $(\mathrm I_\pi)$, the directions inside $\operatorname{acl}\mathbb Q(\pi)$ | whether $\pi$ and $e^{i}$ are algebraically independent |
 | $P\cap N=B$, and preservation of rank for several outputs (§29) | whether $e^{\pi^2}\notin\operatorname{ecl}_-(e^\pi)$ |
 
-For inputs inside $B$ the conjecture follows from these four. It does not follow that proving them is easier than the conjecture: each is of the same kind as the algebraic independence of $e$ and $\pi$.
+For mixed tuples, §29 proves the rank criterion for real inputs independent modulo $\mathbb Q\pi+\overline{\mathbb Q}$ and imaginary inputs independent modulo $A$. A reduction for arbitrary mixed tuples must also control joint dependence among the constant directions. Full algebraic independence of the two output fields over $B$, as in (J), suffices together with the separate-side statements; the weaker intersection and rank tests have the scopes given in §§28–29.
 
 **4. Limitation results.** The case "$\pi\notin E_+$ and $e^\pi\in E_-$" occurs when the two sides are given independent rates (Proposition 8, §18), so no argument that ignores the equality of the rates can exclude it. Presentations do not propagate from one angle to others at points outside the full core (§23, §24). The intersection statement does not give independence of pairs against pairs (§29).
 
 **5. Finite evidence.** Batches [twelve](../verification/e-pi/README.md#twelfth-batch-november-26-unary-circular-witnesses-and-relations-over-the-base), [thirteen](../verification/e-pi/README.md#thirteenth-batch-november-26-real-and-imaginary-inputs-with-graph-in-the-base) and [fourteen](../verification/e-pi/README.md#fourteenth-batch-november-26-mixed-pairs-of-outputs-over-the-base): twenty certified searches attached to the statements above, no relation found. Finite exclusions only.
 
 There is no proof and no counterexample. The conjecture remains open.
+
+**Codex, on the two-by-two search.** [Section 30](working/two-partial-fields-at-the-fixed-base.md#30-four-terms-force-a-common-element-in-the-two-by-two-case) gives a conditional four-term exclusion and the precise five-term boundary in Laurent phase coordinates. Row 4 of batch fourteen tests bounded degree and coefficient height in cosine coordinates. These cover different families of relations.
