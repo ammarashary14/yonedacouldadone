@@ -190,7 +190,8 @@ def interval_rows():
             ("pi+e^pi+cc1re+cc1im+cc2re+cc2im", 2, 420),
             ("pi+e^pi+cos(pi^2)", 4, 525), ("pi+e^pi+cos(1/pi)", 4, 525), ("pi+e^pi+cos(pi*e^pi)", 4, 525),
             ("pi+e^pi+2atan(e^pi)", 5, 840),
-            ("pi+e^pi+e^(pi^2)", 4, 525), ("pi+e^pi+e^(1/pi)", 4, 525)]
+            ("pi+e^pi+e^(pi^2)", 4, 525), ("pi+e^pi+e^(1/pi)", 4, 525),
+            ("pi+cos1", 8, 675), ("pi+cos(pi^2)", 8, 675), ("pi+cos(1/pi)", 8, 675)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

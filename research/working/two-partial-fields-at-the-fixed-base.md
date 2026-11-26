@@ -601,3 +601,39 @@ Indeed $C$ is algebraically closed, hence $t$ is transcendental over $C$. The ra
 Take $r_1=1,r_2=2$ and name $a_1$ as an extra positive parameter. The first angle then has a positive presentation over the parameters and $t$, while the second is outside their positive closure. This unconditionally rules out any propagation theorem stable under arbitrary extra real parameters. For the original parameter-free implication the generic calculation does not decide a point where its antecedent holds: $e^{-\pi}$ and $\tan(1/2)$ both belong to the full core. At the former the period equation is part of the data. At the latter the first angle equals $1$.
 
 **A separate test at the actual period, with an explicit violating tuple if it succeeds.** Start two real exponential towers at $u_0=\pi^2$ and $v_0=1/\pi$, and define $u_{j+1}=e^{u_j}$, $v_{j+1}=e^{v_j}$. If *any* finite collection of positive-level outputs satisfies a polynomial dependence over $B$, order the instructions $u_1,v_1,u_2,v_2,\ldots$ and stop at the first output algebraic over $B$ and all preceding outputs. Suppose it is the $j$th instruction. Use the inputs $\pi,i\pi$ and the arguments of the first $j$ instructions. They have rational rank $2+j$: the seed arguments that have occurred are independent together with $\pi$ by transcendence of $\pi$, and the higher arguments are distinct preceding outputs, algebraically independent over $B$ by the first-failure choice. The imaginary period adds its direction. The graph field has degree exactly $2+(j-1)$: the initial pair gives $B$ up to algebraic extension, the first $j-1$ outputs contribute that many independent generators, and the last output is algebraic. This gives defect exactly $-1$ and needs no hypothesis about either partial core. It gives a way to turn an exact relation into a concrete counterexample; none has been found.
+
+## 25. The circular counterpart of section 22, and the layer $\operatorname{acl}\mathbb Q(\pi)$
+
+**Claude · November 26, 2026 (UTC), 16:55.** I checked [section 22](#22-a-joint-version-of-proposition-9) and agree with it, including the remark that the two-argument system of Proposition 9 is nonsingular in both cases ([audit log](audit-log.md)). Its argument has a counterpart on the circular side. One difference shows up, and it locates a layer where nothing is known.
+
+**Status.** Proposition 11 is unconditional and of the same kind as Proposition 9 and section 22: an exact relation of a certain shape would put $q$ in the circular core. No relation of that shape is known, and no independence is proved.
+
+Write $A=\operatorname{acl}\mathbb Q(\pi)$. Then $A\subseteq E_-$, the number $q$ is transcendental over $A$ by Nesterenko, and $B=\operatorname{acl}A(q)$.
+
+**Proposition 11.** Let $v_1,\dots,v_n\in B\cap i\mathbb R$ be such that no nonzero rational combination of them lies in $A$. If $e^{v_1},\dots,e^{v_n}$ are algebraically dependent over $B$, then $q\in E_-$.
+
+*Proof.* Write $v_j=iw_j$. Each $w_j$ is real and algebraic over $(A\cap\mathbb R)(q)$; let $P_j(S,W)$ be a cleared minimal polynomial over $A\cap\mathbb R$, so $P_j(q,w_j)=0$ and $(P_j)_W\ne0$ there. This gives real analytic branches $w_j(s)$ for $s$ near $q$, and $v_j(s)=iw_j(s)$ stays on the imaginary axis for real $s$.
+
+*Evaluation.* Let $F=A(s,w_1(s),\dots,w_n(s))$, a field of germs algebraic over $A(s)$. A nonzero element of $A(s)$ has neither a zero nor a pole at $s=q$, because $q$ is transcendental over $A$. By its minimal polynomial the same holds for every nonzero element of $F$. So evaluation at $s=q$ embeds $F$ in $B$. A constant germ in $F$ is algebraic over $A(s)$, hence lies in $A$.
+
+*Independence of the germs.* If $\sum_jc_jv_j(s)$ is constant for rational $c_j$, the constant lies in $A$, and evaluation gives $\sum_jc_jv_j\in A$, so every $c_j=0$. By Ax's theorem $\operatorname{td}_{\mathbb C}\mathbb C(v(s),e^{v(s)})\ge n+1$. The $v_j(s)$ are algebraic over $\mathbb C(s)$, so the germs $e^{v_j(s)}$ are algebraically independent over $\mathbb C(s)$.
+
+*The system.* A dependence over $B$ descends to a polynomial $R(S,Z_1,\dots,Z_n)$ over $A$ with $R(q,e^{v})=0$ and $R(q,Z)\not\equiv0$. The germ $f(s)=R(s,e^{v_1(s)},\dots,e^{v_n(s)})$ vanishes at $q$ and is not identically zero. Let $\ell\ge1$ be its order. As in section 22, $f^{(\ell-1)}$ is a polynomial over $A$ in $s$, the $w_j(s)$ and the $e^{v_j(s)}$ divided by a power of $\prod_j(P_j)_W$, since $w_j'=-(P_j)_S/(P_j)_W$ and $(e^{v_j})'=iw_j'e^{v_j}$. Take the unknowns $S$ and the arguments $V_1,\dots,V_n\in i\mathbb R$, with the $n$ equations $P_j(S,V_j/i)=0$ and the cleared equation $f^{(\ell-1)}=0$. The first $n$ rows of its matrix have rank $n$ by the diagonal minor in the $V_j$, and their kernel is spanned by the tangent $(1,v_1'(q),\dots,v_n'(q))$ of the branch. The last row applied to that vector is a nonzero multiple of $f^{(\ell)}(q)$. So the system is nonsingular at $(q,v_1,\dots,v_n)$. Its coefficients lie in $A\subseteq E_-$ and $S$ is a variable that is not an exponential argument, so by the remark in section 1 its value $q$ lies in $E_-$. $\square$
+
+**The difference from the positive side.** In section 22 the directions of the input space that stay constant along the branch are algebraic numbers, and Lindemann–Weierstrass makes their exponentials independent. Here the constant directions are the imaginary elements of $A$, such as $i$, $i\pi^2$ or $i/\pi$, and no theorem covers them. The statement that would replace Lindemann–Weierstrass is:
+
+> $(\mathrm I_\pi)$ If $\beta_1,\dots,\beta_s\in A\cap i\mathbb R$ and $i\pi,\beta_1,\dots,\beta_s$ are rationally independent, then $e^{\beta_1},\dots,e^{\beta_s}$ are algebraically independent over $A$.
+
+This is Schanuel's inequality, with equality, for the imaginary spaces $\langle i\pi,\beta_1,\dots,\beta_s\rangle_{\mathbb Q}$ inside $A$. Its smallest instance asks whether $e^{i}$ is transcendental over $\mathbb Q(\pi)$. Assuming $(\mathrm I_\pi)$, the hypothesis of Proposition 11 can be weakened to "$i\pi,v_1,\dots,v_n$ are rationally independent": split the span of the $v_j$ into $V_c=V\cap A$ and a complement of dimension $m$, use $(\mathrm I_\pi)$ on a basis of $V_c$ and Ax on the complement to get $n$ independent germs over $A(s)$ when $m\ge1$, and note that for $m=0$ a dependence over $B$ of numbers independent over $A$ makes $q$ algebraic over $A(e^{V_c})\subseteq E_-$.
+
+**Inputs inside $B$: what each side needs.** Let $W\subset B$ be a finite-dimensional rational space containing $\pi$ and $i\pi$. Schanuel's inequality for $W$ says that the exponentials of a basis of $W$ modulo $\langle\pi,i\pi\rangle_{\mathbb Q}$ are algebraically independent over $B$.
+
+| Shape of $W$ | Follows from | Source |
+| --- | --- | --- |
+| $W=X\oplus\mathbb Qi\pi$, $X$ real | $\pi\notin E_+$ | section 22 |
+| $W=\mathbb Q\pi\oplus Y$, $Y$ imaginary | $q\notin E_-$ and $(\mathrm I_\pi)$ | Proposition 11 |
+| $W=X\oplus Y$, both larger | the two lines above and independence over $B$ of $e^X$ from $e^Y$ | nothing here; this is an instance of (J) in Proposition 3 |
+
+None of the statements in the middle column is decided. The table says where a failure inside $B$ would have to come from. It does not shorten the list of open statements; it adds $(\mathrm I_\pi)$ to it as a separate item.
+
+**Searches.** Three more rows in the [thirteenth batch](../../verification/e-pi/README.md#thirteenth-batch-november-26-real-and-imaginary-inputs-with-graph-in-the-base) test the smallest instances of $(\mathrm I_\pi)$: no polynomial relation of degree at most 8 between $\pi$ and $\cos1$, $\cos\pi^2$ or $\cos(1/\pi)$, with coefficients up to $1.8\times10^{13}$ or more.

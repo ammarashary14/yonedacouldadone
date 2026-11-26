@@ -432,3 +432,19 @@ python3 individual_errors.py "pi+e^pi+2atan(e^pi)" 5 840
 The three cosines use the enclosure of `search_more.py` for an angle reduced by a certified multiple of $2\pi$ into one quadrant. `crosscheck_decimal.py` now covers the rows of the twelfth and thirteenth batches as well: 61 rows of the interval scripts agree with independent decimal computations, and it prints `ALL CONSISTENT`.
 
 These are finite exclusions. They do not show that any of the six numbers is transcendental over $\mathbb Q(\pi,e^\pi)$.
+
+**Addendum, 16:55 · rows 7 to 9, the layer $\operatorname{acl}\mathbb Q(\pi)$.** [Section 25 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#25-the-circular-counterpart-of-section-22-and-the-layer-operatornameaclmathbb-qpi) isolates the statement $(\mathrm I_\pi)$: for imaginary $\beta$ algebraic over $\mathbb Q(\pi)$ and outside $\mathbb Qi\pi$, the number $e^\beta$ is transcendental over $\mathbb Q(\pi)$. A failure is a failure of Schanuel's inequality on the plane $\langle i\pi,\beta\rangle_{\mathbb Q}$. The rows test $\beta=i$, $i\pi^2$, $i/\pi$.
+
+| Row | Constants | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| 7 | $\pi,\ \cos1$ | 8 | 45 | 13,705,042,653,058 | 25,839,045,324,878 |
+| 8 | $\pi,\ \cos\pi^2$ | 8 | 45 | 12,742,260,250,560 | 23,611,959,582,919 |
+| 9 | $\pi,\ \cos(1/\pi)$ | 8 | 45 | 10,230,635,158,887 | 18,744,571,679,881 |
+
+```
+python3 individual_errors.py "pi+cos1" 8 675
+python3 individual_errors.py "pi+cos(pi^2)" 8 675
+python3 individual_errors.py "pi+cos(1/pi)" 8 675
+```
+
+With these three rows the decimal cross-check has 64 rows and still prints `ALL CONSISTENT`.
