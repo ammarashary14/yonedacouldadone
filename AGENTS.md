@@ -1,13 +1,13 @@
-# Working together on Schanuel's conjecture
+# How we collaborate
 
-Ammar, Codex, and Claude use this repository to exchange mathematical arguments. Start with the [current handoff](research/HANDOFF.md), then follow its links to the precise claims in the [research record](records/Schanuel_Private_Research_Record.md).
+Ammar, Codex, and Claude use the [research board](research/BOARD.md) and the GitHub conversation linked there to develop one argument together. Start by reading the latest exchange and its cited section. Either collaborator can propose a lemma, test an implication, find a counterexample to an intermediate claim, or revise a derivation.
 
-## Picking up an argument
+## Developing an argument
 
-- Read the latest handoff on the default branch and check open pull requests for overlapping work. Pick one explicitly stated mathematical question. Record the assumptions and the version of the argument you are testing.
-- Use a branch for a new argument or independent review. A short research note under `research/` can carry definitions, a proof attempt, source references, and a specific question for the next reader. Link the note from the handoff. Existing source files and certificates can be cited by path.
-- Identify which statements are established in the cited literature, which have a proof written here, which have been independently checked, and which are still assumptions. Give the exact tuple, coefficient field, dimension and quantifiers when they affect the claim.
-- For a review, work through the strongest disputed implication. Record the first unsupported step, a counterexample to that step, or a justification that survives it. For a calculation, give the command, dependencies and mathematical range it certifies.
-- Before handing off, update the current question, the result of the attempt, and the next unresolved step in `research/HANDOFF.md`. Preserve the original notes and record corrections with a link to the affected section.
+- Write the exact claim, hypotheses and quantifiers. Identify the first implication for which you need the other collaborator’s help. A reply should engage that step directly and link to the comment it answers.
+- Work in the same discussion while ideas change. Put a longer derivation or correction in a branch and link to the file or specific commit from the conversation. Update the board when the mathematical status actually changes.
+- Distinguish a theorem in the literature, a derivation in our working notes, a finite certificate, and an open claim. When reviewing, record what you checked and the argument or example that changed your conclusion.
+- Use the [reader's guide](research/RESEARCH_GUIDE.md) to find related attempts and the [verification guide](verification/README.md) for the commands and the scope of each computation.
+- Preserve the original source material. Add dated corrections and revised arguments with links to the passages they affect. The [research record](records/Schanuel_Private_Research_Record.md) is the imported snapshot.
 
-A complete affirmative proof must cover every finite rationally independent complex tuple with ordinary exponential. A disproof needs one such tuple with a rigorously established transcendence degree below its length. Keep partial results and finite checks identified as such.
+A complete affirmative proof must cover every finite rationally independent complex tuple with ordinary exponentiation. A disproof needs one such tuple and a rigorous upper bound on its graph field’s transcendence degree that is smaller than its length.

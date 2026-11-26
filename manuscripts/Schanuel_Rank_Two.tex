@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,top=0.84in,bottom=0.85in,left=0.9in,right=0.9in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{18394C}
+\definecolor{accent}{HTML}{286776}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Schanuel's conjecture: curves and logarithm branches}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{accent}PROOFATLAS 26}\rhead{\small\sffamily\color{accent}TRANSCENDENCE THEORY}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.48em}
+\setlength{\abovedisplayskip}{0.52em}\setlength{\belowdisplayskip}{0.52em}
+\newcommand{\CC}{\mathbb C}\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\kk}{\overline{\mathbb Q}}\newcommand{\RR}{\mathbb R}
+\newcommand{\td}{\operatorname{trdeg}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\head}[1]{\par\vspace{0.25em}{\Large\bfseries\color{ink}#1}\par\vspace{0.18em}}
+\newcommand{\subh}[1]{\par\vspace{0.24em}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\begin{document}
+{\small\sffamily\color{accent}RESEARCH NOTE\hfill 25 NOVEMBER 2026}\par
+{\LARGE\bfseries\color{ink} Schanuel's conjecture\\[2pt] Curves and logarithm branches}\par
+For rationally linearly independent complex numbers $z_1,\dots,z_n$, Schanuel's conjecture predicts
+\[
+\td_{\QQ}\QQ(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n.
+\]
+This note gives restrictions on a possible failure when $n=2$, and an exact exclusion for a family of 2,000 candidate equations. The unrestricted conjecture remains open. The proofs below are research drafts. Priority and independent specialist verification remain open.
+
+\subh{How many branches can lie on one curve?}
+Fix $a,b\in\CC$. For any irreducible plane curve of degree $d\ge2$ defined over $k=\kk$, at most $d(d-1)$ pairs
+\[
+               (a+2\pi i m,\ b+2\pi i n),\qquad (m,n)\in\ZZ^2,
+\]
+lie on that curve. In particular an irreducible conic can contain at most two branch pairs of $\log 2$ and $\log 3$, even with arbitrarily large winding numbers. A single pair on a nonlinear curve can still violate the conjecture. The same bound holds on the larger grid $(a,b)+\lambda k^2$ for every transcendental $\lambda$.
+
+\textbf{Proof.} Choose a field derivation $D$ of $\CC$ killing $k$ with $D\lambda=\lambda$. To construct it, include $\lambda$ in a transcendence basis, set the derivatives of the other basis elements to zero, and extend by the quotient rule and separable algebraic extension. A field derivation obeys the product and quotient rules. We use no compatibility with analytic exponentiation.
+
+Let $F(X,Y)$ be the irreducible equation of the curve. For a grid point $(X,Y)$, write $u=Da-a$ and $v=Db-b$. Then $DX=X+u$, $DY=Y+v$. Differentiating $F(X,Y)=0$ shows that every intersection also satisfies
+\[
+ H=(X+u)F_X+(Y+v)F_Y-dF=0.
+\]
+Euler's identity for the leading homogeneous part gives $\deg H\le d-1$. If $H$ were identically zero, translating the origin to $(-u,-v)$ would give a homogeneous polynomial of degree $d$. Every homogeneous polynomial in two variables over $\CC$ of degree at least two splits into linear factors. This contradicts absolute irreducibility. B\'ezout's theorem now gives at most $d(d-1)$ points. Lindemann's theorem makes $2\pi i$ a valid choice of $\lambda$.\hfill$\square$
+
+\textbf{Can algebraic conjugation produce more branches?} A field automorphism fixing $k$ preserves every polynomial equation over $k$. It need not preserve logarithm branches. For example, $\log 2$ is transcendental, so the assignment $\log 2\mapsto2\log 2$ extends to an automorphism of $\CC/k$ by a transcendence basis. Its image has exponential $4$. This prevents using ordinary conjugation to turn one point on a curve into more than the bound permits.
+
+The conic bound is sharp for arbitrary grid origins. The two points $(\pm\lambda/2,\lambda^2/4)$ are on $Y=X^2$ and belong to one grid with spacing $\lambda$.
+\newpage
+\head{Which curves could carry a counterexample?}
+Write $G=\CC^2\times(\CC^\times)^2$, with addition in the first two coordinates and multiplication in the last two. If a pair $z_1,z_2$ violates Schanuel, the point
+\[
+ P_0=(z_1,z_2,e^{z_1},e^{z_2})
+\]
+has transcendence degree exactly one. Degree zero would make a nonzero algebraic number and its exponential both algebraic. Thus the Zariski closure of $P_0$ over $k$ is an irreducible curve $C\subset G$. Write its coordinate functions as $(x_1,x_2,y_1,y_2)$ and define the rational differentials
+\[
+                         \omega_j=dx_j-\frac{dy_j}{y_j}.
+\]
+At this stage $x_j,y_j$ are algebraic functions on the curve. The equality $y_j=e^{x_j}$ at one point gives no identity between their differentials.
+
+\textbf{Lemma.} On the algebraic locus of a violating pair, the differentials $\omega_1,\omega_2$ are linearly independent over the constant field $k$. In particular $f=\omega_1/\omega_2$ is a nonconstant rational function on $C$.
+
+\textbf{Proof.} Suppose $\alpha_1\omega_1+\alpha_2\omega_2=0$ for algebraic coefficients, at least one nonzero. Choose a rational basis for the span of the coefficients and rescale it to express
+$\alpha_i=\sum_j\beta_j m_{ji}$ with $m_{ji}\in\ZZ$ and the $\beta_j$ rationally independent. The matrix has full row rank. Put
+\[
+ u_j=\sum_i m_{ji}x_i,\qquad v_j=\prod_i y_i^{m_{ji}}.
+\]
+Then $d(\sum_j\beta_j u_j)=\sum_j\beta_j\,dv_j/v_j$. On the smooth projective model of $C$, take residues at each point. An exact differential has residue zero, and the residue of $dv_j/v_j$ is the integer order of $v_j$. Rational independence forces each order to vanish. Thus each $v_j$ is a nonzero constant in $k$ and $\sum_j\beta_j u_j$ is constant in $k$. At $P_0$ the numbers $u_j(P_0)$ are rationally independent logarithms of the algebraic numbers $v_j$. Baker's theorem states that $1$ and these logarithms are linearly independent over $k$, contradicting the last constant identity. A constant quotient of the two $k$-rational differentials would lie in $k$, so their quotient is nonconstant.\hfill$\square$
+
+\subh{A test using just absolute values}
+For any irreducible $k$-curve with the nonconstant quotient property, let
+\[
+ M_C=\{P\in C(\CC): |y_j(P)|=\exp(\re x_j(P)),\ j=1,2\}.
+\]
+\textbf{Proposition.} Only finitely many points of $M_C$ have at least one nonzero additive real part. A transcendental point of $M_C$ with both real parts zero can occur only if $C=-\bar C$, where the minus denotes group inversion.
+
+The proof on the next page uses the fact that sets described in the real field with restricted analytic functions and real exponential have analytic cell decomposition. In particular an infinite definable set contains a nonconstant real-analytic arc.
+\newpage
+\head{Proof of the absolute-value test}
+If the claimed finite set were infinite, take an analytic arc inside it. Shrink the arc to a smooth piece with nonzero tangent where $\omega_1,\omega_2$ have no zeros or poles. Along this arc the real parts of both forms on the tangent vanish, since
+$d\re x_j=d\log|y_j|$. Their quotient $f$ is real and nonconstant there. Constancy on an arc would make the rational function constant on the whole curve.
+
+Complexify the real-analytic parametrization to a holomorphic germ $P(t)$ and set $P^*(t)=\overline{P(\bar t)}$. The identity $f(P)=\bar f(P^*)$ on the real arc persists for germs. Since a nonconstant function on a curve generates a subfield of finite index in its function field, the coordinates of both germs are algebraic over $\CC(f(P))$.
+
+If $\re x_j$ varies, the germs $u=x_j(P)+\overline{x_j}(P^*)$ and $v=y_j(P)\overline{y_j}(P^*)$ satisfy $v=e^u$ with $u$ nonconstant. This is impossible in a field of transcendence degree at most one over $\CC$. Indeed, a polynomial relation would give a relation between the functions $s$ and $e^s$ on an open set by the open mapping theorem, and hence everywhere. In a sum $\sum_{m=0}^r p_m(s)e^{ms}$ with $p_r\ne0$, the term with the largest exponent precludes an identity as $s\to+\infty$.
+
+Thus both real parts are constant. On the real arc $h=P+\bar P$ is a constant group element with coordinates $(a_1,a_2,e^{a_1},e^{a_2})$, where $a_j=2\re x_j$. The curves $C$ and $h-\bar C$ share the arc and therefore coincide. There are only finitely many such $h$. In fact translations stabilizing $C$ preserve each $\omega_j$ and hence $f$. They act freely on a finite nonempty regular fiber of $f$ in the smooth curve. All possible $h$ form a coset of this finite group. This finite set is defined over $k$: the equality of the two translated algebraic sets is a constructible condition over $k$ (or use invariance under all automorphisms of $\CC/k$). Consequently all its coordinates are algebraic. Lindemann's theorem forces $a_1=a_2=0$, contradicting the choice of arc.
+
+For the last assertion, a point with both additive real parts zero and both output moduli one satisfies $P=-\bar P$. If $C\ne-\bar C$, their intersection is a finite algebraic set over $k$, so each point is algebraic.\hfill$\square$
+
+\subh{One consequence for exponential fixed points}
+For a fixed nonzero polynomial $F\in k[X,Y]$, only finitely many ordered pairs of distinct fixed points $e^z=z$, $e^w=w$ have $F(z,w)=0$. Indeed distinct fixed points are rationally independent: if $w=(p/q)z$, exponentiation gives $((p/q)z)^q=z^p$ with $q>0$, forcing the transcendental $z$ to be algebraic unless $p=q$. A fixed point cannot have real part zero: its modulus would be one, leaving $z=\pm i$, neither of which is fixed. Each such pair on an irreducible factor therefore gives a rank-two violating point on the curve $(z,w,z,w)$ over that factor, and the proposition applies. There are only finitely many factors.
+\newpage
+\head{Counting the purely imaginary possibilities}
+Suppose $C$ satisfies the hypotheses of the proposition. For $H\ge2$ let $N_C(H)$ count points with $y_j=e^{x_j}$ for both $j$ and $\max|x_j|\le H$. There exist constants $A_C,\kappa_C$ such that
+\[
+                     N_C(H)\le A_C(1+\log H)^{\kappa_C}.
+\]
+The constants may depend on the curve. In particular this bound is compatible with an isolated counterexample.
+
+\textbf{Proof.} If both $y_j$ are constant, the curve identifies with its additive plane projection, and a nonconstant differential quotient rules out a line. All exact points then lie on one branch grid, so page 1 bounds their total number by $d(d-1)$. Now take a nonconstant $y_j$. The previous proposition handles points with a nonzero real part. The rest lie on the real semialgebraic set $U$ cut out inside $C$ by $\re x_j=0$ and $|y_j|=1$. Each smooth arc lies in the fixed locus of $P\mapsto-\bar P$, which is at most real one-dimensional: a complex open subset cannot have both $x_j$ purely imaginary and both $y_j$ unitary unless all coordinates are constant. Partition $U$ into finitely many points and real-analytic semialgebraic arcs, and subdivide to choose bounded arguments $\arg(y_j)$. Define
+\[
+       B(P)=\frac{1}{2\pi}\bigl(\operatorname{Im}x_1-\arg y_1,\
+                              \operatorname{Im}x_2-\arg y_2\bigr).
+\]
+The phase map and its image are definable in the real field with restricted sine and restricted exponential. Bounded arguments on the unit circle are definable by restricted trigonometric functions. The exact solutions are the preimages of integer vectors. Fibers are finite with a uniform bound on each arc. Otherwise a fiber contains an arc on which both $x_j-\log y_j$ are constant, forcing $\omega_2$ to vanish identically. Uniformity follows from definable cell decomposition.
+
+We show that the image contains no positive-dimensional semialgebraic arc. Such an arc would lie in the zero set of a nonzero complex polynomial in two variables. On at least one parameter arc the resulting identity holds on a subinterval. On the normalization of $C$ locally take $L_j=(x_j-\log y_j)/(2\pi i)$. On $U$ these agree with the two coordinates of $B$ up to fixed branch integers. The polynomial relation continues on the universal cover of the normalization with the poles of the coordinates and the zeros of the $y_j$ removed. Its image lies in an irreducible algebraic plane curve, the Zariski closure of the nonconstant germ $(L_1,L_2)$.
+
+A nonconstant meromorphic $y_j$ has a zero or a pole on the compactification. Continuing the logarithms around a small loop there adds a nonzero vector of integer orders (up to sign) to $(L_1,L_2)$. The algebraic image curve is invariant under that translation. Iterating it through one point produces a Zariski-dense subset of a straight line, so the curve must be that line. Its differential equation gives a constant linear relation between $\omega_1$ and $\omega_2$, contrary to the nonconstant quotient.
+
+The Binyamini--Novikov counting theorem bounds the rational points of height at most $T$ in this transcendental image by a polynomial in $\log T$. For our integer vectors the height is $O(1+H)$ because the arguments are bounded. The finite partition and the fiber bound complete the proof.\hfill$\square$
+\newpage
+\head{A search in which one hit would suffice}
+For each integer $c$ with $1\le|c|\le1000$, consider
+\[
+                 e^z=1,\qquad e^{\sqrt2 z}=\frac{z-c}{z+c}.
+\]
+Any nonzero solution would disprove Schanuel. The inputs $z,\sqrt2 z$ are rationally independent, while their two exponentials belong to $k(z)$. The simultaneous equations have \textbf{no solution for any of the 2,000 integers}, across every logarithm branch.
+
+\textbf{Reduction.} The first equation gives $z=2\pi i n$. The value $n=0$ fails the second equation, and conjugation allows $n>0$. Comparing arguments in the second equation gives
+\[
+ \sqrt2\,n-m=\delta=\frac{1}{\pi}\arctan\frac{c}{2\pi n},\quad m\in\ZZ,
+ \qquad q=2n^2-m^2=2\sqrt2\,n\delta-\delta^2\in\ZZ .
+\]
+Since $|\delta|<1/2$, $m$ must be the nearest integer to $\sqrt2\,n$. The bound $|\arctan t-t|\le|t|^3/3$ gives, using $\pi>3$ and $\sqrt2<3/2$,
+\[
+       \left|q-\frac{c\sqrt2}{\pi^2}\right|
+       \le\frac{|c|^3/648+c^2/324}{n^2}.
+\]
+The center is transcendental for $c\ne0$, hence has positive distance from the integers. The checker bounds that distance from below separately for each $|c|$. The largest resulting cutoff is $n=90{,}454$.
+
+\textbf{Finite check.} For each remaining $n$ compute $m$ by integer square root. Discard $|q|>1000\sqrt2/\pi^2+1/4$, which the expression for $q$ excludes. For each retained branch use rigorous rational intervals to enclose
+\[
+             |c|=2\pi n\tan\!\left(\frac{\pi |q|}{\sqrt2\,n+m}\right).
+\]
+Exactly 744 indices require comparison with the integers $1$ through $1000$ after the range filters. Each interval misses every allowed integer. The source archive includes the complete Python checker. It uses Machin's identity and alternating Taylor bounds, and runs with the Python standard library. Running \texttt{python3 verify\_mobius.py} replays both the tail bound and the finite part.
+
+\textbf{All algebraic parameters, with no size cutoff.} In this family there is at most \emph{one} exceptional pair $(|n|,c)$ even when $c$ ranges over all nonzero algebraic numbers. Write $\lambda=2\pi i$ and $A=e^{\sqrt2\lambda}$. Negative branch indices give the reciprocal of the same equation. If $(n,c)$ and $(m,b)$ both work for $n,m>0$, eliminating $A$ gives
+\[
+ \left(\frac{nX-c}{nX+c}\right)^m
+       =\left(\frac{mX-b}{mX+b}\right)^n
+ \qquad\text{at }X=\lambda.
+\]
+The coefficients are algebraic. Transcendence of $\lambda$ makes this a rational-function identity. Since $b,c\ne0$, each side has one zero. Equality of their locations gives $c/n=b/m$, and equality of their orders gives $m=n$, hence $b=c$. The argument permits a single exceptional parameter.
+
+\newpage
+\head{An exact criterion in arbitrary rank}
+The following deduction from Ax's differential theorem identifies what a proof in all ranks would need to show. Let $V\subset\CC$ be a finite-dimensional rational vector space of dimension $n$. For $U\le_{\QQ} V$, put
+\[
+t(U)=\td_k k(U,e^U),\qquad K=\overline{k(V,e^V)}\ \text{inside }\CC.
+\]
+Take algebraic differentials over $k$ and let $r$ be the dimension over $K$ of the span of $\eta_z=dz-d(e^z)/e^z$, $z\in V$. Then
+\[
+ r=\min_{U\le_{\QQ}V}\bigl(n-\dim_{\QQ} U+t(U)\bigr).
+\]
+In particular, Schanuel's inequalities on all rational subspaces of $V$ are equivalent to $r=n$. On page 2 independence was over the constant field. This criterion needs independence over the generally much larger field $K$.
+
+\textbf{Proof.} The map $z\mapsto\eta_z$ is rational-linear by the exponential addition law. The forms from $U$ involve a field of transcendence degree $t(U)$, so have rank at most $t(U)$. Completing a basis of $U$ to one of $V$ adds at most $n-\dim U$ to the rank. This gives every upper bound in the minimum.
+
+For the reverse inequality set $d=t(V)$, and let $\Delta$ be the space of $k$-derivations of $K$ annihilating all the forms. By duality its dimension over $K$ is $d-r$. Let $E$ be their common field of constants, $B=V\cap E$, and $b=\dim_{\QQ}B$. Then $e^B\subset E$. For a basis $z_i$ of $V$, the matrix $(D z_i)$ for a basis $D$ of $\Delta$ has rank $d-r$. A linear combination killing all $z_i$ also kills all $e^{z_i}$, hence kills $K$, which is algebraic over the field generated by those entries. By Ax's theorem applied to these derivations,
+\[
+ d-\td_k E=\td_E K\ \ge\ n-b+(d-r).
+\]
+If $\Delta=0$ the same inequality holds directly with $E=K$ and $B=V$. Rearranging gives $r\ge n-b+\td_k E\ge n-b+t(B)$. This attains one of the upper bounds and proves the identity.\hfill$\square$
+
+\textbf{The remaining arithmetic question.} Even for $z_1=\log2$ and $z_2=\log3$, unique factorization proves rational linear independence, but we still need to exclude \emph{every} polynomial relation at the principal pair. Page 1 bounds the number of branch pairs on each given nonlinear curve. Its upper bound allows this particular pair to be one of them. Arbitrary ranks impose further obligations.
+
+{\small
+\textbf{Sources.} \src{https://www.proofatlas.ai/open-problems/}{ProofAtlas, rank 26}, \src{https://github.com/openai/math/blob/main/CONTENTS.md}{OpenAI manuscript index} and \src{https://github.com/openai/math/blob/main/history.md}{release history}, checked 25 November 2026. No direct progress on classical Schanuel was identified in the public release. For the external mathematical inputs see \src{https://annals.math.princeton.edu/1971/93-2/p03}{Ax (1971)}, \src{https://doi.org/10.1093/comjnl/bdq044}{Kirby, Theorem 5.1}, \src{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IMC34.pdf}{Waldschmidt on Baker's theorem}, \src{https://doi.org/10.1007/BF02758635}{van den Dries--Miller (1994)}, and \src{https://doi.org/10.4007/annals.2017.186.1.6}{Binyamini--Novikov (2017)}. \src{https://homepages.math.uic.edu/~marker/eac-fin.pdf}{Marker, Theorem 3.1}, gives a related independence statement assuming Schanuel. None of the draft's deductions assumes Schanuel.}
+\end{document}

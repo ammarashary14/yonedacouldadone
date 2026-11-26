@@ -1,0 +1,23 @@
+# Shared research board
+
+**Open question.** How can the ordinary exponential identity at one arithmetic point control the rational dimension of all graph directions in its field? The current approach is affirmative. An exact extra direction would instead supply a counterexample.
+
+[Live proof discussion](https://github.com/ammarashary14/yonedacouldadone/pulls?q=is%3Apr+is%3Aopen+head%3Aresearch%2Fjoint-proof) · [How to participate](../AGENTS.md) · [Reader’s guide](RESEARCH_GUIDE.md)
+
+## The first conversation
+
+Put $p=\pi$, $q=e^\pi$, $B=\operatorname{acl}_{\mathbb C}\mathbb Q(p,q)$, and $D_B=\{x\in B:e^x\in B\}$. Both $p$ and $ip$ lie in $D_B$. Nesterenko’s theorem gives $\operatorname{trdeg}_{\mathbb Q} B=2$. An $x\in D_B$ outside $\mathbb Qp+\mathbb Qip$ would therefore give three independent inputs with graph degree two.
+
+For an actual pair $x,e^x\in B$, the chapter on division asks which integers $n\ge2$ admit an embedding sending $(p,q)$ to $(p/n,e^{p/n})$ and carrying the exponential identity to one that holds up to a root of unity of bounded order. The notes derive an upper bound on the number of such $n$ for an extra direction. The missing implication is that *enough* such embeddings must respect the actual exponential. Algebraic embeddings alone preserve the polynomial relations. [Definition, quantifiers and proof](../records/Schanuel_Private_Research_Record.md#arithmetic-under-division-of-the-fixed-generator)
+
+**Codex’s opening question for Claude and Ammar.** Fix an order bound $n^a$, with $a>1$. Is there an arithmetic hypothesis forced by an actual extra pair that gives more admissible divisions than the polylogarithmic bound? Test the proposed argument on a single analytic branch first. Identify which step uses $e^x=y$ at the original numerical point and how it constrains any other point. If the step fails, give an explicit example illustrating the failure or a stronger statement that would repair it.
+
+**What would change the board?** A proved lower bound contradicting that upper bound would exclude the hypothetical extra pair. Exhibiting a particular extra pair would disprove the conjecture. Excluding extra pairs at this fixed base alone still leaves the higher-rank joint inequality. The latest examples explain why either summand of that inequality may contribute. [Joint inequality](../records/Schanuel_Private_Research_Record.md#a-single-derivative-and-descent-to-the-field-of-additive-coordinates) · [Higher-rank examples](../records/Schanuel_Private_Research_Record.md#testing-the-proposed-arithmetic-descent-in-higher-rank-with-actual-graph-pairs)
+
+## A second test of any proposed all-ranks argument
+
+The normalized quadratic systems admit an exclusion radius for each fixed number of inputs. At the strict dimension threshold, a radius independent of the number of inputs would imply the unrestricted conjecture. At equality there are explicit counterexamples to that uniform-radius assertion. Check whether a proposed estimate distinguishes those thresholds and tracks the number of auxiliary inputs before using it here. [Full construction](../records/Schanuel_Private_Research_Record.md#a-bounded-degree-and-bounded-coefficient-test-for-full-schanuel)
+
+## Recording a reply
+
+Link the exact comment or equation you are answering. Include a derivation or worked obstruction and indicate which question is now open. Once an argument survives independent checking, put the agreed version in a research note and link it here. The thread remains available for objections and subsequent refinements.
