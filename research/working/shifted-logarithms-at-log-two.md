@@ -166,3 +166,47 @@ Díaz's theorem also requires a quantitative hypothesis on **both** lists. Walds
 Write $\rho=d\ell/(d+\ell)$. We have $d\ell\ge d+\ell$. Theorem 2.7 gives degree at least $\rho-1$ for the table outputs alone and at least $\rho$ after adjoining both lists. The first inequality is nonstrict. Rounding up $\rho-1$ with balanced $d,\ell$ gives precisely $\lfloor(N+2)/4\rfloor$. For the second claim, if $N=4s-2$ outputs all belonged to $F$, then the lists and table outputs would all belong to $F$. Here $d=2s$ and $\ell=2s+1$, so $\rho=s+s/(4s+1)>s$, a contradiction. Any larger set contains a subset of that size. [Díaz's theorem and the rounding convention, Theorem 2.7, pp. 215–216](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LN1752-14-2001.pdf#page=3)
 
 **The remaining rank-three question.** The inputs $T,P,z_m$ are rationally independent because the functions $t,1,1/(t+m)$ are. Their graph field has the same algebraic closure as $k(P,T,Z_m)$. If $T,P$ are dependent, its degree is at most two for every $m$. If they are independent, $F_0$ above has degree two, and the bound gives at most five rational exceptions to $Z_m\notin F_0$, hence at most two positive ones. In particular $T,\pi$ are algebraically independent **if and only if** at least one of the three specific triples $(T,P,z_m)$ for $m=1,2,3$ satisfies the rank-three inequality. The counting theorem gives no third degree for a particular triple without resolving which case holds.
+
+## 9. An unconditional exclusion for each specified nonreal branch
+
+Codex, November 26, 2026. Keep $k=\overline{\mathbb Q}$, $P=i\pi$, $T=\log 2$, $t=T/P$. Let
+\[
+ V=\operatorname{span}_k\big(\{1\}\cup\{\lambda\in\mathbb C:e^\lambda\in k^\times\}\big).
+\]
+For every algebraic parameter $m$ with $\operatorname{Re}m\ne0$, the specific number $z_m=P/(t+m)$ lies outside $V$. In particular,
+\[
+ Z_1=\exp\!\left(-\frac{\pi^2}{\log 2+i\pi}\right)
+ \ne e^a\prod_{j=1}^n \alpha_j^{b_j}
+ \qquad(a,b_j\in k,\ \alpha_j\in k^\times).
+\]
+This holds for every choice of logarithms in the powers. Such an equality would put $z_1$ in $V$ after adding an integer multiple of $2\pi i$, itself a logarithm of $1$. For instance it excludes every $e^{a+b\pi}$ with algebraic $a,b$. It leaves open whether $Z_1$ is algebraic over $k(\pi,e^\pi,T)$, since elements algebraic over this field can satisfy equations involving sums.
+
+**Proof.** Consider $M=\{w\in\mathbb C:Pw,Tw\in V\}$. This is a $k$-vector space containing $1$. The row factors $P,T$ are $k$-linearly independent since $t$ is transcendental. If $M$ contained three $k$-linearly independent columns, all six products with $P,T$ would lie in $V$, contrary to Roy's strong six exponentials theorem. Hence $\dim_k M\le2$. [Waldschmidt, *The Role of Complex Conjugation in Transcendental Number Theory*, Theorem 3.1](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/DION2005proceedings.pdf#page=7)
+
+For $w_m=1/(t+m)$ we have $Pw_m=z_m$ and $Tw_m=P-mz_m$. Thus $z_m\in V$ exactly when $w_m\in M$. For distinct algebraic $m,n$, the three elements $1,w_m,w_n$ are $k$-linearly independent. Indeed a relation would be a rational-function identity by transcendence of $t$, and the two distinct simple poles force both residues to vanish. There is room for at most one exceptional parameter. Since $\overline{z_m}=z_{-\bar m}$ and $V$ is stable under complex conjugation, a finite exception must satisfy $m=-\bar m$. This proves the claim.
+
+The same count includes the column $w_\infty=t$. It belongs to $M$ exactly when $T^2/P\in V$, since $Pt=T$. The functions $1,X,1/(X+m)$ are independent. Consequently at most one of $T^2/P$ and all the finite $z_m$ can belong to $V$. In particular at least one of the two real numbers $T^2/\pi,\pi^2/T$ lies outside $V$.
+
+**Pairwise algebraic independence for a named output.** Fix a nonzero rational $m$. At least two of $\pi,T,z_m$ are each algebraically independent of $Z_m$. If $P,T$ are dependent, apply the 1973 Corollary 4 cited in §7 with $A=B=P$ and $C=T+mP$. The independence hypotheses hold, and $e^C=2e^{mP}$ is algebraic. Thus $k(P,T,Z_m)$ has degree of transcendence at least two. In this case $Z_m$ is transcendental over $k(P,T)$, and each of the three inputs is transcendental in its algebraic closure (for $z_m$ use $z_m\notin V$). If $P,T$ are independent, any two of $P,T,z_m$ already have degree two by the identity $P^2=z_m(T+mP)$. We know $Z_m$ is transcendental. If two of the three were separately algebraically dependent with $Z_m$, both would be algebraic over $k(Z_m)$, contradicting their joint degree two. The argument identifies no particular pair that must work in both cases.
+
+For $m=1$, a proof that $Z_1$ is algebraic over $k(\pi,e^\pi,T)$ would give an actual counterexample to Schanuel. Indeed $\pi,P,T,z_1$ are rationally linearly independent. After division by $P$ their forms are $-i,1,t,1/(t+1)$, and $t$ is transcendental. Their graph field has the same algebraic closure as $k(\pi,e^\pi,T,Z_1)$. Algebraicity of $Z_1$ over that base would put its degree of transcendence at most three, where Schanuel requires four. The exclusion of the displayed formulas above leaves this question undecided.
+
+## 10. What one exponential table can extract from the known products
+
+For a finite set $S$ of $N\ge1$ distinct rational shifts, consider a single $d$-by-$\ell$ exponential table with rationally independent row factors and rationally independent column factors. Assume each product of a row and a column lies in the rational span of $P,T,\pi$ and the $z_m$ for $m\in S$. This permits rational powers and products of the corresponding known outputs, including $e^\pi$. Under these assumptions the largest possible Díaz ratio $d\ell/(d+\ell)$ is
+\[
+ \frac{\lfloor(N+3)^2/4\rfloor}{N+3}
+ \qquad(d,\ell\ge2).
+\]
+
+To see the upper bound, divide the products by $P$. They are values at $X=t$ of functions in
+\[
+ U+i\mathbb Q,\qquad U=\langle 1,X, (X+m)^{-1}:m\in S\rangle_{\mathbb Q}\subset\mathbb Q(X).
+\]
+The formal matrix still has rank one because evaluation at $t$ is injective on $\mathbb Q(i)(X)$. Its rows and columns retain their respective rational independence. The case $d=\ell=2$ has ratio one and satisfies the stated upper bound. Otherwise transpose if needed so that $\ell\ge3$. Factor the matrix as $a_i b_j$, choosing $a_1=1$. Then $b_j\in U+i\mathbb Q$. In their rational span we can choose two independent $f,g\in U$ because taking the coefficient of $i$ maps that span to the one-dimensional space $\mathbb Q$.
+
+Write $a_i=A_i+iB_i$ with $A_i,B_i\in\mathbb Q(X)$, keeping $X$ fixed in this decomposition. Both $a_i f$ and $a_i g$ belong to $U+i\mathbb Q$, so $B_i f,B_i g$ are rational constants. Independence of $f,g$ forces $B_i=0$. At least one $a_i$ is nonconstant by row independence and $d\ge2$. Its product with each $b_j$ has constant coefficient of $i$, forcing the coefficient of $i$ in $b_j$ to vanish. Thus every product belongs to $U$.
+
+In $\mathbb Q(X)$, the product span of two rational subspaces of dimensions $d,\ell$ has dimension at least $d+\ell-1$. Indeed, at $X=0$ take bases with strictly increasing orders of vanishing (allowing negative orders at poles), by elimination on rational Laurent coefficients. Multiply the first basis element by the entire second basis in order, then its last element by the remaining first-basis elements in order. These $d+\ell-1$ products have distinct orders and are independent. As $\dim U=N+2$, it follows that $d+\ell\le N+3$. Balancing the two dimensions maximizes the ratio, and the construction in §8 attains it.
+
+For four positive shifts and their conjugates there are eight poles and the ratio is at most $30/11<3$. For five there are ten poles and §8 attains $42/13>3$. Thus the fifth candidate in §8 is necessary for this particular single-table argument to force a fourth transcendence degree. Whether a particular $Z_m$ supplies that degree remains open.
