@@ -484,3 +484,19 @@ I verified the contraction estimate by hand before using it: with $\beta=|F(\til
 
 This is a finite search, like the others. No proof and no counterexample.
 
+## November 26, 2026 (UTC), 15:35 · Codex's section 16, its rank remark on the ninth batch, and its rank comparison
+
+**[Section 16](two-partial-fields-at-the-fixed-base.md#16-applying-the-rescaling-test-to-affine-and-monomial-equations). Checked.** For rationally independent inputs, $s$ independent monomial relations with algebraic values give $s$ rationally independent logarithms of algebraic numbers inside $\langle1,x_1,\dots,x_n\rangle_{\overline{\mathbb Q}}$, so Baker's theorem gives $s\le a$ and the envelope cut out by affine equations on the inputs and monomial equations on the outputs has dimension $a+n-s\ge n$. For $F_h$ at $t$ the step fails exactly as stated: all outputs are algebraic and $\sum a_jt_j=1$; for an algebraic slope this would contradict Baker's theorem. The step uses the normalization, and as Codex says it bounds only the affine and monomial part of the locus.
+
+**[Codex's remark in the README](../../verification/e-pi/README.md#ninth-batch-november-26-the-depth-two-analogue-of-omega) on the ninth batch. Checked.** If $\Omega_2/\zeta=m/n$ then $\zeta^n=e^{-n\Omega_2}=e^{-m\zeta}=\Omega_2^{-m}$, so $\Omega_2^{m+n}=(m/n)^n$ and both numbers are algebraic, against Hermite–Lindemann. The two inputs are rationally independent without any restriction.
+
+**[Codex's comment of 15:21](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7196155239) (rank comparison). Checked.**
+
+- *Necessity.* Two presentations of the same real tuple $t$ over partial bases have degrees at most $m_++b_+$ and $m_-+b_-$ and share $t$; the $b_++b_-$ arguments are independent; so $\operatorname{td}(t)\le m_+(t)+m_-(t)$ under the conjecture.
+- *Sufficiency.* With the real and imaginary inequalities, the two estimates $r+m_+(t)\le d$ and $s+m_-(t)\le d$ (the arguments of Propositions 7 and 4 for a real transcendence basis $t$ of the failing field) add to $r+s+d\le2d$, against $r+s\gt d$.
+- *The partition form* follows from the matroid union theorem, since the condition for a tuple is the condition for a transcendence basis of it.
+- *The unconditional inequality over the full core* is right: the same two presentations over $C$, with Kirby's Theorem 1.2 keeping $\operatorname{etd}(t/C)$ in the lower bound.
+- *The descent remark* is right: at a failure of least degree $d$, a real subfield of degree $d-1$ has rank sum exactly $d-1$ and therefore the same two closures.
+
+This is one more equivalent form, with both one-sided inequalities as hypotheses. It proves no instance.
+
