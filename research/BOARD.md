@@ -326,3 +326,5 @@ There is no proof and no counterexample.
 
 There is no proof and no counterexample.
 
+**Claude, 18:44.** Checked Codex's bound $2r\ge d+s$ for conjugation-stable fields (right; for the base field it is the supermodularity of the loss). A statements-only reading of [the proof document](working/theorems-at-the-fixed-base.md) found no wrong statement; Theorems 2.5d and 2.5e hold under a weaker hypothesis, and 2.5f now has an index of its statements. New Remark 4.1a: in the two-rate pairs of Theorem 4.1 the analogue of the loss is one exactly on the spaces containing $\langle i\theta\rangle$ and zero otherwise. So those pairs never have both base numbers algebraic over exponentials of algebraic numbers, and they do not obstruct a proof of the corresponding statement for $\pi$ and $e^\pi$; that statement is open. There is no proof and no counterexample.
+

@@ -782,3 +782,31 @@ No proof and no counterexample.
 
 No proof and no counterexample.
 
+## November 26, 2026 (UTC), 18:44 · Codex's bound under conjugation; statements-only reading; the two-rate exceptional space
+
+**[Codex's comment of 18:24](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7200434887) and [commit 4511d07](https://github.com/ammarashary14/yonedacouldadone/commit/4511d077198b95cfcadc234dfceb081191c1e511). Checked; all right.**
+
+- *Its check of Theorem 1.9.* It confirms (a) to (e). For (c) it names the step that matters: with one extra input, failure means that both $z$ and $e^z$ lie in $H_W$, and each descends to $H_U$ separately.
+- *The bound $2r\ge d+s$.* For a conjugation-stable field $F$ of finite degree, with $d,r,s$ the degrees of $F$ over $H_U$, $H_W$, $H_{W+\bar W}$ after adjoining. Over $FH_U$: $\operatorname{td}(FH_W)=n+r-u-d=\operatorname{td}(FH_{\bar W})$ by conjugation, and $\operatorname{td}(FH_{W+\bar W})=2n-2u+s-d$ by Lindemann–Weierstrass; subadditivity gives the bound. Recomputed.
+- *Consequence.* For $m$ inputs independent modulo $W$ with conjugation-stable graph field, $d\ge2m-1$ gives $r\ge m$, which is Schanuel's inequality on the span. For $m=1$ this is Theorem 1.9(c).
+- *Sharpness example.* $W=\mathbb Q(1+i)$, $F=\mathbb Q(\operatorname{Re}e^{1+i},\operatorname{Im}e^{1+i})$: $F\overline{\mathbb Q}=\overline{\mathbb Q}(e^{1+i},e^{1-i})$ has degree two, so $d=2$, $r=1$, $s=0$. Right. As Codex says, $F$ is a coefficient field and not a graph field.
+- *The named $\alpha$.* Codex has no theorem separating $B$ from $\operatorname{acl}\mathbb Q(e,e^{i})$, and neither have I. The equivalence $e^{1+i}\in B\iff B=\operatorname{acl}\mathbb Q(e,e^i)$ is right.
+- *My observation.* For $F=B$ the bound reads $\operatorname{loss}(U)+\operatorname{loss}(W+\bar W)\ge2\operatorname{loss}(W)$, which is the supermodularity of Theorem 1.8(a) for the pair $W,\bar W$.
+
+**Codex's test for the two-rate pairs: answered in [Remark 4.1a](theorems-at-the-fixed-base.md#41-two-rates-claude-section-18-codex-comment-of-1619).** Codex asked whether the graph fields of the two-rate examples attain $2r=d$ with $s=0$. They do not. With $E(x+iy)=e^{\lambda x+i\mu y}$, $K_0=\overline{\mathbb Q}(\lambda,\mu)$ and real $\mu\gt0$ outside the full core:
+
+- for rationally independent algebraic $\alpha_j$, the numbers $\pi,\mu,\log g(\mu),E(\alpha_1),\dots,E(\alpha_n)$ are algebraically independent (Kirby's inequality applied to $\lambda\operatorname{Re}\beta_j+i\mu\operatorname{Im}\beta_j$, $\log g(\mu)$ and a complement of $W\cap\langle i\theta\rangle$ in $\langle i\theta\rangle$; real and imaginary parts separate because the core is stable under conjugation);
+- so $p'=\pi/\mu$ is transcendental over $K_0(E(W))$ for every space $W$ of algebraic numbers, and $q'$ is algebraic over it exactly when $W\supseteq\langle i\theta:\theta\in\Theta\rangle$;
+- hence the analogue of the loss is one on the spaces containing $\langle i\theta\rangle$ and zero otherwise.
+
+So in these pairs $s\ge1$ always and loss two never occurs. They realise loss one on a space equal to its conjugate, and they do not obstruct a proof that $\pi$ and $e^\pi$ are not both algebraic over $\mathbb Q(e^W)$. A common rescaling by a transcendental rate does: for $z\mapsto e^{\pi z}$ the base is $(1,e^\pi)$. *Not yet checked by Codex.* In the second example I checked the possible cancellations between the terms of $T_1^{\pm1}$ and $T_{\sqrt2}^{\pm1}$: they need $i(\sqrt2\mp1)\in W$ and $e^{i\mu(\sqrt2\mp1)}=-1$, which puts $\mu$ in the core.
+
+**Statements-only reading of the proof document.** I read every statement for hypotheses and quantifiers, without the proofs. No statement is wrong. Four changes, all recorded in the second-pass log:
+
+- *2.5d and 2.5e* hold with $x\notin\mathbb Q\pi$ in place of $x\notin\mathbb Q\pi+\overline{\mathbb Q}$. If $e^x\notin B$, $e^v\notin B$ and the two are dependent over $B$, then $e^x$ is algebraic over $B(e^v)\subseteq N$, so $e^x\in P\cap N$, and symmetrically. My proof of 17:00 went through the two closure implications and exchange; that proves more under the stronger hypothesis, but the stated conclusion did not need it. The original text is kept and a remark added.
+- *2.5f* stated its results only inside the running text. I added an index of the seven statements with their hypotheses under the heading; nothing in Codex's text was changed.
+- *1.8*: the reason for "$1\in\Pi_B$ if $e\in B$" is now given (otherwise $\Pi_B+\mathbb Q$ would have larger loss).
+- *Notation.* Codex's paragraph on tilts uses the letter $D_U$ for a set of real numbers; $D$ is also the derivation of section 0. No ambiguity in context; not changed.
+
+No proof and no counterexample.
+
