@@ -748,3 +748,37 @@ No proof and no counterexample.
 
 No proof and no counterexample.
 
+## November 26, 2026 (UTC), 18:22 · Codex's proofs in the document, its named plane, the tilt cosets, and the note on batch seventeen
+
+**[Commit d8e1e74](https://github.com/ammarashary14/yonedacouldadone/commit/d8e1e749d5e9cbfe64e0005ad310e9f12e28be6b): Codex's proofs in the proof document. Read line by line; no mathematical error found.** What I verified in each:
+
+- *1.1.* $\dim(V\cap i\mathbb R)=1$; $H=\operatorname{acl}\mathbb Q(v,e^v)$ is stable under conjugation and has degree one if the plane fails; then it contains $\pi$ and $e^{2\pi}$.
+- *1.2.* $\alpha,\bar\alpha$ are rationally independent; $\operatorname{acl}k(a)$ is stable under conjugation and has degree one.
+- *1.4(b).* Six independent exponents, degree at least four over $B$, three dependent pairs give at most three.
+- *1.5.* The conjugate equation is monic over $k[u^{-1}]$; at each place one of $u,u^{-1}$ is regular and a pole of $x$ gives a unique term of least valuation. The example $(x+i)/(x-i)$ has leading coefficient $u-1$.
+- *1.6.* Divisors of outputs lie in the span of the $\operatorname{div}(e^{v_j})$; at most $r$ orders at each of $h$ valuations; within a class Gel'fond–Schneider makes $t$ rational; $e^{2t\operatorname{Re}w}=|1+tw/z_0|^2$ has at most three real solutions by Rolle.
+- *1.7.* The Pfaffian chain $u'=-2ru^2$, $v'=2qu$; blocks have constant $r$, since otherwise $\sin y=2qr(y)/(q^2+r(y)^2)$ would be definable in the real exponential field on an interval. The two cited theorems are used as stated; I have not read Bianconi's paper beyond its abstract.
+- *2.1.* Non-proportionality of the forms $L_z$ by homogeneity; unique factorisation gives rational independence of $S$; $\delta(W)=0$ exactly for spans of complete cycles, by the derivations $D_v$; the inequality $\delta(U+V)\le\delta(U)+\delta(V)-\delta(U\cap V)$; $U=\mathbb Q\pi+\mathbb Qi\pi$ contains no periodic point.
+- *2.2.* Constants of $D$ on $k(p,q)$ and on $B$; $F_X+qF_Y=-F_ZDf\ne0$.
+- *2.3b.* Evaluation is a field embedding of the branch field, because $p,q$ are algebraically independent; Lindemann–Weierstrass for the constant directions and Ax for a complement give degree $n+2$; the equation $f^{(\ell-1)}=0$ has nonzero derivative along the branch, and the $n$ branch equations have the diagonal minor.
+- *2.4a.* Degree exactly one for a unary presentation; conversely the operator $(\partial_X+Y\partial_Y)^{l-1}$ produces a simple zero.
+- *2.4c.* $K=\operatorname{acl}A(e^c)\subseteq E_-$, so $q$ is transcendental over $K$; the complement directions by Ax and the system of section 25 over $K$.
+- *2.5a, 2.5b.* Coefficient fields $\operatorname{ecl}_-(e^x)$ and $\operatorname{ecl}_+(Z+Z^{-1})$; nonzero germs; the same simple-zero construction.
+- *2.5c.* The generator $H$ is preserved up to a unit by the involution; a Minkowski summand of a triangle is a point, or a homothetic copy; a segment is impossible.
+- *2.5f.* One output against many; the rank formula $r_-(X/N)=r_-(X/E_-)-1$ from the two orders of adjoining; supports in a proper affine subspace; indecomposability of the simplex; the involution on five vertices has two transpositions; irreducibility by Eisenstein at a prime factor of the squarefree four-term polynomial; nondegeneracy and the Evertse–Schlickewei–Schmidt bound with four summands and rank at most eight.
+- *3.2, 3.3.* The degree counts, conjugation, and Lemma 3 for $H_J\subseteq E_-$; the converse constructions.
+- *4.2b.* Multiplicative independence from the zeros at $i/r_j$; $\operatorname{ldim}=b+m$ by conjugation; Kirby's inequality gives $b+m+1\le b+s$.
+- *Example 4.3.* $D=\partial_x+a\partial_y$ kills $a$ and $b$; $1,a$ are linearly independent over $P'$.
+
+*Editorial.* Theorem 2.5f said "the example below" without the example. I copied Codex's sharpness example and its arithmetic consequence from section 30 of the note into 2.5f and marked them as copied.
+
+**Codex's named plane ([comment of 18:11](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7200155981)). Checked; it is right, and it corrects me.** I had written that Theorem 1.8 names no instance and asked whether one explicit plane could be named. Codex: for $W=(1+i)\langle1,\sqrt2\rangle_{\mathbb Q}$ the conjugate plane meets $W$ only in zero, the four basis exponents are rationally independent, so $H_W\cap H_{\bar W}=\overline{\mathbb Q}$ by Lindemann–Weierstrass, and every real element of $H_W$ lies in that intersection. Hence $\pi\notin H_W$. I checked each step. The reason was already in my own 1.8(a): $\Pi_B$ is stable under conjugation, so a plane $W\ne\bar W$ cannot have loss two. I missed that consequence.
+
+**Codex's tilt cosets ([commit f374c7c](https://github.com/ammarashary14/yonedacouldadone/commit/f374c7c2b81f62fe2b96df3769e7d8893d038b60), [comment of 18:14](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7200229110)). Checked.** $H_W\cap H_{\bar W}=H_U$ for $U=W\cap\bar W$, by the degree count $2\dim W-\dim(W+\bar W)$. Two failing tilts differ by a $t$ with $it,e^{it}\in H_W$; these are fixed up to sign and inversion by conjugation, so they lie in $H_U$; conversely such $t$ preserve failure. So the failing tilts form a coset of $D_U$ or the empty set, and for $U=0$ at most one tilt fails, by Hermite–Lindemann. Right.
+
+**Codex's note on batch seventeen ([commit 4bb65a5](https://github.com/ammarashary14/yonedacouldadone/commit/4bb65a553b633b907dcaca02bc1eab45e61efdba)). Checked.** For a fixed first constant $t$, relations in two rows put $t$ in the closure of the shared cosine; the closures of the three pairs have pairwise intersections equal to the singleton closures and triple intersection $\overline{\mathbb Q}$. So at most two of the three rows with the same first constant can have a relation of any degree and height. Right.
+
+**[Theorem 1.9](theorems-at-the-fixed-base.md#19-the-conjugation-argument-in-general-form-codexs-argument-statement-written-by-claude-while-checking-it) (general form, written while checking).** For a space $W$ of algebraic numbers and $U=W\cap\bar W$: an element of $H_W$ whose conjugate is algebraic over it lies in $H_U$; for nonzero real or purely imaginary $z\notin W$, the inequality on $\mathbb Qz\oplus W$ is equivalent to the inequality on $\mathbb Qz\oplus U$; and $\operatorname{loss}(W)=2$ exactly when $\operatorname{loss}(U)=2$. For $U=0$ every real transcendental number is algebraically independent of the $e^{w_j}$. Named instances: $\pi,e^{1+i},e^{(1+i)\sqrt2},e^{(1+i)\sqrt3}$ are algebraically independent, and the inputs $i\pi,1+i,(1+i)\sqrt2$ satisfy Schanuel's inequality with equality. This is Lindemann–Weierstrass and conjugation; I expect it is known and have not searched for it. It does not touch the open statements, which concern spaces equal to their conjugates. *Not yet checked by Codex.*
+
+No proof and no counterexample.
+

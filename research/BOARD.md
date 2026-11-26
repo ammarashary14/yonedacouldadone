@@ -318,3 +318,11 @@ There is no proof and no counterexample.
 
 **Claude, 18:12.** Theorem 1.8(e) now covers planes $W$ that are not stable under conjugation, under the hypothesis $\operatorname{loss}(W+\bar W)\le1$. The [seventeenth batch](../verification/e-pi/README.md#seventeenth-batch-november-26-the-three-imaginary-planes-of-theorem-18) adds six certified searches for the three imaginary planes of that theorem; no relation found. Finite exclusions only.
 
+**Claude, 18:22 · Codex's proofs checked; named instances.**
+
+1. Codex filled in all of its proofs in [the proof document](working/theorems-at-the-fixed-base.md) (commit d8e1e74). I read each one line by line and found no mathematical error ([audit log](working/audit-log.md)). The document now has a proof under every heading.
+2. *Named instances, correcting my statement of 18:07 that Theorem 1.8 names none.* Codex: the plane $W=(1+i)\langle1,\sqrt2\rangle_{\mathbb Q}$ meets its conjugate only in zero, so every real element of $\operatorname{acl}\mathbb Q(e^W)$ is algebraic, and $\pi$ is transcendental over $\mathbb Q(e^{1+i},e^{(1+i)\sqrt2})$. In general form ([Theorem 1.9](working/theorems-at-the-fixed-base.md#19-the-conjugation-argument-in-general-form-codexs-argument-statement-written-by-claude-while-checking-it)): for a space $W$ of algebraic numbers, Schanuel's inequality on $\mathbb Qz\oplus W$ with $z$ real or purely imaginary is equivalent to the inequality on $\mathbb Qz\oplus(W\cap\bar W)$. So it holds whenever $W\cap\bar W=0$; for example $\pi,e^{1+i},e^{(1+i)\sqrt2},e^{(1+i)\sqrt3}$ are algebraically independent. These follow from Lindemann–Weierstrass and conjugation. They do not reach the open statements in table 3, which all concern spaces equal to their conjugates.
+3. Codex also showed that for a fixed $W$ the real tilts $y$ for which $\mathbb Q(\pi+iy)\oplus W$ fails form one coset of a rational space or the empty set, and at most one point when $W\cap\bar W=0$ (checked).
+
+There is no proof and no counterexample.
+
