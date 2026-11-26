@@ -60,7 +60,32 @@ def fixed_point(prec, x0, y0):
     return x, y
 
 
+def conjugate_cycle(prec, x0, y0):
+    """Newton's iteration for the real system e^x cos y = x, e^x sin y = -y."""
+    x, y = Decimal(x0), Decimal(y0)
+    for _ in range(prec.bit_length() + 8):
+        getcontext().prec = prec + 30
+        ex = x.exp()
+        cs, sn = dcos(y, prec), dsin(y, prec)
+        getcontext().prec = prec + 30
+        u, v = ex * cs, ex * sn
+        f1, f2 = u - x, v + y
+        a11, a12, a21, a22 = u - 1, -v, v, u + 1
+        det = a11 * a22 - a12 * a21
+        x, y = x - (f1 * a22 - f2 * a12) / det, y - (a11 * f2 - a21 * f1) / det
+    return x, y
+
+
+_CONSTANTS = {}
+
+
 def constants(prec):
+    if prec not in _CONSTANTS:
+        _CONSTANTS[prec] = _constants(prec)
+    return _CONSTANTS[prec]
+
+
+def _constants(prec):
     pi = pi_agm(prec)
     getcontext().prec = prec + 30
     e = Decimal(1).exp()
@@ -87,6 +112,10 @@ def constants(prec):
     c['cos(sqrt2)'] = dcos(Decimal(2).sqrt(), prec)
     c['fp0re'], c['fp0im'] = fixed_point(prec, "0.3181315052", "1.3372357014")
     c['fp1re'], c['fp1im'] = fixed_point(prec, "2.0622777296", "7.5886311785")
+    c['cc1re'], c['cc1im'] = conjugate_cycle(prec, "1.668024", "5.032447")
+    c['cc2re'], c['cc2im'] = conjugate_cycle(prec, "2.439940", "11.209891")
+    getcontext().prec = prec + 30
+    c['cc1mod'], c['cc2mod'] = c['cc1re'].exp(), c['cc2re'].exp()
     getcontext().prec = prec + 30
     u = Decimal("1.3")
     for _ in range(prec.bit_length() + 6):                  # Newton for u - exp(exp(-u)) = 0
@@ -149,7 +178,9 @@ def interval_rows():
             ("pi+e^pi+e+e^sqrt2", 3, 525), ("pi+e^pi+e^sqrt2+cos(sqrt2)", 3, 525),
             ("pi+e^pi+log1p(e^pi)+2atan(e^pi)", 3, 525), ("e+e^e+cos1", 4, 525),
             ("Omega2+e^(-Omega2)", 8, 675), ("zeta+e^zeta", 8, 675),
-            ("fp0re+fp0im", 8, 675), ("fp1re+fp1im", 8, 675), ("fp0re+fp0im+fp1re+fp1im", 3, 525)]
+            ("fp0re+fp0im", 8, 675), ("fp1re+fp1im", 8, 675), ("fp0re+fp0im+fp1re+fp1im", 3, 525),
+            ("cc1re+cc1im", 8, 675), ("cc2re+cc2im", 8, 675), ("cc1re+cc1im+cc2re+cc2im", 3, 525),
+            ("cc1re+cc1mod", 8, 675), ("cc2re+cc2mod", 8, 675)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

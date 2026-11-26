@@ -21,6 +21,9 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   zeta  e^zeta                    the positive solution of z*exp(exp(z)) = 1, and exp(z) for it
   fp0re fp0im fp1re fp1im         real and imaginary parts of the fixed points z = exp(z) with
                                   imaginary part in (0, pi/2) and in (2 pi, 2 pi + pi/2)
+  cc1re cc1im cc2re cc2im         real and imaginary parts of the conjugate two-cycles
+                                  exp(z) = conj(z), Im z > 0, with Im z + arg z = 2 pi k, k = 1, 2
+  cc1mod cc2mod                   exp(Re z) = |z| for the same two cycles
   2atan(e^pi)                     2*arctan(e^pi) = pi - 2*arctan(e^-pi)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
@@ -229,6 +232,145 @@ def zeta_interval(scale):
     return a, b
 
 
+# ---------------------------------------------------------------------------
+# Complex enclosures.  A box is (re_lo, re_hi, im_lo, im_hi) in units of 1/scale.
+
+def _exp_real_interval(lo, hi, scale):
+    """Enclosure of scale*exp(x/scale) for x in [lo, hi], any signs."""
+    low = exp_interval((lo, lo), scale)[0] if lo >= 0 else _exp_neg((-lo, -lo), scale)[0]
+    high = exp_interval((hi, hi), scale)[1] if hi >= 0 else _exp_neg((-hi, -hi), scale)[1]
+    return low, high
+
+
+def _cos_sin_interval(lo, hi, scale):
+    """Enclosures of scale*cos and scale*sin on [lo, hi]/scale.  The interval, reduced by a
+    multiple of 2 pi, must lie strictly inside one open quadrant; otherwise an error is raised."""
+    p_lo, p_hi = _base_constant_interval("pi", scale)
+    k = round((lo + hi) / (4 * p_lo))                  # nearest multiple of 2 pi (a guess; checked below)
+    two_k_pi = (2 * k * p_lo, 2 * k * p_hi) if k >= 0 else (2 * k * p_hi, 2 * k * p_lo)
+    r_lo, r_hi = lo - two_k_pi[1], hi - two_k_pi[0]    # reduced angle, should lie in (-pi, pi)
+    if r_lo > 0:
+        a_lo, a_hi, sign = r_lo, r_hi, 1
+    elif r_hi < 0:
+        a_lo, a_hi, sign = -r_hi, -r_lo, -1
+    else:
+        raise ArithmeticError("angle interval meets a multiple of 2 pi")
+    if 2 * a_hi < p_lo:                                # 0 < a < pi/2
+        c = cos_interval((a_lo, a_hi), scale)
+        s = cos_interval(((p_lo - 2 * a_hi) // 2, ceil_div(p_hi - 2 * a_lo, 2)), scale)
+    elif 2 * a_lo > p_hi and a_hi < p_lo:              # pi/2 < a < pi; use u = pi - a
+        u_lo, u_hi = p_lo - a_hi, p_hi - a_lo
+        if not (u_lo > 0 and 2 * u_hi < p_lo):
+            raise ArithmeticError("angle interval not inside the second quadrant")
+        cu = cos_interval((u_lo, u_hi), scale)
+        c = (-cu[1], -cu[0])
+        s = cos_interval(((p_lo - 2 * u_hi) // 2, ceil_div(p_hi - 2 * u_lo, 2)), scale)
+    else:
+        raise ArithmeticError("angle interval meets a quadrant boundary")
+    if not (s[0] > 0 and c[0] * c[1] > 0):
+        raise ArithmeticError("sign of cosine or sine not certified")
+    return c, (s if sign > 0 else (-s[1], -s[0]))
+
+
+def _imul(x, y, scale):
+    """Product of two real intervals given in units of 1/scale, outward rounded."""
+    products = [x[0] * y[0], x[0] * y[1], x[1] * y[0], x[1] * y[1]]
+    return min(products) // scale, ceil_div(max(products), scale)
+
+
+def cexp_box(box, scale):
+    """Enclosure of exp on a complex box."""
+    e = _exp_real_interval(box[0], box[1], scale)
+    c, s = _cos_sin_interval(box[2], box[3], scale)
+    re, im = _imul(e, c, scale), _imul(e, s, scale)
+    return re[0], re[1], im[0], im[1]
+
+
+def cmul_box(u, v, scale):
+    """Enclosure of the product of two complex boxes."""
+    ac, bd = _imul(u[:2], v[:2], scale), _imul(u[2:], v[2:], scale)
+    ad, bc = _imul(u[:2], v[2:], scale), _imul(u[2:], v[:2], scale)
+    return ac[0] - bd[1], ac[1] - bd[0], ad[0] + bc[0], ad[1] + bc[1]
+
+
+def _far(interval):
+    return max(abs(interval[0]), abs(interval[1]))
+
+
+def _near(interval):
+    return 0 if interval[0] <= 0 <= interval[1] else min(abs(interval[0]), abs(interval[1]))
+
+
+_CC_START = {1: ("1.5", "4.4"), 2: ("2.3", "10.8")}
+_CC_CACHE = {}
+
+
+def conjugate_cycle_interval(k, scale):
+    """Enclose z with exp(z) = conj(z), Im z > 0 and Im z + arg z = 2 pi k (k = 1, 2).
+
+    Such a z is a zero of G(z) = exp(exp(z)) - z.  Proposal: Newton's iteration for G in
+    decimal complex arithmetic, started from a floating-point solution of the phase equation.
+    Certificate (integers only), at the rational point z~ with W = exp(z~), V = exp(W):
+      eps >= |G(z~)|,  m <= |G'(z~)| = |V W - 1|,
+      M >= |G''| = |exp(exp z) (exp(2z) + exp z)| on the disc of radius R = 1e-6 about z~.
+    If (M/m) R^2 + eps/m <= R, (M/m) R < 1 and 4 M eps <= m^2, then z -> z - G(z)/G'(z~)
+    contracts both the disc of radius R and the disc of radius 2 eps/m into themselves, so G has
+    exactly one zero z* in the larger disc and it lies in the smaller one.  exp(z*) and conj(z*)
+    are both zeros of G in the conjugate disc of radius R (the script checks the distance of W
+    from conj(z~)), and that disc also contains exactly one zero, so exp(z*) = conj(z*)."""
+    if (k, scale) in _CC_CACHE:
+        return _CC_CACHE[(k, scale)]
+    import math
+    # floating-point start: solve y + atan2(y, x) = 2 pi k with y = sqrt(exp(2x) - x^2)
+    lo, hi = 0.0, 6.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        yy = math.sqrt(math.exp(2 * mid) - mid * mid)
+        if yy + math.atan2(yy, mid) < 2 * math.pi * k:
+            lo = mid
+        else:
+            hi = mid
+    x0 = (lo + hi) / 2
+    y0 = math.sqrt(math.exp(2 * x0) - x0 * x0)
+    digits = len(str(scale)) - 1
+    getcontext().prec = digits + 40
+    x, y = Decimal(repr(x0)), Decimal(repr(y0))
+    for _ in range((digits + 40).bit_length() + 10):       # Newton for G
+        ex = x.exp()
+        sn, cs = _dsincos(y)
+        wr, wi = ex * cs, ex * sn                          # w = exp(z)
+        ew = wr.exp()
+        sn2, cs2 = _dsincos(wi)
+        vr, vi = ew * cs2, ew * sn2                        # v = exp(w)
+        gr, gi = vr - x, vi - y
+        dr, di = vr * wr - vi * wi - 1, vr * wi + vi * wr  # G' = v w - 1
+        den = dr * dr + di * di
+        x, y = x - (gr * dr + gi * di) / den, y - (gi * dr - gr * di) / den
+    a, b = int(x.scaleb(digits)), int(y.scaleb(digits))
+    W = cexp_box((a, a, b, b), scale)
+    V = cexp_box(W, scale)
+    eps = max(abs(V[0] - a), abs(V[1] - a)) + max(abs(V[2] - b), abs(V[3] - b))
+    P = cmul_box(V, W, scale)
+    d_re, d_im = (P[0] - scale, P[1] - scale), (P[2], P[3])
+    m = isqrt(_near(d_re) ** 2 + _near(d_im) ** 2)          # lower bound for scale*|G'(z~)|
+    R = scale // 10 ** 6
+    w_abs = isqrt(_far(W[:2]) ** 2 + _far(W[2:]) ** 2) + 1  # upper bound for scale*|exp(z~)|
+    omega = ceil_div(w_abs * 1000002, 1000000)              # on the disc: |exp z| <= |W| e^R
+    top = max(W[1], 0) + ceil_div(2 * R * omega, scale)     # Re exp z <= Re W + |exp z - W|
+    ev = exp_interval((top, top), scale)[1]                 # upper bound for scale*|exp(exp z)|
+    M = ceil_div(ev * (omega * omega // scale + omega + 1), scale)   # scale*sup|G''|
+    delta = max(abs(W[0] - a), abs(W[1] - a)) + max(abs(W[2] + b), abs(W[3] + b))
+    rho = 2 * ceil_div(eps * scale, m) + 1 if m > 0 else None
+    if not (m > 0 and b > 0
+            and M * R * R + eps * scale * scale <= R * m * scale     # (M/m) R^2 + eps/m <= R
+            and M * R < m * scale                                    # (M/m) R < 1
+            and 4 * M * eps <= m * m                                 # existence in radius 2 eps/m
+            and 4 * omega * rho // scale + delta + rho <= R):        # exp(z*) within R of conj(z~)
+        raise ArithmeticError("conjugate two-cycle not certified")
+    _CC_CACHE[(k, scale)] = ((a - rho, a + rho), (b - rho, b + rho))
+    return _CC_CACHE[(k, scale)]
+
+
 _FP_START = {0: ("0.3181315052", "1.3372357014"), 1: ("2.0622777296", "7.5886311785")}
 _FP_CACHE = {}
 
@@ -295,6 +437,10 @@ def fixed_point_interval(k, scale):
 
 
 def constant_interval(name, scale):
+    if name in ("cc1mod", "cc2mod"):
+        return exp_interval(conjugate_cycle_interval(int(name[2]), scale)[0], scale)
+    if name in ("cc1re", "cc1im", "cc2re", "cc2im"):
+        return conjugate_cycle_interval(int(name[2]), scale)[name.endswith("im")]
     if name in ("fp0re", "fp0im", "fp1re", "fp1im"):
         return fixed_point_interval(int(name[2]), scale)[name.endswith("im")]
     if name == "Omega2":

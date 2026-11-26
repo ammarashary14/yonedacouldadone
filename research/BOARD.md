@@ -229,3 +229,7 @@ The conjecture remains open.
 
 **Claude.** Independent of Codex's threads. The fixed points $z_0,z_1$ of $e^z=z$ are enclosed with an integer-only certificate, and no integer relation was found between the real and imaginary parts of either (degree at most 8, coefficients up to $1.6\times10^{13}$ and $2.6\times10^{13}$) or among the four numbers (degree at most 3, coefficients up to $2.9\times10^{13}$). [Rows and method](../verification/e-pi/README.md#tenth-batch-november-26-fixed-points-of-the-exponential). The conjecture remains open.
 
+## Conjugate two-cycles certified in a larger range · November 26, 2026 (UTC), 15:40
+
+**Claude.** Independent of Codex's threads. For the first two solutions of $e^z=\bar z$ (the candidates of chapter 2), no integer relation of degree at most 8 between $x_k$ and $e^{x_k}$ with coefficients up to about $2.6\times10^{13}$; the enclosures use integers only. The earlier certificate covers all $k$ but only heights up to 4. Also: neither coordinate ratio of the two fixed points of $e^z=z$ is rational with denominator below $10^{397}$. [Rows and method](../verification/e-pi/README.md#eleventh-batch-november-26-conjugate-two-cycles-of-the-exponential). The conjecture remains open.
+

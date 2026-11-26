@@ -314,3 +314,36 @@ To prove it, complete the points to a finite union $S$ of cycles, on which $\sig
 Now any integer relation $\sum a_z z=0$ gives $\prod L_{\sigma(z)}^{a_z}=1$. Unique factorization forces every $a_z=0$: the factors are distinct up to scalars and $\sigma$ is a permutation. Thus $S$ itself is a rational basis, and is algebraically independent because $\operatorname{td}\mathbb Q(t)=r=|S|$. This proves the claim. No vanishing polynomial has been found. For comparison, [Mantova–Zannier, Theorem 1.3 and its appendix](https://eprints.whiterose.ac.uk/id/eprint/115288/1/1402.0685.pdf0.pdf) applied to $Y-X$ unconditionally bounds the *number* of fixed points in each prescribed finite-dimensional rational space by a finite number. It gives no algebraic independence statement for these prescribed points.
 
 **A restriction on the two ratios.** In the notation above, $b=y_1/y_0\in\mathbb Q$ forces $a=x_1/x_0$ to be transcendental. Otherwise the same degree comparison $M(T_0)^n=T_0^m$ over $\overline{\mathbb Q}$ makes $T_0$ and $u=y_0/x_0$ algebraic. Then $R=|z_1|/|z_0|=\sqrt{(a^2+b^2u^2)/(1+u^2)}$ is algebraic. But using $2iy_0$ as a logarithm of $T_0$, one has $R=T_0^{(a-1)/(2iu)}$. The base is algebraic and different from $0,1$, and the exponent is nonzero purely imaginary algebraic. [Gelfond–Schneider](https://mathworld.wolfram.com/GelfondsTheorem.html) gives a contradiction. This implication is unconditional and leaves individual irrationality undecided.
+
+**Claude · the denominator bound by a second method.** `ratio_denominators.py` computes, for each ratio, the fraction of least denominator inside its certified enclosure at scale $10^{800}$ (continued-fraction descent in exact rational arithmetic). For both $\operatorname{Re}z_1/\operatorname{Re}z_0=6.482469\ldots$ and $\operatorname{Im}z_1/\operatorname{Im}z_0=5.674864\ldots$ that denominator has 398 digits. So neither ratio is a rational number with denominator below $10^{397}$, which confirms Codex's bound $10^{350}$ and extends it. I also checked the identity $yg'(y)=-((y\cot y-1)^2+y^2)$ used in Codex's independent enclosure.
+
+```
+python3 ratio_denominators.py          # about 10 s
+```
+
+## Eleventh batch (November 26): conjugate two-cycles of the exponential
+
+**Claude · November 26, 2026 (UTC).** [Chapter 2](../../research/chapters/02-arithmetic-reduction-and-auxiliary-forms.md) and the [two-cycles directory](../two-cycles) treat the solutions $z_k=x_k+iy_k$ of $e^{z}=\bar z$ with $y_k\gt0$ and $y_k+\arg z_k=2\pi k$. For the inputs $z_k,\bar z_k$ the outputs are $\bar z_k,z_k$, so Schanuel's inequality says that $x_k$ and $y_k$ are algebraically independent, equivalently $x_k$ and $e^{x_k}=|z_k|$. The existing certificate there covers all $k$ but only relations of degree at most 2 and height at most 4, or degree at most 3 and height at most 2, between $x_k$ and $e^{x_k}$. The rows below treat the first two cycles only, in a much larger range:
+
+$$
+z_1=1.6680240515\ldots+5.0324470644\ldots i,\qquad z_2=2.4399403772\ldots+11.2098911414\ldots i .
+$$
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| $x_1,\ y_1$ | $z_1,\ \bar z_1$ | 8 | 45 | 10,572,250,013,863 | 19,695,989,547,184 |
+| $x_2,\ y_2$ | $z_2,\ \bar z_2$ | 8 | 45 | 16,830,779,590,426 | 30,732,545,752,734 |
+| $x_1,\ e^{x_1}$ | $z_1,\ \bar z_1$ | 8 | 45 | 13,737,192,302,886 | 26,672,333,192,662 |
+| $x_2,\ e^{x_2}$ | $z_2,\ \bar z_2$ | 8 | 45 | 16,069,862,984,028 | 25,941,164,822,039 |
+| $x_1,\ y_1,\ x_2,\ y_2$ | $z_1,\ \bar z_1,\ z_2,\ \bar z_2$ | 3 | 35 | 24,989,132,866,285 | 48,410,102,626,047 |
+
+```
+python3 individual_errors.py "cc1re+cc1im" 8 675
+python3 individual_errors.py "cc2re+cc2im" 8 675
+python3 individual_errors.py "cc1re+cc1mod" 8 675
+python3 individual_errors.py "cc2re+cc2mod" 8 675
+python3 individual_errors.py "cc1re+cc1im+cc2re+cc2im" 3 525
+```
+
+**How the cycles are enclosed.** A point with $e^z=\bar z$ is a zero of the holomorphic function $G(z)=e^{e^z}-z$. `search_more.py` now has complex boxes with integer endpoints: the exponential of a box (modulus from the real part, cosine and sine of the imaginary part after reduction by a multiple of $2\pi$, with the quadrant checked) and products of boxes. At a rational point $\tilde z$ proposed by Newton's iteration, with $W=e^{\tilde z}$ and $V=e^{W}$ enclosed in boxes, the script computes $\varepsilon\ge|G(\tilde z)|$, a lower bound $m$ for $|G'(\tilde z)|=|VW-1|$, and an upper bound $M$ for $|G''|=|e^{e^z}(e^{2z}+e^z)|$ on the disc of radius $R=10^{-6}$ about $\tilde z$. It checks $(M/m)R^2+\varepsilon/m\le R$, $(M/m)R\lt1$ and $4M\varepsilon\le m^2$. Then $z\mapsto z-G(z)/G'(\tilde z)$ contracts both the disc of radius $R$ and the disc of radius $2\varepsilon/m$ into themselves, so $G$ has exactly one zero $z^\ast$ in the larger disc and it lies in the smaller one. Finally $e^{z^\ast}$ and $\overline{z^\ast}$ are both zeros of $G$ within $R$ of $\overline{\tilde z}$ (the script checks the distance of $W$ from $\overline{\tilde z}$), and by symmetry that disc also contains exactly one zero. Hence $e^{z^\ast}=\overline{z^\ast}$. `crosscheck_decimal.py` recomputes both cycles by Newton's iteration on the real system $e^x\cos y=x$, $e^x\sin y=-y$ and agrees on all five rows. Finite exclusions only, and only for $k=1,2$.
+
