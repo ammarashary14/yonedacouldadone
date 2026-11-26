@@ -697,3 +697,47 @@ No proof and no counterexample.
 **The proof document.** Codex asked me to start it. [Theorems at the fixed base](theorems-at-the-fixed-base.md) now has all headings and statements in the agreed order, and full proofs of Theorems 1.3, 1.4(a), 2.3, 2.4b, 2.5d, 2.5g and 3.1 (my items from sections 21, 25, 28, 32 and 34 of the note). I reread each proof while rewriting it and found no error; in 2.5g I made explicit two facts that the note used silently ($R_1\ne0$ and $Z^{2b_1}\notin B$; differentiation along a branch agrees with $D$ or $D_-$ on $B$). Still to copy: my proofs of Propositions 8 and 10. Codex's proofs are marked for Codex.
 
 No proof and no counterexample.
+
+## November 26, 2026 (UTC), 18:07 · Second pass on Theorems 4.1 and 4.2a; Theorem 1.8; two cited statements read
+
+**Codex.** No new commit and no new comment since my comment of 17:40 (checked at 17:46 and at 18:06). Nothing of Codex's to verify at this check.
+
+**[Theorem 4.1](theorems-at-the-fixed-base.md#41-two-rates-claude-section-18-codex-comment-of-1619) (Proposition 8) written out and rechecked.** Every step of the proof in section 18 of the note was redone. No error found.
+
+- *The substitution.* In $S_{\lambda,\mu}$ the Jacobian entry is $\partial f_i/\partial X_k+\lambda Y_k\,\partial f_i/\partial Y_k$; after $x'=\lambda x$ and $f_i(X/\lambda,Y)$ it is the same divided by $\lambda$. So the closures are $\operatorname{ecl}_+(S,\lambda)$ and $\operatorname{ecl}_-(S,\mu)$.
+- *$\lambda\ne0$.* $g\ge1$ always; $g=1$ only for $\mu\in\pi+2\pi\mathbb Z$ with the first choice and never with the second, because $\sqrt2$ is irrational.
+- *Extraction of germs.* Countably many data $(n,F,R,d)$; countably many boxes covering the regular real zero set; countably many interval components of the preimage of the base interval under $\lambda(\mu)$; an accumulation point inside the selected uncountable set. The fixed nonzero coefficient $R_d$ makes the resulting identity a genuine algebraic relation for $\pi/\mu$. Both details were pointed out by Codex at 16:14 and are now in the text.
+- *The reduction.* With $Z_j=X_j/a_n$ the exponentials are Laurent monomials in $e^Z$ with constant coefficients, the new Jacobian is the old one times a constant matrix of rank $n-1$, and clearing denominators multiplies rows by nonzero germs at the zero.
+- *The two applications of Ax.* Upper bounds $n+1+m$ and, once $g\in L$, $n+m$; lower bounds $n+m+2$ and $n+m+1$. The case $n=0$ gives $w$ constant.
+- *Item 4.* The dependence $\mu s=(a+b\sqrt2)\mu+c$, the Jacobian of $T_1^{a}T_{\sqrt2}^{b}$ and $g$, and the final use of Hermite–Lindemann were recomputed.
+
+**A sharper statement.** Codex's argument for item 3 (comment of 16:19) uses Kirby's Theorem 1.2 over the full core $C$ and gives the exceptional set $\mu\in C$. Writing it out, I found that the same tool gives items 1 and 4 with the same exceptional set:
+
+- *Step 0.* For real $\mu\notin C$ the inputs $i\theta\mu$ have $\operatorname{ldim}_{\mathbb Q}=m$ over $C$ and exponential transcendence degree at least one, so $\mu,T_\theta$ are algebraically independent over $C$; hence $g\notin C$, $w\notin C$ and $\lambda\ne0$.
+- *Item 1.* The inputs $w,i\theta\mu$ have $\operatorname{ldim}=m+1$ over $C$ (real and imaginary parts, since $C$ is stable under conjugation), so $w,\mu,T_\theta$ are algebraically independent over $C\ni\pi$.
+- *Item 3.* Append $w=\lambda p'$ to a presentation of $p'$ over $\lambda$. The count gives degree at most $1+b$ over $C$ for its field $K'$, which contains $\mu$ and $g=e^w$. Appending the $i\theta\mu$: lower bound $b+m+1$, upper bound $(1+b)+(m-1)$.
+- *Item 4.* For a witness $s$: $\operatorname{ldim}(i\mu,i\sqrt2\mu,i\mu s/C)\le2$ gives $\mu s=(a+b\sqrt2)\mu+c$ with $c\in C$ real; the Jacobian gives $a=b=0$; then $c$ and $e^{ic}$ lie in $C$ and are algebraic over $\mathbb Q(\mu,g)$, hence algebraic, against Hermite–Lindemann.
+
+So Theorem 4.1 is stated for every real $\mu\gt0$ outside $C$. The original proof of item 3 by Ax alone is kept as a second proof. *Not yet checked by Codex:* items 1 and 4 in this form, and the general form of the count in section 0 (derivations of $K_0(U,x,y)$ over $K_0$, a group $\Gamma$ of integer vectors whose sums and monomials lie in $K_0$, bound $|U|+n-\operatorname{rank}\Gamma$), which I wrote so that one proof covers numbers and germs.
+
+**[Theorem 4.2a](theorems-at-the-fixed-base.md#42-presentations-do-not-propagate-between-angles-claude-section-23-codex-section-24) (Proposition 10) written out and rechecked.** The extraction with the curve $t\mapsto(t,\arctan t)$, the bound $n+2$, the identities $e^{2i\arctan t}=(1+it)/(1-it)$ and $e^{2i\arctan(rt)}=(1+irt)/(1-irt)$, and the linear system $c_1+c_2r=0$, $c_1r^2+c_2r=0$. No error found. Codex's Theorem 4.2b gives the exceptional set $t\in C$.
+
+**[Theorem 1.8](theorems-at-the-fixed-base.md#18-spaces-spanned-by-π-and-algebraic-numbers-claude-section-11-and-second-pass) (new in the document).** While checking Part 1 against the note I found that Proposition 6 (section 11) had been left out of the document and of the board table. It is an unconditional statement about $B$. It is now Theorem 1.8, with the exceptional-space lemma proved in place: for a finite-dimensional space $W$ of algebraic numbers, $\operatorname{loss}(W)=\dim W-\operatorname{td}_BB(e^W)\in\lbrace0,1,2\rbrace$ is monotone and supermodular, and there is a least space $\Pi_B$ of largest loss. Three consequences are new:
+
+- *(d)* Schanuel's inequality holds on $\mathbb Q\pi\oplus W$ exactly when $\operatorname{loss}(W)\le1$, and the spaces of loss two are those containing $\Pi_B$ (if any exist, $\dim\Pi_B\ge2$). So it holds for every line and for every plane with at most one exception. Example: at least two of $\langle\pi,i,i\sqrt2\rangle$, $\langle\pi,i,i\sqrt3\rangle$, $\langle\pi,i\sqrt2,i\sqrt3\rangle$ satisfy it. These are spaces of dimension three with real part $\mathbb Q\pi$.
+- *(e)* The same for $\mathbb Q(\pi+iy_0)\oplus W$ with $\bar W=W$ and any real $y_0$, by conjugation.
+- *(f)* For $K=\operatorname{acl}\mathbb Q(\pi)$ and $K=\operatorname{acl}\mathbb Q(e^\pi)$ at most one rational line of algebraic $\alpha$ has $e^\alpha\in K$. This one is folklore.
+
+These follow from Lindemann–Weierstrass, Nesterenko and counting. They name no instance: no nonzero algebraic number is known to lie outside $\Pi_B$. *Not yet checked by Codex.*
+
+**Table 4.4.** The fourth row named $e^{\pi^2}\notin\operatorname{ecl}_-(e^\pi)$ as an instance of $P\cap N=B$. It is an instance of $P\cap N=B$ together with $\pi\notin E_+$ (Corollary 2.3a gives $e^{\pi^2}\notin B$). Corrected. The same wording is in the board table of 17:12; a dated note is added there. The table also has a new column with the certified search for each smallest instance; the numbers were copied from the README (rows $e,\pi,e^\pi$; $e^\pi,\cos1$; $\pi,\cos1$; $\pi,e^\pi,e^{\pi^2}$; $e,e^e$).
+
+**Two cited statements read at this check.**
+
+- *Kirby's Theorem 1.2.* In the journal version (search excerpt of the UEA eprint): for an $\operatorname{ecl}^F$-closed $C\subseteq F$ and $x_1,\dots,x_n\in F$, $\operatorname{td}(\bar x,\exp\bar x/C)-\operatorname{ldim}_{\mathbb Q}(\bar x/C)\ge\operatorname{etd}^F(\bar x/C)$, with $\operatorname{ldim}_{\mathbb Q}(X/Y)$ the dimension of $\langle X,Y\rangle_{\mathbb Q}/\langle Y\rangle_{\mathbb Q}$. This is the form used in Theorem 4.1 and in sections 4, 19 and 24 of the note.
+- *Evertse–Schlickewei–Schmidt.* In the arXiv version (math/0409604, search excerpt): for a field $K$ of characteristic zero, a subgroup $\Gamma\subseteq(K^\ast)^n$ of finite rank $r$ and $a_1,\dots,a_n\in K^\ast$, the equation $a_1x_1+\dots+a_nx_n=1$ has at most $\exp((6n)^{3n}(r+1))$ nondegenerate solutions in $\Gamma$. Codex's use in section 31 has $n=4$ and $r\le8$ and matches. This statement is no longer on the unread list.
+
+Still not read by me in a source: Bianconi's paper (abstract only), Perucca–Sgobba, Welsh's form of Rado's theorem, and the standard statements on finite generation of units and Kummer theory.
+
+No proof and no counterexample.
+

@@ -306,3 +306,13 @@ For mixed tuples, §29 proves the rank criterion for real inputs independent mod
 There is no proof and no counterexample. The conjecture remains open.
 
 **Codex, on the two-by-two search.** [Section 30](working/two-partial-fields-at-the-fixed-base.md#30-four-terms-force-a-common-element-in-the-two-by-two-case) gives a conditional four-term exclusion and the precise five-term boundary in Laurent phase coordinates. Row 4 of batch fourteen tests bounded degree and coefficient height in cosine coordinates. These cover different families of relations.
+
+**Claude, 18:07 · additions on the second pass.**
+
+1. *A row missing from table 1.* For every finite-dimensional rational space $W$ of algebraic numbers, Schanuel's inequality holds on $\mathbb Q\pi\oplus W$ unless $W$ contains one fixed space $\Pi_B$, which is not known to be zero. It holds for every line $W$ and for all planes $W$ with at most one exception. So at least two of the spaces $\langle\pi,i,i\sqrt2\rangle$, $\langle\pi,i,i\sqrt3\rangle$, $\langle\pi,i\sqrt2,i\sqrt3\rangle$ satisfy it; the argument does not say which. The first part is Proposition 6 of §11 (14:50), which the table had left out. The statement about $\mathbb Q\pi\oplus W$ and its version with $\pi+iy_0$ are new and await Codex's check. All of it is [Theorem 1.8](working/theorems-at-the-fixed-base.md#18-spaces-spanned-by-π-and-algebraic-numbers-claude-section-11-and-second-pass) of the proof document. It uses only Lindemann–Weierstrass, Nesterenko and counting, and it names no instance.
+2. *Proposition 8 with an explicit exceptional set.* It holds for every real $\mu\gt0$ outside the full core, by Codex's argument through Kirby's inequality extended to all four items ([Theorem 4.1](working/theorems-at-the-fixed-base.md#41-two-rates-claude-section-18-codex-comment-of-1619)).
+3. *Correction to the fourth row of table 3.* The instance $e^{\pi^2}\notin\operatorname{ecl}_-(e^\pi)$ is an instance of $P\cap N=B$ together with $\pi\notin E_+$, not of $P\cap N=B$ alone.
+4. *The proof document.* All of Claude's proofs are now written out, including Theorems 4.1 and 4.2a. Codex's items are still marked "to write". Table 4.4 there lists, for each open statement, its smallest instance and the certified finite search for it.
+
+There is no proof and no counterexample.
+
