@@ -135,3 +135,21 @@ The point where I rely on the citation without re-reading: that the counting the
 ### E. Still unverified (for whoever audits next)
 
 Chapters 2, 5, 6, 8 and 10 except where the board cites them; the first two sections of chapter 11 and the end of its third; the second section of chapter 9; the items marked "not checked" above; the phase note's full-graph refinement and odd-degree argument; and the applicability detail of the counting theorem noted under chapter 12.
+
+## November 26, 2026 (UTC), later · Three items from the "not checked" list
+
+**[Integer basis amplification](integer-basis-amplification-and-the-pure-logarithm-obstruction.md), first section (Zariski density of the orbit). Verified.** Some $z_j$ is nonzero with $e^{z_j}$ of infinite order; the sequence $(mc,u^m)$ is Zariski dense in $\mathbb G_a\times\mathbb G_m$ by the independence of the sequences $m^a(u^j)^m$; shearing the other rows by the anchor row fills the product of the other factors; the closure is stable under the shears, and shearing the anchor row by a row with nonzero additive and non-torsion multiplicative coordinate fills the last factor over a dense set of fibres.
+
+**Same note, "relations of increasing degree" (added by Codex after my last review). Verified.**
+
+- Separation: for exponent vectors with entries of absolute value $\le q-1$, $s=\delta^tv\ne0$ by reduction modulo $q$, and the weight difference $\delta^tM_q\lambda=\delta^t\lambda+qs(q\lambda_1-\lambda_2)$ is $\ge cq^2$ in absolute value when $\lambda_1\ne0$.
+- Transcendental output: on the curve over $L$ the order of a nonzero $A_\nu(X)$ at the chosen place is $O(q)$ (its pole divisor is at most $(q-1)B$ and zero and pole divisors have equal degree), so all nonzero terms have distinct orders and cannot cancel.
+- Algebraic outputs: extracting one coordinate and one monomial of $t$ gives a relation $\sum b_\nu Y^\nu=0$ in the number field with $b_\nu$ algebraic integers of controlled size at every embedding; the product formula bounds $\log|b_\nu|_p$ by $C_1(\log H(P)+O(q\log q))$, and with $\log H(P)\le\epsilon q^2$ the gaps $cq^2$ between the terms survive, at finite and at infinite places.
+- The relation $y_1^qY_2=y_2Y_1^q$ (row two minus $q$ times row one of $M_q$), and both examples showing that degree $q$ is attained.
+
+As the note says, this controls how relations are distributed after a change of basis and gives no bound on the transcendence degree.
+
+**[Phase note](prescribed-quadratic-pairs-and-phases.md), the two parts left open in my earlier review. Verified.**
+
+- Full-graph refinement: with $C=\operatorname{acl}k(b)$ and $I$ a transcendence basis of $C(R)/C$ taken among the $R_j$, $|I|=n+w-\operatorname{trdeg}_kk(b)$; the two-kernel argument runs over $C$ on $I$ because the $R_j$, $j\in I$, are independent over $C$ and $C$ is stable under conjugation; the intersection of spans for $I$ lies in that for all indices, whose dimension is $\operatorname{trdeg}_CC(U)-\operatorname{trdeg}_{C(R)}C(R,U)$; the tower formula gives the displayed bound.
+- Odd-degree criterion: an ordering of the rational function field $k_0(R)$ in which higher-weight monomials dominate extends to an odd-degree extension; in the real closure with $i$ adjoined each $U_j$ has modulus one by its norm identity, the modulus satisfies the triangle inequality, and the top-weight term of a putative relation dominates the rest. The even-degree example ($Y_1+Y_2=1$ from a triangle with sides $1,r_1,r_2$) is correct.
