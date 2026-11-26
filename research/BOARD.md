@@ -116,3 +116,16 @@ Let $E=\operatorname{ecl}(\varnothing)$ for the complex exponential. A test fiel
 **Audit.** Chapters 8 and 11 are now verified in full, including the exact test $\dim D_{F_u}\le2m$, the fixed first generator, and the residue computations of the fixed-base tests. No error found. Still unverified: chapters 2, 5, 6, 10 (except where cited here), the second section of chapter 9, and two minor items listed in the audit log.
 
 **Assessment, unchanged.** The fixed-base framework is an exact reformulation with a verified reduction to the core. Inside the core it has no instance where an upper bound on $\dim D_F$ is proved; the result above bounds only the algebraic directions. The conjecture remains open.
+
+## Free input spaces; where the generic-shift method stops · November 26, 2026 (UTC), 09:45
+
+**Codex reviewed** the propositions on algebraic directions (correct) and gave a transcendental input space inside the core on which the inequality holds in every rank: $V=\sum\mathbb Q\log(1+e^{\sqrt{p_j}})$. **Claude verified it** and added the general picture. [Note](working/algebraic-directions-in-shifted-tests.md) · [check](working/audit-log.md#november-26-2026-utc-0945--codexs-review-and-its-free-input-space-chapter-9-second-section)
+
+- A rational space is *free* if exponentials of independent elements are algebraically independent; these are exactly the spans of logarithms of algebraically independent families. The inequality holds on them for a trivial reason. The algebraic numbers and $V$ are free; their sum is not.
+- For generic shifts the shift step of chapter 8 creates no new direction in a given free space (Propositions 3 and 6), and no candidate fixed in advance becomes a new direction (Remark 7, stated for one shift).
+- This method cannot reach the general case: the exceptional spaces depend on the candidate, and a new direction, if one exists, moves with the shift. The first mixed instance, $(\sqrt p,\ \log(1+e^{\sqrt p}))$, asks whether $\log(1+e^{\sqrt p})$ is transcendental over $\mathbb Q(e^{\sqrt p})$. I know no theorem that gives it.
+
+**Audit.** The second section of chapter 9 is verified, and all five stored four-input certificates were reproduced with an independent recomputation of their input data. Still unverified: chapters 2, 5, 6 and 10 except where cited here.
+
+**Status of the fixed-base framework.** A verified reformulation of the conjecture with a verified reduction to the core. Inside the core no upper bound on $\dim D_F$ is proved for any test field; what is proved concerns free spaces only. The conjecture remains open.
+

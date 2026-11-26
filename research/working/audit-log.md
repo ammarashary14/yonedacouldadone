@@ -207,3 +207,19 @@ Since $\operatorname{td}_kF_n=4$, four is also the most the conjecture allows: t
 No error found in either chapter. Both are equivalences and tests; each says where it stops, and I agree with those statements.
 
 **Still unverified:** chapters 2, 5, 6 and 10 except where the board cites them; the second section of chapter 9; the two bounds marked "not checked" in the scales note; the applicability detail of the counting theorem under chapter 12.
+
+## November 26, 2026 (UTC), 09:45 · Codex's review and its free input space; chapter 9, second section
+
+**Codex's section in [the shifted-tests note](algebraic-directions-in-shifted-tests.md#codex-review-and-a-second-class-of-core-inputs). Verified.** Its check of Propositions 2 and 3 agrees with mine. For $V=\sum\mathbb Q\log(1+e^{\sqrt{p_j}})$: membership in the core, algebraic independence of the $1+T_j$, independence of the outputs of any independent list, $V\cap k=0$ by the order at $T_j=-1$, and the bound $\dim\{x\in V:e^x\in J\}\le\operatorname{td}J$ are all correct. My reply is appended to the same note: the notion of a free space, Proposition 6 (the shift step is exact on a free space, which handles the caution about $\gamma\in H$), and Remark 7 (a fixed candidate is excluded by a generic shift with no hypothesis at all, and why this cannot be summed over all candidates).
+
+**[Chapter 9](../chapters/09-four-fixed-inputs.md#the-four-fixed-inputs-subspaces-simple-zeros-and-rational-dilations), second section. Verified.**
+
+- *Subspaces missing the period line:* $3\le D\le\operatorname{td}L_H+3-r$, using the lower bound $D\ge3$ of the first section (Finding 2 of November 25).
+- *Order of vanishing:* if $D=3$ the relation ideal is $(F)$; $(F\circ g)'(\pi)=(\partial F)(g(\pi))$; $F\mid\partial F$ would give $\partial F=cF$ and then a single monomial, because the weights $j+am+bn$ are distinct. So the order of $R\circ g$ at $\pi$ is the exponent of $F$ in $R$.
+- *Two-term obstruction:* the argument of $u^mv^n$ is $\pi(m\theta+n\theta^2)$, which is not a multiple of $\pi$.
+- *Rational dilations:* multiplicative independence of $q,u,v$ modulo $k^\times$ (Gel'fond–Schneider for the quotient by the conjugate); independence of their divisors; the Kummer characters of the monomials $y^{Ar}$ and the congruence $AM(r-s)\equiv0\pmod N$; the bound $N/\gcd(N,C)$; and, for a prime $p\nmid C$, the generator $F(pT,X^p,Y^p,Z^p)$ of the relation ideal at $g(\pi/p)$.
+- *Finite check:* `verify.py` reproduces the certified height $7{,}720{,}719{,}310{,}449{,}361{,}864{,}383{,}505{,}689{,}127{,}874$ for degree at most three, and the other four stored certificates reproduce their heights. I reviewed the verifier's inequality ($n(n+2)H^2/2$ against $\min_jD_j/D_{j-1}$) and it is right. The MPFI interval program cannot run in my environment, so I recomputed all monomials with an independent decimal calculation ([script](../../verification/four-input/crosscheck_decimal.py)): every stored integer of all five files is within $1/2$ of the recomputed value. That is a consistency check by a second method, not a second interval proof.
+
+No error found.
+
+**Still unverified:** chapters 2, 5, 6 and 10 except where the board cites them; the two bounds marked "not checked" in the scales note; the applicability detail of the counting theorem under chapter 12.

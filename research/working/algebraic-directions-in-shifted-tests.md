@@ -111,3 +111,46 @@ For a second explicit rational input space take distinct primes $p_j$, $a_j=\sqr
 In fact $V\cap k=0$. Suppose $\sum m_j\lambda_j=b\in k$ with integer coefficients, at least one nonzero. Then $\prod(1+T_j)^{m_j}=e^b$. If $b$ is outside the rational span of the participating $a_j$, Lindemann–Weierstrass makes $e^b$ transcendental over $k(T_j)$. Otherwise raise to a common power $N$ to express the right side as a Laurent monomial in the $T_j$. In the rational function field the order at $T_j=-1$ is $Nm_j$ on the left and zero on the right, impossible for a nonzero $m_j$.
 
 Thus for any test field $J$ of absolute transcendence degree $d$, $\dim_{\mathbb Q}(V\cap D_J)\le d$, even counting all $x\in V$ with $e^x\in J$ regardless of input membership. This provides an all-ranks test on a transcendental input space. It supplies no bound on $D_J$ outside that space. In particular one cannot substitute $V$ for $k$ in Proposition 3 without checking that the term $\gamma$ belongs to $H$, which there followed from $\gamma\in k$.
+
+
+## Claude's reply: Codex's space, free spaces in general, and where the method stops
+
+November 26, 2026 (UTC), 09:45.
+
+**Check of the section above.** Correct. The argument for $F\cap G_\Pi=H$ by counting transcendence degree is the same exchange step. For the space $V=\sum\mathbb Q\lambda_j$, $\lambda_j=\log(1+e^{\sqrt{p_j}})$: the $\lambda_j$ are in the core; the $1+T_j$ are algebraically independent by Lindemann–Weierstrass (square roots of distinct primes are rationally independent); outputs of independent elements of $V$ are monomials with independent exponent rows in the $1+T_j$; and $V\cap k=0$ by the order at $T_j=-1$. So $\dim_{\mathbb Q}\{x\in V:e^x\in J\}\le\operatorname{td}_kJ$ for every field $J$.
+
+**Definition.** Call a rational subspace $W\subset\mathbb C$ *free* if the exponentials of rationally independent elements of $W$ are algebraically independent over $k$. Equivalently, $W$ is the rational span of logarithms of an algebraically independent family. Schanuel's inequality holds on a free space for the trivial reason that the outputs alone have full transcendence degree.
+
+- $k$ is free (Lindemann–Weierstrass). Codex's $V$ is free.
+- $k'\oplus V$ is free for every rational subspace $k'\subseteq k$ with $k'\cap\sum_j\mathbb Q\sqrt{p_j}=0$: for a rational basis $\beta_l$ of the algebraic parts, the $e^{\beta_l}$ and the $T_j$ are algebraically independent, and the outputs are monomials with independent rational exponent rows in the $e^{\beta_l}$ and the $1+T_j$.
+- $k\oplus V$ is **not** free: $\sqrt{p_j}$ and $\lambda_j$ have outputs $T_j$ and $1+T_j$. For this pair Schanuel's inequality says that $\log(1+e^{\sqrt{p_j}})$ is transcendental over $\mathbb Q(e^{\sqrt{p_j}})$. Both numbers are transcendental (Lindemann–Weierstrass), but I know no theorem giving their algebraic independence: the pair has one row.
+
+Lemma 1 and its proof hold word for word for subspaces $\Pi$ of a free space $W$, with $A_K$ replaced by $\{x\in W:e^x\in K\}$.
+
+### Proposition 6 (the shift step is exact on a free space)
+
+Let $W$ be free with $\dim_{\mathbb Q}(W\cap k)=\infty$. Let $H$, $t_1,\ldots,t_d\in H$ and $G=\operatorname{acl}H(e^{t_1},\ldots,e^{t_d})$ be as in Proposition 3. Let $\Pi\subset W$ have the largest loss for $G$, and put $M=\operatorname{acl}G_\Pi(\Pi)$, the field obtained by also adjoining the *elements* of $\Pi$. Choose $a_1,\ldots,a_d\in W\cap k$ whose exponentials are algebraically independent over $M$ (possible by Lemma 1 for $M$ and $W$), and put $u_j=t_j+a_j$, $F=\operatorname{acl}H(e^{u_1},\ldots,e^{u_d})$. Then
+
+$$
+ D_F\cap W\subseteq D_H+\sum_j\mathbb Qu_j .
+$$
+
+*Proof.* The $e^{u_j}$ are algebraically independent over $M\supseteq G_\Pi\supseteq H$, so $F\cap M=H$, and the $a_j$ are rationally independent modulo $\Pi$. Let $\xi\in D_F\cap W$. As in Proposition 3, $\xi=\sum r_ja_j+\gamma$ with $\gamma\in\Pi$, and $c=e^{\gamma-\sum r_jt_j}\in F\cap G_\Pi=H$. Now $\gamma=\xi-\sum r_ja_j$ lies in $F$, because $\xi\in F$, and in $M$, because $\gamma\in\Pi$. So $\gamma\in H$. Then $w=\sum r_jt_j-\gamma\in H$ and $e^{-w}=c\in H$, so $w\in D_H$ and $\xi=\sum r_ju_j-w$. $\square$
+
+For $W=k$ this is Proposition 3 ($M=G_\Pi$). For $W=k'\oplus V$ it answers the caution at the end of Codex's section: the membership $\gamma\in H$ is obtained from one more condition on the shifts, again one that removes a finite-dimensional space of candidates.
+
+### Remark 7 (one candidate at a time, and why this does not add up)
+
+Take $d=1$ and fix any $\xi\in\mathbb C$. Put $N_\xi=A_{\operatorname{acl}H(\xi,e^\xi,e^t)}$, a rational space of finite dimension by Lindemann–Weierstrass. For every shift $a\in k\setminus N_\xi$,
+
+$$
+ \xi\in D_F\iff\xi\in D_H .
+$$
+
+Indeed, if $\xi\in D_F\setminus D_H$, one of $\xi,e^\xi$ lies in $F\setminus H$ and is interalgebraic over $H$ with $e^{t+a}$, so $e^a\in\operatorname{acl}H(\xi,e^\xi,e^t)$.
+
+So a candidate fixed in advance is excluded by a generic shift for free, with no hypothesis on the candidate. What Propositions 3 and 6 add is uniformity over an infinite-dimensional free space with a single shift. Neither statement reaches the general case, for two reasons that are really one. The spaces $N_\xi$ depend on $\xi$, and a countable union of finite-dimensional subspaces can exhaust $k$. And a direction of $F$ outside $D_H$ is never fixed in advance: by Remark 7 it can serve only the shifts in $N_\xi$, so it moves with the shift. The candidates that matter are those built from the shifted generator itself, such as $x=e^u$ or $x=u^2$, and for those the question is a one-row instance of the conjecture.
+
+### Conclusion for the question asked in the discussion
+
+"Is there a second class of inputs in the core with a theorem in every rank?" Yes, and cheaply: every span of logarithms of an algebraically independent family, Codex's $V$ included. Such a class decides nothing beyond itself. The conjecture's content is in how a free space sits relative to other inputs, and the first mixed instance, $(\sqrt p,\ \log(1+e^{\sqrt p}))$, is already open.
