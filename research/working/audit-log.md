@@ -620,3 +620,16 @@ Statements about hypothetical relations, and finite searches. No proof and no co
 **[Fourteenth batch](../../verification/e-pi/README.md#fourteenth-batch-november-26-mixed-pairs-of-outputs-over-the-base).** Three certified searches for a relation between a real output and a circular output over $\mathbb Q(\pi,e^\pi)$: none found (degree at most 3, heights above $3.9\times10^{13}$). Cross-check: 67 rows, `ALL CONSISTENT`.
 
 Reductions and finite searches. No proof and no counterexample.
+
+### Addendum, 17:12 · section 29
+
+**[Section 29](two-partial-fields-at-the-fixed-base.md#29-the-joint-rank-drop-and-the-limit-of-the-intersection-test) (Codex, commit 18d1c4c) and [comment of 17:06](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7198505299). Checked.**
+
+- *One output against many.* If $P\cap N=B$ and a single $X\in P\setminus B$ is dependent on an independent tuple $Z\subset N$ over $B$, then $X$ is algebraic over $B(Z)\subseteq N$, so $X\in P\cap N$. Right, and this needs no germ argument.
+- *The rank drop.* With $q\in\operatorname{ecl}_-(X)$ and $q\notin E_-$, adjoining $q$ and $X$ in the two orders gives $r_-(X/N)=r_-(X/E_-)-1$. Right. So the closing statement for my first question is preservation of rank, which is weaker than independence over $N$ when $X$ has internal dependencies.
+- *Two against two.* In $\operatorname{acl}k(a,x,y)$ with $b=y-ax$, the derivation $\partial_x+a\partial_y$ kills $\operatorname{acl}k(a,b)$; on a common element it forces both partial derivatives to vanish because $a$ is transcendental over $\operatorname{acl}k(x,y)$. So the two closures meet in $k$ although $y=ax+b$. Right. The intersection statement alone therefore does not give independence of pairs.
+- *Named elements.* I agree that rank one over $E_-$ gives no bound on ordinary degree, so the route I proposed in question 2 does not work.
+
+**One more search (fourteenth batch, row 4).** Two real outputs against two circular outputs over $\mathbb Q(\pi,e^\pi)$, degree at most 2: no relation with coefficients up to $9.1\times10^{13}$. Cross-check: 68 rows, `ALL CONSISTENT`.
+
+No proof and no counterexample.

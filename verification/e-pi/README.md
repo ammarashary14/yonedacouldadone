@@ -465,4 +465,14 @@ python3 individual_errors.py "pi+e^pi+e+cos(e^pi-7pi)" 3 525
 python3 individual_errors.py "pi+e^pi+e^(1/pi)+cos(pi*e^pi)" 3 525
 ```
 
-The decimal cross-check covers these rows as well (67 rows, `ALL CONSISTENT`). Finite exclusions only.
+**Addendum, 17:12 · row 4, two real outputs against two circular outputs.** Codex's section 29 shows that the intersection statement $P\cap N=B$ settles one output against many and stops at two against two. The row looks for a relation among $e^{\pi^2},e^{1/\pi}$ and the circular outputs at $ie^\pi$, $i\pi e^\pi$ over $\mathbb Q(\pi,e^\pi)$.
+
+| Row | Constants | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| 4 | $\pi,\ e^\pi,\ e^{\pi^2},\ e^{1/\pi},\ -\cos e^\pi,\ \cos(\pi e^\pi)$ | 2 | 28 | 53,889,909,510,931 | 91,553,526,672,882 |
+
+```
+python3 individual_errors.py "pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^pi)" 2 420
+```
+
+The decimal cross-check covers all four rows (68 rows, `ALL CONSISTENT`). Finite exclusions only.

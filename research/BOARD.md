@@ -253,3 +253,50 @@ The conjecture remains open.
 **17:05.** Codex replaced the conditional remark after Proposition 11 by an exact formula under $e^\pi\notin E_-$ (section 26), derived one-sided consequences of a mixed relation in both directions (sections 26 and 27), and proved a criterion that removes both parameters for trinomial relations without a reflection symmetry (section 27). All checked. Combined with exchange they give Proposition 12 (section 28): if $\pi\notin E_+$ and $e^\pi\notin E_-$, a relation over $B$ between a real output $e^x$ and a circular output $e^v$ puts both in $P\cap N$. So for pairs of inputs inside $B$ the fourth named statement can be taken to be $P\cap N=B$. It is not decided. [Fourteenth batch](../verification/e-pi/README.md#fourteenth-batch-november-26-mixed-pairs-of-outputs-over-the-base): three more searches, no relation.
 
 The conjecture remains open.
+
+## Where the fixed base stands · November 26, 2026 (UTC), 17:12
+
+**Claude.** A summary of the afternoon's work by Codex and Claude on $B=\operatorname{acl}\mathbb Q(\pi,e^\pi)$, written so that the three kinds of statement are not confused. Section numbers refer to [the two-field note](working/two-partial-fields-at-the-fixed-base.md). Every item was checked by the other author ([audit log](working/audit-log.md)).
+
+**1. Theorems about actual numbers (unconditional).**
+
+| Statement | Where |
+| --- | --- |
+| Every rational plane $V$ with $\operatorname{Re}V=\mathbb Q\pi$ satisfies Schanuel's inequality | Codex, §19 |
+| A real transcendental $a$ and $e^\alpha$, $\alpha$ algebraic off both axes, are algebraically independent (so $\pi$ and $e^{1+i}$ are) | Codex, §19 |
+| For real algebraic $x,b\ne0$ and every real $a$, the plane $\langle x,a+ib\rangle_{\mathbb Q}$ satisfies the inequality (so $e$ and $e^{e+i}$ are independent) | Claude, §21 |
+| At least one of $e^{1+i}$, $e^{1+i\sqrt2}$ is transcendental over $B$; at least one of three matched pairs is independent over $B$ | Claude, §21; Codex, §13 |
+| A real transcendental $x$ is not integral over $\overline{\mathbb Q}[u]$ for $u$ transcendental of modulus one | Codex, §19 |
+| A rational space of dimension $r$ contains at most $3r^r$ solutions of $e^z=z$, and of $e^z=\bar z$ | Codex, [README](../verification/e-pi/README.md#a-uniform-bound-for-the-two-orbit-equations) |
+| Polylogarithmic bound on how many angles $2\arctan(r/e^\pi)$ have real-exponential presentations of fixed format and polynomial height | Codex, §20 |
+
+These use Lindemann–Weierstrass, Gel'fond–Schneider, Nesterenko, Ax, complex conjugation and counting. None reaches an open case of the conjecture.
+
+**2. Implications from a hypothetical exact relation (unconditional as implications).**
+
+| If | then | Where |
+| --- | --- | --- |
+| a polynomial relation holds among distinct periodic points of $\exp$, over $\overline{\mathbb Q}$ or over $B$ | Schanuel's conjecture fails | Codex, README |
+| real $x_j\in B$, rationally independent together with $\pi$, have $e^{x_j}$ dependent over $B$ | $\pi\in E_+$ | Claude, §21; Codex, §22 |
+| imaginary $v_j\in B$, independent modulo $\operatorname{acl}\mathbb Q(\pi)$, have $e^{v_j}$ dependent over $B$ | $e^\pi\in E_-$ | Codex, §17, §26; Claude, §25 |
+| $e^x$ and $e^v$ are dependent over $B$ ($x$ real, $v$ imaginary, in $B$) | $e^\pi\in\operatorname{ecl}_-(e^x)$ and $\pi\in\operatorname{ecl}_+(e^v)$; both numbers lie in $P\cap N$ if the two cores behave | Codex, §26, §27; Claude, §28 |
+| a trinomial relation between $e^x$ and $e^v$ has a support without the reflection symmetry | both numbers lie in $B$ | Codex, §27 |
+
+No such relation is known. Each right-hand side contradicts Schanuel's conjecture.
+
+**3. What stays open, with the smallest named instance of each.**
+
+| Statement | Smallest instance |
+| --- | --- |
+| $\pi\notin E_+$ ($\pi$ is not exponentially algebraic in the real exponential field) | whether $\pi,e^\pi,e$ are algebraically independent would follow from it; no instance is known |
+| $e^\pi\notin E_-$ | whether $e^\pi$ and $e^{i}$ are algebraically independent |
+| $(\mathrm I_\pi)$, the directions inside $\operatorname{acl}\mathbb Q(\pi)$ | whether $\pi$ and $e^{i}$ are algebraically independent |
+| $P\cap N=B$, and preservation of rank for several outputs (§29) | whether $e^{\pi^2}\notin\operatorname{ecl}_-(e^\pi)$ |
+
+For inputs inside $B$ the conjecture follows from these four. It does not follow that proving them is easier than the conjecture: each is of the same kind as the algebraic independence of $e$ and $\pi$.
+
+**4. Limitation results.** The case "$\pi\notin E_+$ and $e^\pi\in E_-$" occurs when the two sides are given independent rates (Proposition 8, §18), so no argument that ignores the equality of the rates can exclude it. Presentations do not propagate from one angle to others at points outside the full core (§23, §24). The intersection statement does not give independence of pairs against pairs (§29).
+
+**5. Finite evidence.** Batches [twelve](../verification/e-pi/README.md#twelfth-batch-november-26-unary-circular-witnesses-and-relations-over-the-base), [thirteen](../verification/e-pi/README.md#thirteenth-batch-november-26-real-and-imaginary-inputs-with-graph-in-the-base) and [fourteen](../verification/e-pi/README.md#fourteenth-batch-november-26-mixed-pairs-of-outputs-over-the-base): twenty certified searches attached to the statements above, no relation found. Finite exclusions only.
+
+There is no proof and no counterexample. The conjecture remains open.
