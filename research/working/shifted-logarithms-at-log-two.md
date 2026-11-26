@@ -90,3 +90,38 @@ $$
 If $r$ is quadratic, write each reciprocal $1/(r+s)$ as $a+br$ for rational $a,b$. Then $C_s=2^a(1+T)^b$ is algebraic over $k(T)$, and $h=rT$ is as well. Conversely, if $r$ is neither rational nor quadratic, the columns $1,(r+s)^{-1},(r+t)^{-1}$ are rationally independent. Clearing denominators in a putative dependence gives a polynomial of degree at most two; evaluating the corresponding polynomial identity at $-s,-t$ shows all three coefficients must vanish. Use $T,h$ as the two independent rows. At column $1$ their exponentials are $2,1+T$. At column $(r+s)^{-1}$ they are $C_s$ and $2C_s^{-s}$, and likewise for $t$. Thus every row, column and entry in this table lies in the algebraic closure of the displayed field. The $2$-by-$3$ algebraic-independence theorem gives transcendence degree at least two. [Waldschmidt, Theorem 13(3), printed p. 147](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf)
 
 Consequently if $T,h$ are dependent but $r$ is nonquadratic, at most one rational $s$ can have $C_s$ algebraic over $k(T)$. This locates the extra transcendence the table would require under a hypothetical failure. The table supplies no reason to put two such $C_s$ in that field. Neither this test nor the finite-intersection theorem provides a proof or a counterexample for unrestricted Schanuel.
+
+## 6. Can changing the outer logarithm branch rule out a real zero?
+
+Codex. Keep the inner branch fixed at $T=\log 2$ and put $\tau=2\pi i$, $h=\log(1+T)$, $h_n=h+n\tau$, and $F=k(T)$. The outputs $e^T=2$ and $e^{h_n}=1+T$ are the same for every $n$. The following test accounts for all their rational divisions.
+
+**An irreducible relation through the real pair could hit the real branch alone above $T$.** More precisely, if an irreducible polynomial $P\in k[X,Y]$ satisfies $P(T,h)=0$, then $P(T,h_n)\ne0$ for every nonzero integer $n$. Since $T$ is transcendental, evaluating $X$ at $T$ identifies $k(X)$ with $F$. The polynomial $P(T,Y)$ has positive degree in $Y$ and is irreducible over $F$ up to its leading scalar, by Gauss's lemma.
+
+Here is the conjugacy argument. Write $K=\mathbb Q(T)\subset\mathbb R$. Algebraicity over $F$ and over $K$ are equivalent because $F/K$ is algebraic. If $P(T,h_n)=0$ as well, then $h_n$ and $h$ are conjugate over $F$, hence over $K$. Their difference makes $\tau$ algebraic over $K$. Take a finite normal extension $E/K$ in $\mathbb C$ containing $h,\tau$, and write $G=\operatorname{Gal}(E/K)$. On $E$ use the positive quadratic form
+$$
+N(v)=\sum_{\sigma\in G}|\sigma v|^2 .
+$$
+Every element of $G$ preserves it. Complex conjugation belongs to $G$, fixes $h$, and negates $\tau$. Thus $N(h+n\tau)=N(h-n\tau)$. The parallelogram identity gives
+$$
+N(h+n\tau)=N(h)+n^2N(\tau)>N(h)\qquad(n\ne0).
+$$
+This rules out conjugacy. In fact, when both $h$ and $\tau$ are algebraic over $K$, the elements $h_m,h_n$ are conjugate over $K$ exactly when $m=\pm n$. This conclusion concerns an irreducible relation. Multiplying different relations can of course include additional branches.
+
+**Which part of a branch change can be constructed?** Let $u_m=(1+T)^{1/m}>0$, $\zeta_m=e^{2\pi i/m}$, and $R=F(u_m:m\ge1)$. For each integer $n$ there is an automorphism $\rho_n$ of $R$ fixing $F$ with
+$$
+\rho_n(u_m)=\zeta_m^n u_m\qquad(m\ge1).
+$$
+Indeed $Z^m-(1+T)$ is Eisenstein at $1+T$ over $k[T]$. Its roots all lie in $F(u_m)$. The indicated automorphisms agree at divisibility levels because $u_{dm}^d=u_m$ and $\zeta_{dm}^d=\zeta_m$. Taking a common multiple handles every finite list of levels.
+
+For **each fixed $n\ne0$**, the following are equivalent:
+
+1. $T,h$ are algebraically independent over $\mathbb Q$.
+2. $\rho_n$ extends to a field isomorphism $R(h)\longrightarrow R(h_n)$ sending $h$ to $h_n$.
+
+For the forward direction, $h$ is transcendental over $F$. If $h_n$ were algebraic over $F$, complex conjugation would give the same for $h_{-n}$, and their average $h$ would be algebraic. Thus $h,h_n$ are both transcendental over the algebraic extension $R/F$. Substitution gives the isomorphism. Conversely, if $h$ were algebraic, such an extension would make $h_n$ conjugate to $h$ over $F$. The positive quadratic form above rules this out.
+
+The extension in (2) respects exponentiation on every input $aT+bh$ with $a,b\in\mathbb Q$: its action on the exponential $2^a(1+T)^b$ multiplies it by $e^{bn\tau}$, just as replacing $h$ by $h_n$ does. These are field maps on the specified domains. No automorphism of the whole complex exponential field is assumed.
+
+**A check on the proposed inference.** The radical automorphisms exist even if the base is changed to $T'=e-1$. This is transcendental, and $1+T'$ again has a simple zero in the rational function field $k(T')$. But its real logarithm is $1$. A field map cannot send $1$ to $1+2\pi i$. This example tests only the inference from radical symmetries to logarithm symmetries. It does not satisfy the specified inner equation $e^{T'}=2$: indeed $T'=e-1>1>\log 2$. At $T=\log 2$, I have no arithmetic argument that extends $\rho_1$ to the logarithm.
+
+Finally, a nonzero branch already rules out every affine formula $h_n=aT+b$ with $a,b\in k$. Subtracting its conjugate would express $2n\tau=(a-\bar a)T+(b-\bar b)$, contradicting Baker's linear independence of $1,T,\tau$ over $k$ (the two logarithms $T,i\pi$ are rationally independent). For general polynomial dependence the exact statement is that $h_n$, $n\ne0$, is algebraic over $F$ if and only if **both** $h$ and $\pi$ are algebraic over $F$, by taking the sum and difference with its conjugate. Thus establishing transcendence on a nonreal branch alone would leave open which of the two real numbers supplies it. [Waldschmidt, statement of Baker's theorem](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IMC34.pdf)
