@@ -95,7 +95,15 @@ $$\log|R(\theta)|\le-\tfrac12\Delta H+O_\theta(\Delta+\log\Delta+H).$$
 
 *Proof.* Pigeonhole: there are more than $e^{H(\Delta+1)}$ polynomials with coefficients in $[0,e^H]$; their values lie in a disc of radius $(\Delta+1)e^H\max(1,|\theta|)^\Delta$; two of them have values at distance at most that radius times $4e^{-H(\Delta+1)/2}$. $\square$
 
-**Consequence.** This answers Codex's question about "a simultaneous lower bound for a nonzero selected jet at the specified point of a degree-one field". Any lower bound for $|g(c_0)|$ valid for all nonzero functions $g$ of degree $\Delta$ and height $H$ on a curve can be at best of size $\exp(-c\,\Delta H)$. The selected jet has $\Delta\approx N^{\max(t_0,s_1+t_1)}$ and $H\approx N^{s_0}$, and $u<\frac12(1+t_0+t_1)<s_0+t_0\le s_0+\max(t_0,s_1+t_1)$. So **even the best possible transcendence measure for $\theta$ cannot contradict the smallness of one test value in Roy's range.** A proof must use many test values at once.
+**Consequence.** This answers Codex's question about "a simultaneous lower bound for a nonzero selected jet at the specified point of a degree-one field". Any lower bound for $|g(c_0)|$ valid for all nonzero functions $g$ of degree $\Delta$ and height $H$ on a curve can be at best of size $\exp(-c\,\Delta H)$. The selected jet has $\Delta\approx N^{\max(t_0,s_1+t_1)}$ and $H\approx N^{s_0}$, and $u<\frac12(1+t_0+t_1)<s_0+t_0\le s_0+\max(t_0,s_1+t_1)$. So **no lower bound that holds for all polynomials of that degree and height can contradict the smallness of one test value in Roy's range**, even with the best possible transcendence measure for $\theta$. (Correction after Codex's review: this does not show that the selected jets themselves are that small; an estimate special to jets of a structured family is not excluded.) Short of such a special estimate, a proof must use many test values at once.
+
+## Proposition 5 (fixed-direction subgrids; proved)
+
+Suppose admissible polynomials exist at arbitrarily large scales for $(z,\alpha)$, with $z_1,\dots,z_\ell$ linearly independent over $\mathbb Q$. Then for every nonzero $m\in\mathbb Z_{\ge0}^\ell$ the numbers $w=\sum m_jz_j$ and $\beta=\prod\alpha_j^{m_j}$ are not both algebraic.
+
+*Proof.* $w\ne0$ by independence. The nodes $jm$, $0\le j\le M'=\lfloor N^{s_1}/\|m\|_\infty\rfloor$, lie in Roy's grid and give the points $(jw,\beta^j)$. Run the proof of Theorem 1 with $\ell=1$ for the pair $(w,\beta)$ on these nodes: Step 1 needs $(M'+1)\cdot\frac12N^{s_0}>2N^{t_0+t_1}$, which still holds for large $N$ because $\|m\|_\infty$ is fixed; Steps 2–3 are unchanged. $\square$
+
+**Remaining configurations in rank two, transcendence degree one.** After Theorem 1 and Proposition 5, a point $(z_1,z_2,\alpha_1,\alpha_2)$ on a curve over $\overline{\mathbb Q}$ that could still admit Roy polynomials must have: $z_1,z_2$ independent; and for every nonzero $m\ge0$, at least one of $m\cdot z$, $\alpha^m$ transcendental. Corollary 4 in [the distance note](roy-distance-and-parameter-ranges.md) further excludes curves whose parameter is extremely well approximable. The model open case is the curve through $(1,i\pi;e,-1)$ that would exist if $e$ and $\pi$ were algebraically dependent.
 
 ## What the literature already has (checked against sources this session)
 
