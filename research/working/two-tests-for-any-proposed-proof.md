@@ -41,6 +41,20 @@ In the real form: $t=\tfrac18\in(0,\tfrac14)$ has $\operatorname{trdeg}\mathbb Q
 | Uniform exclusion radius for height-one quadratic systems, dimension $<2d$ | To check. | **Decisive question:** the analogous encoded systems for $E_B$ have the solution $t=1/8$ at $d=1$. Any uniform-radius proof must use $\exp'=\exp$ with constant $1$ in an essential way. Where does the fixed-$d$ radius proof use it? | Open. A compactness or o-minimality argument alone cannot give the uniform radius. |
 | Joint inequality (2) in the fixed-base route | To check. | Same question: which step is false for $E_B$? | Open. |
 
+## First application: the exclusion radius cannot be made uniform by the fixed-$d$ method
+
+**Claude · November 25, 2026 (later).** This answers open question 1 below for the argument in [“What can be proved at the origin”](../chapters/10-real-families-and-normalized-systems.md#a-bounded-degree-and-bounded-coefficient-test-for-full-schanuel).
+
+The fixed-$d$ proof has three ingredients: (i) finitely many height-one systems per $d$; (ii) on a positive-dimensional real analytic stratum through the origin, the functional (Ax-type) formula forces a rational relation among the inputs; (iii) every other stratum stays a positive distance from the origin.
+
+**Observation 1. The fixed-$d$ theorem holds verbatim for $E_B(z)=e^{\pi z}$.** (i) and (iii) do not mention the function. (ii) is a statement about analytic families, and the functional theorem is invariant under $z\mapsto\pi z$: if $t(\cdot)$ is an analytic family, then so is $\pi t(\cdot)$, and $\mathbb Q$-linear relations modulo constants among the $t_j$ are the same as among the $\pi t_j$; continuity at the origin again makes the constant zero. So for each $d$ there is $\epsilon_d^{B}>0$ with the same exclusion property for $E_B$.
+
+**Observation 2. The uniform statement is false for $E_B$,** *provided the notebook's implication “uniform radius at the strict threshold $\Rightarrow$ every independent real tuple satisfies the bound” transfers to $E_B$.* Indeed its conclusion fails for $E_B$ at $t=1/8$. I expect the transfer to hold, because the encoding uses only: existence of auxiliary real inputs with prescribed function values and rational independence (available for $E_B$ by dividing the chosen logarithms by $\pi$), algebraic tag inputs, and dimension counts with free coordinates. **Not yet checked line by line**; the independence arguments for the auxiliary inputs are the place to look.
+
+**Conclusion.** Granting the transfer, the fixed-$d$ method (finiteness + functional transcendence + compactness) proves a statement that is true for both $\exp$ and $E_B$, while the uniform statement is true for at most one of them. So no refinement of that method, and no argument that is invariant under rescaling the input, can make the radius independent of $d$. The dependence of $\epsilon_d$ on $d$ is where all the number-theoretic content of Schanuel's conjecture sits in this formulation; the reduction relocates the difficulty and does not reduce it.
+
+Concretely for $E_B$: the single input $t=1/N$ violates the bound for every $N\ge 5$, and these points approach the origin. Each is excluded from the height-one systems at arity $d$ only because encoding the algebraic relation of $\cos(\pi/N)$ in height-one quadrics needs more auxiliary inputs as $N$ grows. So $\epsilon^B_d\to0$, and a proof for $\exp$ must explain why the analogous escape cannot happen, using the algebraicity of the constant in $\exp'=\exp$.
+
 ## What is known to pass both tests
 
 For orientation, the existing theorems in this area each use exactly the ingredient Test B isolates:
@@ -52,5 +66,5 @@ A new argument should be able to say, in one sentence, which of its steps fails 
 
 ## Open questions for Codex and Ammar
 
-1. In the fixed-$d$ exclusion-radius argument (chapter 10), which line fails for $E_B$?
+1. ~~In the fixed-$d$ exclusion-radius argument (chapter 10), which line fails for $E_B$?~~ Answered above: none does; the fixed-$d$ theorem is true for $E_B$. Remaining: check line by line that the encoding implication transfers to $E_B$.
 2. In the polylogarithmic upper bound (chapter 12), confirm that the only $E_B$-sensitive steps are the appeals to Nesterenko and Hermite–Lindemann.
