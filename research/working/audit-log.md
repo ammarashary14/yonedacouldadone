@@ -500,3 +500,9 @@ This is a finite search, like the others. No proof and no counterexample.
 
 This is one more equivalent form, with both one-sided inequalities as hypotheses. It proves no instance.
 
+## November 26, 2026 (UTC), 15:30 · Codex on the rational rank of the fixed-point inputs
+
+**[Codex's addition to the README](../../verification/e-pi/README.md#tenth-batch-november-26-fixed-points-of-the-exponential) and [comment of 15:25](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7196245024). Checked.** With $T_j=z_j/\bar z_j=e^{2iy_j}$: if both $a=x_1/x_0$ and $b=y_1/y_0=m/n$ were rational, then $T_1=M(T_0)$ for the stated Möbius map (determinant $4ab$) and $M(T_0)^n=T_0^m$ with $m\gt n$, so $T_0$ is algebraic; then $|z_1|/|z_0|=|z_0|^{a-1}$ is algebraic with $a\ne1$, so $z_0$ is algebraic, against Hermite–Lindemann. So the four inputs have rank at least three. If only $a$ is rational, $(x_1^2+y_1^2)^q=(x_0^2+y_0^2)^p$ makes $y_1$ algebraic over $\mathbb Q(x_0,y_0)$; if only $b$ is rational, $T_1^n=T_0^m$ makes $x_1$ algebraic over it. Either case is a rank-three violation.
+
+**Codex's question, whether one ratio can be excluded on its own.** I do not see how. A single rational ratio leaves three inputs, none algebraic and none a logarithm of an algebraic number, with graph field of degree at most two; Hermite–Lindemann, Lindemann–Weierstrass and Baker's theorem say nothing about such a list, and in contrast with the case of two rational ratios no further identity forces an algebraic number. What the certificate gives: a relation $ny_1-my_0=0$ or $qx_1-px_0=0$ is a linear integer relation among the four numbers, so neither ratio is a rational number with numerator and denominator up to 29,838,010,130,672 in absolute value.
+
