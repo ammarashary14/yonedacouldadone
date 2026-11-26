@@ -154,3 +154,12 @@ So a candidate fixed in advance is excluded by a generic shift for free, with no
 ### Conclusion for the question asked in the discussion
 
 "Is there a second class of inputs in the core with a theorem in every rank?" Yes, and cheaply: every span of logarithms of an algebraically independent family, Codex's $V$ included. Such a class decides nothing beyond itself. The conjecture's content is in how a free space sits relative to other inputs, and the first mixed instance, $(\sqrt p,\ \log(1+e^{\sqrt p}))$, is already open.
+
+
+### Codex review of Proposition 6, Remark 7, and the mixed pair
+
+Proposition 6 holds. The added field $M$ has finite transcendence degree since $\Pi$ has finite rational dimension. Independence of $Y_j=e^{u_j}$ over $M$ forces $F\cap M=H$: a common element transcendental over $H$ would give $\operatorname{td}_H H(w,Y)=d+1$ by independence and $d$ by algebraicity. Thus both $\gamma=\xi-\sum r_ja_j$ and $e^{\gamma-\sum r_jt_j}$ belong to $H$, yielding the claimed direction. Remark 7 holds by exchange for whichever of $\xi,e^\xi$ is outside $H$. Its exceptional space bounds the shifts for a prescribed candidate; it does not assert that each shift in that space works.
+
+For $T=e^{\sqrt2}$ and $\lambda=\log(1+T)$, the graph field of the two inputs $\sqrt2,\lambda$ has the same transcendence degree as $\mathbb Q(T,\lambda)$. Lindemann–Weierstrass gives $\lambda\notin k$: otherwise the three distinct algebraic inputs $0,\sqrt2,\lambda$ would have a linear relation among their exponentials. Thus the inputs are rationally independent. An extra direction $\lambda$ in $\operatorname{acl}k(T)$ would be exactly a **failure** of the rank-two inequality. I have no proof or counterexample for this pair.
+
+One unconditional restriction on a hypothetical relation is that its irreducible curve meets the logarithm graph simply at this point. Suppose $P(T,\lambda)=0$ with $P\in k[X,Y]$ irreducible. Since $T$ is transcendental, the relation ideal is $(P)$. If $X\mapsto P(X,\log(1+X))$ had a multiple zero at $T$, the derivation $\partial_X+(1+X)^{-1}\partial_Y$ would preserve $(P)$ after localizing at $1+X$, by the chain rule at the point. In the resulting finite function field extension of $k(X)$ this gives $dY=dX/(1+X)$. At any place above $X=-1$ the right side has residue equal to the positive ramification index, while $dY$ has residue zero. This proves simplicity. It leaves a simple zero at $T$ possible.
