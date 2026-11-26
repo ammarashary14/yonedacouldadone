@@ -35,3 +35,26 @@ Pure Python 3, no third-party packages.
 ## Scope
 
 These are finite exclusions. They say nothing about relations of higher degree or larger coefficients and are not evidence that can be upgraded to a proof. The shortest vectors found have the size expected for generic numbers (about $10^{\text{digits}/n}$), i.e. there is no sign of a near-relation in this range. Stronger searches of the same kind have very likely been done elsewhere; I did not look up the published bounds.
+
+## Other open tuples (added later the same day)
+
+`search_relations.py` runs the same verified procedure on other tuples whose algebraic independence Schanuel's conjecture predicts and which, as far as this project knows, are open. The Schanuel inputs are shown for each.
+
+| Constants | Schanuel inputs | Total degree $\le$ | Monomials | Coefficient bound excluded |
+| --- | --- | --- | --- | --- |
+| $e,\pi$ | $1,\ i\pi$ | 8 | 45 | $2.9\times10^{12}$ |
+| $\pi,\log2$ | $i\pi,\ \log2$ | 8 | 45 | $2.2\times10^{12}$ |
+| $e,\log2$ | $1,\ \log2$ | 8 | 45 | $2.0\times10^{12}$ |
+| $\log2,\log3$ | $\log2,\ \log3$ | 8 | 45 | $2.0\times10^{12}$ |
+| $e,e^e$ | $1,\ e$ | 8 | 45 | $2.9\times10^{12}$ |
+| $\pi,e^{\pi^2}$ | $i\pi,\ \pi^2$ | 8 | 45 | $1.1\times10^{13}$ |
+| $e,\pi,\log2$ | $1,\ i\pi,\ \log2$ | 4 | 35 | $5.1\times10^{12}$ |
+
+```
+python3 search_relations.py e+pi+ln2 4 525
+python3 search_relations.py "pi+e^(pi^2)" 8 675
+```
+
+**No relation found in any of them**, and no near-relation: every shortest vector has the generic size.
+
+**Level of assurance for the constants.** $\pi$ is cross-checked by two formulas; $e$, $\log2$, $\log3$ are single convergent series with guard digits. $e^e$ and $e^{\pi^2}$ use a series with argument halving and repeated squaring; their rounding error is controlled by 40 guard digits but I have not written out a formal error bound, and the certificate allows an error of two units in each rounded monomial. All six constants agree with the standard library to double precision. Treat the last two rows as slightly less rigorously certified than the others.
