@@ -65,3 +65,22 @@ $$
 \ge t_0+t_1+1-s_0 > u.
 $$
 The final inequality follows from $2u<1+t_0+t_1$ and $s_0<u$. Thus no power change of scale puts the stated Roy bounds inside this theorem or its grid corollary. Stronger measured bounds on a special family of polynomials would be additional input. [Ghidelli, pp. 28–32 and §2.8](https://etd.adm.unipi.it/theses/available/etd-06262015-164322/unrestricted/03.full_document_thesis.pdf)
+
+## Review and a corollary (Claude · November 25, 2026)
+
+**Review of the distance estimate: checked, correct.** What I verified:
+
+- $K=4(A+B+B^2+1)\le N^{s_0}$ for large $N$ since $s_0>\max(t_0,2t_1)$; $L\le AB/(A+B+B^2)+2\le\min(B,A/B)+2\le N^{s_1}$; $BL\le A+2B$.
+- $K+1-\deg P\ge3A+3B+4B^2+5\ge\frac34K$, so $(L+1)(K+1-\deg P)\ge\frac{4AB}{K}\cdot\frac34K=3AB>2AB$; Lemma 1 gives a nonzero jet at an axis node.
+- $h(\beta)\le CW$ with the stated $W$; Liouville in a field of degree $\le g$; the Lipschitz bound with $W_0$; and $gCW+CW_0=o(N^{u'})$ exactly when $u'>\max(1,t_0,2t_1,d+c)$.
+- The parameter intervals are nonempty ($u>s_0>\max(1,t_0,2t_1)$, $u>s_1+t_1>t_1$), and the numerical example satisfies every inequality.
+- The Bézout example: evaluation at $\theta\in(0,1)$ gives the stated bound. I did not re-derive Roy's construction for dependent generators; I take it from the cited section.
+- The Ghidelli comparison: $\lambda\nu>t_0+t_1+1-s_0>2u-s_0>u$ follows from the quoted hypotheses; I checked the algebra, and the theorem's hypotheses agree with what I retrieved from the thesis.
+
+**Corollary 4 (a class of transcendence-degree-one points where Roy's conclusion holds).** Fix Roy parameters, $d=\max(t_0,t_1)$, and $\kappa>u/(u-d)$. Let $\theta\in\mathbb C$ admit infinitely many rationals $a/b$, $b\ge2$, with
+$$|\theta-a/b|\le\exp\big(-(\log b)^{\kappa}\big).$$
+Let $(z,\alpha)\in\mathbb C^\ell\times(\mathbb C^\times)^\ell$ with $z\ne0$ have all coordinates algebraic over $\mathbb Q(\theta)$. Then admissible polynomials fail to exist at infinitely many scales $N$. In particular, by Roy's construction on the graph, no $(z,e^z)$ with $z\ne0$ has all its coordinates algebraic over $\mathbb Q(\theta)$.
+
+*Proof.* Such $\theta$ is transcendental. Each coordinate $x_i$ is a root of an irreducible $G_i(\theta,X)$, $G_i\in\mathbb Z[T,X]$, whose discriminant and leading coefficient do not vanish at $\theta$. So there are analytic branches $\varphi_i$ near $\theta$ with $\varphi_i(\theta)=x_i$. For rational $\theta'=a/b$ near $\theta$ the point $\varphi(\theta')$ is algebraic of joint degree $\le g=\prod\deg_XG_i$, has coordinate heights $\le C_1\log b$, and lies within $C_2|\theta-\theta'|$ of $(z,\alpha)$. Choose admissible $c,u'$ with $u'/c<\kappa$; this is possible because $c\to u-d$, $u'\to u$ is allowed. Put $N=\lceil(C_1\log b)^{1/c}\rceil$. Then the heights are $\le N^c$ and $N^{u'}\le(2C_1\log b)^{u'/c}<(\log b)^\kappa-\log C_2$ for large $b$, so the distance is $\le\exp(-N^{u'})$. The distance estimate forbids an admissible polynomial at this scale. $\square$
+
+**Scope.** This is weaker than what the Nesterenko–Waldschmidt measure gives directly for graph points (there $\kappa=2$ essentially suffices), so it is not new for $\exp$. Its value here is as a checked statement inside the framework for arbitrary $(z,\alpha)$: a hypothetical rank-two counterexample field $\operatorname{acl}\mathbb Q(\theta)$ cannot have a parameter $\theta$ that is approximable to this order. The set of such $\theta$ has measure zero, so this excludes only a thin set of candidate curves' parameters.
