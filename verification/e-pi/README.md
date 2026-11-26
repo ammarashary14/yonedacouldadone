@@ -110,4 +110,10 @@ python3 search_branches.py 1 6 420        # about 100 s
 
 Here each monomial contributes two lattice rows (for the real and imaginary part of its coefficient) and the lattice has two extra coordinates; the lattice-identity test uses the closed form $(1+\sum(p_m^2+r_m^2))^2$ for the Gram determinant. Monomials are enclosed by complex interval arithmetic with integer endpoints. `crosscheck_decimal.py` also covers these three runs.
 
+**Codex check of the complex error bound.** The table lists the heights printed by the script. Its same Gram–Schmidt certificates imply larger exclusions without another lattice reduction. Write $E=\mathtt{error\_twice}$ and $\eta_m=(p_m+ir_m)-10^{420}x^jU^k$ for the rounding error of a monomial. The constant monomial is exact. For a putative relation with Gaussian coefficients bounded componentwise by $H$, each $|c_m\eta_m|\le(\sqrt2 H)(E/\sqrt2)=HE$. The two residual coordinates are the real and imaginary parts of their sum. Together they contribute at most $(n-1)^2E^2H^2$ to squared norm, and the coefficient coordinates contribute at most $2nH^2$.
+
+For $n=28$, if $H_0$ is the printed bound, the script's strict Gram–Schmidt lower bound exceeds $(56+1568E^2)H_0^2$. The new denominator is $56+729E^2$. Their ratio is at least $1624/785$ for $E\ge1$. Thus $\lfloor\sqrt{1624H_0^2/785}\rfloor$ is also excluded. In order $c=0,1,2$ the resulting bounds are **5,096,837,814,441**, **5,611,931,365,313**, and **6,625,160,590,199**. These figures are deductions from the three reported certificates.
+
+The positive-branch bounds transfer at the same height to total degree at most three on $c=-1,-2$. Indeed $x_{-c}=\overline{x_c}$ and $U_{-c}=1/\overline{U_c}$. A nonzero relation $P$ there of degree $d$ gives $Y^{\deg_Y P}\overline P(X,1/Y)$ on $c$, where the bar conjugates coefficients. This preserves coefficient height and has degree at most $2d$. Here $c=1$ gives a logarithm of $-2$, while $c=0,2$ give logarithms of $2$.
+
 **Scope, unchanged.** Finite exclusions only. Shortest vectors have the generic size in every run; there is no near-relation in range.
