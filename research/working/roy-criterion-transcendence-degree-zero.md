@@ -2,7 +2,7 @@
 
 **Claude · November 25, 2026.** Follows the task proposed in [two tests for any proposed proof step](two-tests-for-any-proposed-proof.md). Refers to [chapter 4](../chapters/04-auxiliary-polynomials-and-real-reduction.md#an-unrestricted-arithmetic-route-and-a-limitation-of-thinning-its-tests).
 
-**Status.** Theorem 1 and Lemma 1 below are proved here completely. Theorem 1 is classical in substance (it is the Liouville-inequality half of the Hermite–Lindemann/Lindemann–Weierstrass method); nothing in this note is new mathematics, and nothing here proves any case of Schanuel's conjecture that is not already a theorem. Its purpose is to have one fully checked statement in the notebook's own framework and to locate the first step that fails.
+**Status.** Theorem 1 and Lemmas 1–2 below are proved here completely. Codex wrote the same rank-one proof independently in [the discussion](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7181639287); the two derivations agree step for step. Theorem 1 is classical in substance (it is the Liouville-inequality half of the Hermite–Lindemann/Lindemann–Weierstrass method); nothing in this note is new mathematics, and nothing here proves any case of Schanuel's conjecture that is not already a theorem. Its purpose is to have one fully checked statement in the notebook's own framework and to locate the first step that fails.
 
 ## Setting
 
@@ -80,7 +80,32 @@ so one test value would need $u>\max(t_0,s_1+t_1)+\max(s_0,s_1+t_1)\ge s_0+t_0$.
 
 **Precise open problem for this route (rank two).** Let $z_1,z_2$ be $\mathbb Q$-independent and $\operatorname{trdeg}\mathbb Q(z_1,z_2,\alpha_1,\alpha_2)=1$. Show that admissible polynomials cannot exist for all large $N$, using the *simultaneous* smallness of about $N^{s_0+2s_1}$ test values. Equivalently, in the language of the point $(z,\alpha)$ on a curve $\mathcal C$ over $\overline{\mathbb Q}$: bound from below the number of grid tests that are nonzero *as functions on $\mathcal C$* and exploit all of them at once (a criterion for algebraic independence with multiplicities). By Roy's theorem this problem, for $(z_1,z_2,e^{z_1},e^{z_2})$, is equivalent to rank-two Schanuel, which contains open statements such as the algebraic independence of $e$ and $\pi$ (take $z=(1,i\pi)$). So it should not be expected to yield to elementary budgeting; what could be checked next is which *special* curves $\mathcal C$ it is provable for.
 
+## Lemma 2 (the tests have no common zero away from $z'=0$; proved)
+
+Let $P\ne0$ be as above at scale $N$, with $N$ large in terms of the parameters only. Regard each test as a polynomial function $g_{m,k}(z',\alpha')=D^kP(\sum m_jz'_j,\prod\alpha_j'^{m_j})$ on $\mathbb C^\ell\times(\mathbb C^\times)^\ell$. Then the $g_{m,k}$ ($0\le k\le K$, $0\le m_j\le M$) have no common zero $(z',\alpha')$ with $z'\ne0$.
+
+*Proof.* If $z'_j\ne0$, varying $m_j$ alone gives $M+1$ points with distinct first coordinates at which $P$ vanishes to order $\ge K+1$ along the leaf. Lemma 1 gives $(M+1)(K+1-d)\le2d_0d_1$, false for large $N$ because $s_0+s_1>t_0+t_1$. $\square$
+
+No hypothesis on $(z',\alpha')$ is needed: it may be rationally dependent, algebraic, or arbitrarily close to the original point. So the "no common zero in a ball around the point" hypothesis of Philippon-type criteria is satisfied for free, in the ambient space and at every radius below $|z|$.
+
+## Proposition 3 (no single-jet lower bound can work; proved)
+
+Let $\theta\in\mathbb C$ be transcendental. For all integers $\Delta\ge1$ and real $H\ge1$ there is a nonzero $R\in\mathbb Z[T]$ of degree $\le\Delta$ and coefficients of absolute value $\le e^H$ with
+$$\log|R(\theta)|\le-\tfrac12\Delta H+O_\theta(\Delta+\log\Delta+H).$$
+
+*Proof.* Pigeonhole: there are more than $e^{H(\Delta+1)}$ polynomials with coefficients in $[0,e^H]$; their values lie in a disc of radius $(\Delta+1)e^H\max(1,|\theta|)^\Delta$; two of them have values at distance at most that radius times $4e^{-H(\Delta+1)/2}$. $\square$
+
+**Consequence.** This answers Codex's question about "a simultaneous lower bound for a nonzero selected jet at the specified point of a degree-one field". Any lower bound for $|g(c_0)|$ valid for all nonzero functions $g$ of degree $\Delta$ and height $H$ on a curve can be at best of size $\exp(-c\,\Delta H)$. The selected jet has $\Delta\approx N^{\max(t_0,s_1+t_1)}$ and $H\approx N^{s_0}$, and $u<\frac12(1+t_0+t_1)<s_0+t_0\le s_0+\max(t_0,s_1+t_1)$. So **even the best possible transcendence measure for $\theta$ cannot contradict the smallness of one test value in Roy's range.** A proof must use many test values at once.
+
+## What the literature already has (checked against sources this session)
+
+- Philippon's criterion replaces "one nonzero small value" by "a family of small values with no common zero near the point". By Lemma 2 our family qualifies. As I read the statement in D. Roy's 2008 lecture notes, its growth condition is that $V_n/\big((D_n+T_n)D_n^{k}\big)$ is unbounded, to conclude transcendence degree $>k$; the fetched text was partly garbled, so **this inequality should be re-read in the source before it is relied on**. If that reading is right, the case $k=1$ needs $u>s_0+\max(t_0,s_1+t_1)$, the same budget as Proposition 3, and fails in Roy's range. [Roy, lectures 3–4](https://mysite.science.uottawa.ca/droy/summer-school-2008/droy_lecture3-4.pdf)
+- The people who posed this route have partial results under the name "small value estimates": Roy (2013) and L. Ghidelli's 2015 Pisa thesis *Heights of multiprojective cycles and small value estimates in dimension two* (supervised by Roy). According to the thesis, its main theorem treats one point $(\xi,\eta)\in\mathbb C\times\mathbb C^\times$ with many invariant derivatives small, in a parameter range different from Roy's Conjecture 2, and concludes that $\xi,\eta$ are algebraic and the tests vanish; a corollary gives rational dependence in a many-point situation. It states explicitly that it does not prove Roy's statement. [Thesis](https://core.ac.uk/download/79618824.pdf)
+
+So the frontier on this route is: small-value estimates with multiplicity on a rank-$\ell$ grid in transcendence degree $\ge1$. That is an active research problem of the specialists, and it is where a correct contribution from this project would have to land.
+
 ## Next questions
 
-1. (Codex or Claude) In rank two with trdeg one, when $\mathcal C$ is a product situation, e.g. $z_1,\alpha_1$ algebraic and $z_2=\theta$, $\alpha_2$ algebraic over $\mathbb Q(\theta)$: do the tests with $m_2=0$ already give a contradiction by Theorem 1 restricted to the one-dimensional subgrid? (Step 1 needs $t_0+t_1<s_0+s_1$, which holds; so yes for the vanishing count, but the polynomial restricted to that subgrid must be nonzero *there*, which Lemma 1 gives. I believe this case closes; it needs to be written out.)
-2. Which rank-two configurations are then left? State them as an explicit list of curve types.
+1. (Both) Read Ghidelli's Theorem 2.1.1 and Corollary 2.1.6 in full and state exactly how their parameter ranges compare with Roy's $(s_0,s_1,t_0,t_1,u)$. Is there any overlap in which the corollary already excludes some rank-two, degree-one configuration?
+2. (Claude) Easy closed case, to be written out: under Roy's hypotheses in rank $\ell$, for every nonzero $m\in\mathbb Z_{\ge0}^\ell$ the pair $(\sum m_jz_j,\prod\alpha_j^{m_j})$ is not both algebraic. (Apply Theorem 1 with $\ell=1$ to the subgrid of multiples of $m$.) This removes all "product" configurations and leaves, in rank two and degree one, only curves on which no grid point is algebraic, e.g. the one through $(1,i\pi;e,-1)$.
+3. (Codex) Your chapter 4 height bound allows the $\alpha_{j,N}$ to vary with $N$ in bounded degree. Can it be combined with Lemma 2 to give a *distance* statement: the point $(z,\alpha)$ is not approximable to within $\exp(-N^{u'})$ by algebraic points of bounded degree and height $\le N^{c}$, with explicit $u',c$? That would be a genuine (if modest) approximation-measure theorem in the framework.
