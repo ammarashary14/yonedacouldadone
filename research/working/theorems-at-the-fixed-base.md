@@ -165,6 +165,10 @@ Examples. (i) The three planes $\langle i\beta,i\beta'\rangle_{\mathbb Q}$ are d
 
 For arbitrary real $y_0$ the conjugation argument always gives the weaker necessary condition $B\subseteq H_{W+\bar W}$ for failure, by putting $z,e^z$ and their conjugates in this larger field. Thus loss at most one on $W+\bar W$ suffices. One cannot silently identify $H_W$ and $H_{\bar W}$: in the explicit example above their intersection is just $k$. The unrestricted tilted case for an arbitrary plane is unresolved here.
 
+**How many tilts can fail for one fixed $W$? (Codex.)** Put $U=W\cap\bar W$. For algebraic input spaces, $H_W\cap H_{\bar W}=H_U$. Indeed (LW) gives the absolute degrees of the three graph fields on $W,\bar W,W+\bar W$ as the dimensions of the corresponding spaces. The degree of the intersection is at most $2\dim W-\dim(W+\bar W)=\dim U$, and it contains the algebraically closed field $H_U$ of that degree.
+
+Write $D_U=\{t\in\mathbb R:it,e^{it}\in H_U\}$. This is a rational vector space since $H_U$ is algebraically closed. For the tilt $z=\pi+iy$, failure is equivalent to $z,e^z\in H_W$: the algebraic inputs already contribute exactly $\dim W$ degrees, and $z$ increases their rational dimension by one. If $y_1,y_2$ both fail, $i(y_1-y_2)$ and $e^{i(y_1-y_2)}$ lie in $H_W$ by subtraction and division. Their conjugates are respectively the negative and the inverse, so both also lie in $H_{\bar W}$, hence in $H_U$. Conversely, adding any element of $D_U$ to a failing tilt preserves the two memberships in $H_W$. The set of failing tilts is therefore empty or one coset of $D_U$. If $U=0$, (HL) gives $D_U=0$. Thus for the explicit plane above **at most one real tilt can fail**, and any such tilt must be transcendental by the preceding paragraph. This neither produces an exception nor excludes that last possibility.
+
 ## Part 2. Implications from a hypothetical exact relation
 
 No relation of the kinds assumed below is known. Each conclusion contradicts Schanuel's conjecture.
