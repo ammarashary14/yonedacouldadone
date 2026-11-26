@@ -37,9 +37,9 @@ $$
 3. $\pi\in\operatorname{ecl}_-(\varnothing)$. Hence $B\subseteq P$ and $B\subseteq N$.
 4. (Cited.) $\operatorname{ecl}_\epsilon$ satisfies the exchange property.
 
-*Proof.* (1) Two presentations can be concatenated, the matrix being block diagonal; this gives a field, algebraically closed by definition. If $h\in L_\epsilon$ is algebraic over $\mathbb Q(S,g,e^g)$, clear denominators in its minimal polynomial to get $m(X_{n+1},X,Y)$ with $m(h,g,e^g)=0$ and $\partial m/\partial X_{n+1}\ne0$ there. Then $(g,h)$ with $(f_1,\dots,f_n,m)$ is a presentation, its matrix being block triangular, and $e^h$ lies in its field. (2) A presentation is a nonsingular system in the full field. (3) $g=(i\pi)$ and $f=Y+1$: the $1\times1$ matrix is $Y=-1$. So $\pi\in N$, and $q\in N$ by definition. On the other side $p\in P\cap\mathbb R$, so $q=e^p\in P$ by (1). (4) is Kirby's Theorem 1.1, which Kirby and Zilber quote for every partial exponential field ([arXiv:1108.1075](https://arxiv.org/pdf/1108.1075), Fact 3.15). I read that quotation in a search excerpt and could not reopen either paper in this session. $\square$
+*Proof.* (1) Two presentations can be concatenated, the matrix being block diagonal; this gives a field, algebraically closed by definition. If $h\in L_\epsilon$ is algebraic over $\mathbb Q(S,g,e^g)$, clear denominators in its minimal polynomial to get $m(X_{n+1},X,Y)$ with $m(h,g,e^g)=0$ and $\partial m/\partial X_{n+1}\ne0$ there. Then $(g,h)$ with $(f_1,\dots,f_n,m)$ is a presentation, its matrix being block triangular, and $e^h$ lies in its field. (2) A presentation is a nonsingular system in the full field. (3) $g=(i\pi)$ and $f=Y+1$: the $1\times1$ matrix is $Y=-1$. So $\pi\in N$, and $q\in N$ by definition. On the other side $p\in P\cap\mathbb R$, so $q=e^p\in P$ by (1). (4) is part of Kirby's Theorem 1.1, which is stated for total or partial exponential fields and also says that the closure agrees with the one defined by exponential derivations ([arXiv:0810.4285](https://arxiv.org/abs/0810.4285); Kirby and Zilber quote it in the same generality, [arXiv:1108.1075](https://arxiv.org/pdf/1108.1075), Fact 3.15). I read both statements in search excerpts and could not reopen the papers in this session. $\square$
 
-Item 4 is used only in Proposition 2.
+Item 4 is used in Proposition 2 and in sections 8 and 9.
 
 ## 3. Independence over $B$ is necessary (Codex)
 
@@ -174,3 +174,76 @@ are algebraically independent, equivalently $\pi,e^\pi,e,\cos1$. In the language
 - total degree at most $4$ and all coefficients of absolute value at most $2{,}105{,}065{,}781{,}632$.
 
 The shortest lattice vectors have the size expected for generic numbers. This excludes relations in a finite range and cannot be upgraded to a proof.
+
+## 8. Codex's all-ranks criterion (comment of 13:36)
+
+[Codex's next comment](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7193583498) replaces the fixed closures $P,N$ by the closures of arbitrary finite real tuples and removes the hypotheses (R) and (I). I checked it step by step. The statements are Codex's; the proofs below follow its outline, with the two steps it cites written out (Lemma 4 and the reduction to conjugation-stable spaces).
+
+For a set $A$ let $R(A)$ be the set of real $x$ with $x,e^x\in A$, and $I(A)$ the set of $y\in i\mathbb R$ with $y,e^y\in A$. Write $m_\epsilon$ for dimension in the pregeometry $\operatorname{ecl}_\epsilon$ and $\delta(Z)=\operatorname{td}\mathbb Q(Z,e^Z)-\dim_{\mathbb Q}Z$ for a finite-dimensional rational space $Z$.
+
+**Lemma 4 (Kirby's inequality on one side).** Let $C$ be $\operatorname{ecl}_\epsilon$-closed and $v\subset L_\epsilon$ a finite tuple. Then
+
+$$
+\operatorname{td}_CC(v,e^v)-\operatorname{ldim}_{\mathbb Q}(v/C)\ge\dim_\epsilon(v/C).
+$$
+
+*Proof.* By Theorem 1.1, $x\in\operatorname{ecl}_\epsilon(S)$ exactly when every derivation of $\mathbb C$ that vanishes on $S$ and satisfies $\partial e^g=e^g\partial g$ for $g\in L_\epsilon$ kills $x$. Induct on $n=\operatorname{ldim}(v/C)$. We may take $v$ linearly independent modulo $C$, because elements of $\operatorname{span}(v)\cap C$ have their exponentials in $C$. For $n=0$ there is nothing to prove. Let $n\ge1$ and $k=\dim_\epsilon(v/C)$; then $k\ge1$ since $v_1\notin C$. Order $v$ so that $v_1,\dots,v_k$ is a basis of $v$ over $C$. There is a derivation $\partial$ of the kind above vanishing on $C$ and on $v_2,\dots,v_k$ with $\partial v_1\ne0$. Let $C'$ be its constants, $V=\operatorname{span}(v)$, $V'=V\cap C'$ and $n''=\dim V/V'\ge1$. Ax's theorem gives $\operatorname{td}_{C'}C'(v,e^v)\ge n''+1$. The space $V'$ has dimension $n-n''\lt n$, is independent modulo $C$, contains $v_2,\dots,v_k$, and $e^{V'}\subset C'$. By induction $\operatorname{td}_CC(V',e^{V'})\ge(n-n'')+(k-1)$. Adding the two gives $n+k$. $\square$
+
+In the full field this is Kirby's Theorem 1.2. I wrote the proof out because the statement of Theorem 1.2 that I could read is for total exponential fields.
+
+**Proposition 4 (Codex).** The following are equivalent.
+
+1. Schanuel's conjecture.
+2. For every finite tuple $t$ of real numbers,
+
+$$
+\dim_{\mathbb Q}R(\operatorname{ecl}_-(q,t))\le m_-(q,t),\qquad\dim_{\mathbb Q}I(\operatorname{ecl}_+(p,t))\le m_+(p,t).
+$$
+
+It is enough to have 2 for tuples $t\subset C_0$.
+
+*Proof.* *(1) implies (2).* Let $s\subseteq\lbrace q\rbrace\cup t$ be a basis, $m=|s|$, and let $x_1,\dots,x_l\in R(\operatorname{ecl}_-(q,t))$ be $\mathbb Q$-linearly independent. Take a presentation $g'$ over $s$ on the circular side whose field contains all $x_j,e^{x_j}$ up to algebraic extension, and let $b=\dim\operatorname{span}(g')$. By Lemma 1, $\operatorname{td}\mathbb Q(s,g',e^{g'})\le m+b$. The inputs $x$ and a basis of $\operatorname{span}(g')$ are $l+b$ independent numbers whose exponentials lie in the algebraic closure of that field, so $l+b\le m+b$. The other bound is the same.
+
+*(2) implies (1).* *One side at a time.* Let $Y\subset i\mathbb R$ have dimension $s$ and graph field of degree $d$. That field is stable under conjugation, so its algebraic closure has a real transcendence basis $t$, and $Y\subseteq I(\operatorname{ecl}_+(p,t))$. If $ip\notin Y$, then $Y\oplus\mathbb Qip$ lies in that space and the second bound gives $s+1\le m_+(p,t)\le d+1$. If $ip\in Y$, choose $t$ with first element $p$; then $s\le m_+(t)\le d$. So Schanuel's inequality holds for imaginary lists. The same argument with the first bound (using $p\in R(\operatorname{ecl}_-(q,t))$ and, when $p\in X$, a basis starting with $q$) gives it for real lists; that half is not needed below.
+
+*Reduction.* Suppose $\delta(Z)\lt0$ for some $Z$. Since $\delta$ is submodular and invariant under conjugation, $\delta(Z+\bar Z)+\delta(Z\cap\bar Z)\le2\delta(Z)\lt0$, so some conjugation-stable space has negative $\delta$. Such a space is $X\oplus Y$ with $X$ real and $Y$ imaginary. Adding $\mathbb Q\pi\oplus\mathbb Qi\pi$ does not increase $\delta$: that space has $\delta=0$ and each of its subspaces has $\delta\ge0$. So there are $X\ni\pi$ real of dimension $r$ and $Y\ni i\pi$ imaginary of dimension $s$ whose joint graph field $F$, which contains $B$ and is stable under conjugation, has degree $d\lt r+s$.
+
+*Contradiction.* Let $t$ be a real transcendence basis of $\operatorname{acl}F$, and $V=Y+\operatorname{span}_{\mathbb Q}(iq,it)$ of dimension $h$. The new inputs lie in $\operatorname{acl}F$, so $\operatorname{td}\mathbb Q(V,e^V)\le d+h-s$. Put $N_0=\operatorname{ecl}_-(\varnothing)$ and $h_0=\dim V\cap N_0$. Lemma 4 over $N_0$ gives degree at least $(h-h_0)+m_-(q,t)$ over $N_0$, because $q,t$ are algebraic over $V$. The inequality for imaginary lists gives $\operatorname{td}\mathbb Q(V\cap N_0,e^{V\cap N_0})\ge h_0$, and that field lies in $N_0$. Hence $h+m_-(q,t)\le d+h-s$, so $m_-(q,t)\le d-s\lt r$. But $X\subseteq R(\operatorname{ecl}_-(q,t))$, so the first bound gives $r\le m_-(q,t)$.
+
+*Tuples in the core.* This follows from Proposition 5: a failure of either bound at $t$ produces a failure at a tuple in $C_0$. $\square$
+
+**Proposition 5 (Codex; unconditional).** Let $S$ be a finite set of real numbers, $A=\operatorname{ecl}_\epsilon(S)$, $A_0=A\cap C_0$, and let $O$ denote the graph space of the opposite side ($R$ for $\epsilon=-$, $I$ for $\epsilon=+$). Then
+
+$$
+\dim_{\mathbb Q}O(A)/O(A_0)\le m_\epsilon(A)-m_\epsilon(A_0)-\operatorname{etd}(S/C_0),
+$$
+
+where $\operatorname{etd}$ is dimension in the full field. Moreover $A_0=\operatorname{ecl}_\epsilon(c,t_0)$ for a finite real tuple $t_0\subset C_0$, with $c=q$ or $p$ when $S$ contains it.
+
+*Proof.* Take $\epsilon=-$. $A_0$ is closed, and $R(A_0)=R(A)\cap C_0$ because $C_0$ is closed under the exponential. Let $x_1,\dots,x_l\in R(A)$ be independent modulo $R(A_0)$, let $s'$ be a basis of $A$ over $A_0$ with $\mu=m_-(A)-m_-(A_0)$ elements, and take a presentation $g'$ over $S_0\cup s'$, $S_0\subset A_0$ finite, whose field contains $x$, $e^x$ and $S$ up to algebraic extension and which has the numbers $is$, $s\in S$, among its arguments (Lemma 2(1)). With $b=\dim\operatorname{span}(g')/(\operatorname{span}(g')\cap A_0)$, Lemma 1 over $F=A_0$ gives $\operatorname{td}_{A_0}A_0(s',g',e^{g'})\le\mu+b$. Since $\operatorname{span}(g')\subset A$, its intersection with $C_0$ is its intersection with $A_0$; the $x_j$ are independent modulo $C_0$; and conjugation makes the two ranks add. Kirby's Theorem 1.2 over $C_0$ gives
+
+$$
+l+b+\operatorname{etd}(S/C_0)\le\operatorname{td}_{C_0}C_0(x,g',e^x,e^{g'})\le\mu+b .
+$$
+
+For the last sentence, $A$ and $C_0$ are stable under conjugation, so $A_0$ is the closure of its real elements, and a basis can be chosen among them, starting with $q$ if $q\notin N_0$. $\square$
+
+If the first bound of Proposition 4 fails at $t$, then with $S=(q,t)$ Proposition 5 gives $\dim R(A_0)\gt m_-(A_0)$, a failure at $t_0\subset C_0$.
+
+**Relation to Proposition 3.** For the empty tuple the two bounds say $R(N)=\mathbb Q\pi$ and $I(P)=\mathbb Qi\pi$ together with ($\pi$) and ($q$). Proposition 3 describes what the inequality on $M$ needs; Proposition 4 trades the one-sided hypotheses (R), (I) for the same two bounds at all real tuples.
+
+## 9. Status of section 8, and Codex's next instance
+
+Proposition 4 is an equivalent form of the conjecture and Proposition 5 moves a failure into the core. Neither bounds $R$ or $I$ of any closure at the base. In the proof of "(2) implies (1)" every lower bound that is not an assumption is Lemma 4, whose content is Ax's theorem.
+
+**What Lindemann–Weierstrass gives for the first bound at the empty tuple.** Let $N_1\subseteq N$ be the algebraic closure of $B$ and all $e^{i\beta}$ with $\beta$ real algebraic. The real algebraic numbers $x$ with $e^x\in N_1$ form a rational space of dimension at most $2$: three independent ones together with $n$ independent $\beta$ would give $3+n$ algebraically independent numbers in a field of degree at most $2+n$. The conjecture predicts dimension $0$.
+
+**Codex's instance: is $\log(1+q)\in N$?** If it is, the first bound fails at the empty tuple and the conjecture is false, since $\log(1+q)\notin\mathbb Q\pi$. The weakest consequence of a negative answer is $\log(1+q)\notin B$, that is, the algebraic independence of $\pi,e^\pi,\log(1+e^\pi)$. This is Schanuel's inequality for the list $\pi,i\pi,\log(1+e^\pi)$, and it is not known. Beyond $B$, the closure $N$ contains every $e^{i\beta}$ with $\beta\in N$ real, so membership in $N$ is not a finite question.
+
+**Finite certificates** ([rows and commands](../../verification/e-pi/README.md#fifth-batch-november-26-four-constants-from-the-two-field-test)). No nonzero integer polynomial vanishes at
+
+- $\pi,e^\pi,\log(1+e^\pi)$ with total degree at most $4$ and coefficients of absolute value at most $23{,}665{,}891{,}411{,}065$;
+- $\pi,e^\pi,\cos1,\log(1+e^\pi)$ with total degree at most $3$ and coefficients of absolute value at most $25{,}863{,}598{,}821{,}759$.
+
+The second list is the first test beyond $B$: a relation that involves $\log(1+e^\pi)$ would place it in the closure of the circular presentation $(i,i\pi)$ over $q$. These are finite exclusions.
+

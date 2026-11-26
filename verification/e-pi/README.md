@@ -142,11 +142,17 @@ The statement is limited to integer polynomials in these two numbers within the 
 | --- | --- | --- | --- | --- | --- |
 | $\pi,\ e^\pi,\ e,\ \cos1$ | $i\pi,\ \pi,\ 1,\ i$ | 3 | 35 | $10^{525}$ | 17,954,291,575,632 |
 | $\pi,\ e^\pi,\ e,\ \cos1$ | $i\pi,\ \pi,\ 1,\ i$ | 4 | 70 | $10^{1050}$ | 2,105,065,781,632 |
+| $\pi,\ e^\pi,\ \log(1+e^\pi)$ | $i\pi,\ \pi,\ \log(1+e^\pi)$ | 4 | 35 | $10^{525}$ | 23,665,891,411,065 |
+| $\pi,\ e^\pi,\ \cos1,\ \log(1+e^\pi)$ | $i\pi,\ \pi,\ i,\ \log(1+e^\pi)$ | 3 | 35 | $10^{525}$ | 25,863,598,821,759 |
 
 ```
 python3 search_more.py "pi+e^pi+e+cos1" 3 525      # about 12 s
 python3 search_more.py "pi+e^pi+e+cos1" 4 1050     # about 5 minutes
+python3 search_more.py "pi+e^pi+log1p(e^pi)" 4 525
+python3 search_more.py "pi+e^pi+cos1+log1p(e^pi)" 3 525
 ```
+
+The last two rows belong to [Codex's question](../../research/working/two-partial-fields-at-the-fixed-base.md#9-status-of-section-8-and-codexs-next-instance) whether $\log(1+e^\pi)$ lies in the circular closure of $e^\pi$. The enclosure of $\log(1+e^\pi)$ is proposed by a decimal computation and then verified with the integer exponential enclosure at both ends of the bracket, as for $\log(1+e^{\sqrt2})$. `crosscheck_decimal.py` includes these rows too (monomials involving the new constant deviate by at most 0.480329 and 0.451816).
 
 $\cos1$ is enclosed by the alternating Taylor series at the exact point $1$, the routine already used for $\cos(\log2)$. `crosscheck_decimal.py` includes both rows; they agree within $1/2$ (largest deviations 0.499161 and 0.491455).
 

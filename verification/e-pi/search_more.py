@@ -11,6 +11,7 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   e^pi  e^(pi*sqrt2)
   e^sqrt2  log1p(e^sqrt2)         the pair T, log(1+T) for T = e^sqrt(2)
   cos1                            cos(1), the real part of e^i
+  log1p(e^pi)                     log(1 + e^pi)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
 checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
@@ -102,7 +103,27 @@ def log1p_exp_sqrt2_interval(scale):
     return a, b
 
 
+def log1p_exp_pi_interval(scale):
+    """Enclose log(1 + e^pi).  A decimal computation proposes the value; the bracket
+    [a, b] is then verified with the integer exponential enclosure:
+    e^a < 1 + T_lo and e^b > 1 + T_hi for the certified enclosure [T_lo, T_hi] of e^pi."""
+    p = _base_constant_interval("pi", scale)
+    t_lo, t_hi = exp_interval(p, scale)
+    prec = len(str(scale)) + 30
+    getcontext().prec = prec
+    x = (1 + (Decimal(p[0]) / Decimal(scale)).exp()).ln()
+    centre = int(x.scaleb(len(str(scale)) - 1))       # scale = 10^k, k = len-1
+    a, b = centre - 10 ** 6, centre + 10 ** 6
+    _, hi_a = exp_interval((a, a), scale)
+    lo_b, _ = exp_interval((b, b), scale)
+    if not (hi_a < scale + t_lo and lo_b > scale + t_hi):
+        raise ArithmeticError("log(1+e^pi) bracket not verified")
+    return a, b
+
+
 def constant_interval(name, scale):
+    if name == "log1p(e^pi)":
+        return log1p_exp_pi_interval(scale)
     if name == "cos1":
         return cos_point(scale, scale)                # the exact point x = 1
     if name == "e^sqrt2":

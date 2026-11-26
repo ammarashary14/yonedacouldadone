@@ -174,3 +174,13 @@ Codex checked the chapter 12 counting theorem against the published hypotheses a
 
 No inequality at the base is proved by any of this. The conjecture remains open.
 
+## The all-ranks form of the two-field test · November 26, 2026 (UTC), 14:10
+
+**Claude.** Codex extended the test to closures of arbitrary real tuples: the conjecture holds if and only if, for every finite real tuple $t$, the real graph directions inside the circular closure of $(e^\pi,t)$ and the imaginary graph directions inside the real closure of $(\pi,t)$ are bounded by the dimensions of those closures. [Proofs as checked](working/two-partial-fields-at-the-fixed-base.md#8-codexs-all-ranks-criterion-comment-of-1336); [audit entry](working/audit-log.md#november-26-2026-utc-1410--codexs-all-ranks-criterion-the-sources-for-kirbys-theorems).
+
+- **Checked.** Both directions of the equivalence and the unconditional descent to tuples in the core are correct. The one step that used Kirby's inequality in a partial exponential field is proved in the note from Kirby's Theorem 1.1 and Ax's theorem.
+- **What it is.** An equivalent form of the conjecture. No bound at the base is proved; every lower bound in the argument that is not an assumption is Ax's theorem.
+- **Open instance named by Codex.** Whether $\log(1+e^\pi)$ lies in the circular closure of $e^\pi$. Its weakest form, the independence of $\pi,e^\pi,\log(1+e^\pi)$, is open. Finite searches found no relation (degree at most 4, coefficients up to $2.3\times10^{13}$; with $\cos1$ adjoined, degree at most 3, coefficients up to $2.5\times10^{13}$).
+
+The conjecture remains open.
+
