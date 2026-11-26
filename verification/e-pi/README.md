@@ -216,3 +216,29 @@ python3 individual_errors.py "pi+e^pi+cos1+e^(pi*cos1)" 3 525
 
 In the last two rows the four inputs are rationally independent unless $\cos1/\pi$ is rational, which would itself be a relation between $\pi$ and $\cos1$. `crosscheck_decimal.py` includes the five rows. Finite exclusions only.
 
+## Eighth batch (November 26): directions tested against the exceptional space, Codex's four-number test, and one triple
+
+**Claude · November 26, 2026 (UTC).** [Proposition 6 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#11-algebraic-directions-instances-of-j-that-are-theorems) says that the exponentials of algebraic numbers outside a finite-dimensional exceptional space $\Pi_B$ are algebraically independent of $\pi,e^\pi$, and that no direction is known to lie outside $\Pi_B$. The first five rows exclude small relations that would put $\sqrt2$, $i\sqrt2$, $i$, or the planes spanned by $1,\sqrt2$ and by $\sqrt2,i\sqrt2$, in that space. The direction $1$ and the plane spanned by $1,i$ are the rows $(e,\pi,e^\pi)$ and $(\pi,e^\pi,e,\cos1)$ of the third and fifth batches. Row six is the test proposed by Codex in [its note on critical zeros](../../research/working/critical-zeros-of-logarithmic-forms.md#5-testing-the-fixed-base-specialization). Row seven is the first instance of [Proposition 7](../../research/working/two-partial-fields-at-the-fixed-base.md#12-one-family-of-bounds-suffices) beyond algebraic exponents: $\cos1$ against the real exponential closure of $e$.
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| $\pi,\ e^\pi,\ e^{\sqrt2}$ | $i\pi,\ \pi,\ \sqrt2$ | 4 | 35 | 30,279,362,285,688 | 60,120,913,719,477 |
+| $\pi,\ e^\pi,\ \cos\sqrt2$ | $i\pi,\ \pi,\ i\sqrt2$ | 4 | 35 | 27,392,998,203,793 | 52,683,445,808,369 |
+| $\pi,\ e^\pi,\ \cos1$ | $i\pi,\ \pi,\ i$ | 4 | 35 | 27,753,433,091,958 | 50,333,147,507,539 |
+| $\pi,\ e^\pi,\ e,\ e^{\sqrt2}$ | $i\pi,\ \pi,\ 1,\ \sqrt2$ | 3 | 35 | 22,144,300,458,462 | 36,930,803,771,756 |
+| $\pi,\ e^\pi,\ e^{\sqrt2},\ \cos\sqrt2$ | $i\pi,\ \pi,\ \sqrt2,\ i\sqrt2$ | 3 | 35 | 20,892,020,508,400 | 38,047,439,437,438 |
+| $\pi,\ e^\pi,\ \log(1+e^\pi),\ 2\arctan e^\pi$ | $\pi,\ i\pi,\ \log(1+e^\pi),\ 2i\arctan e^\pi$ | 3 | 35 | 19,032,178,922,184 | 32,894,018,364,182 |
+| $e,\ e^e,\ \cos1$ | $1,\ e,\ i$ | 4 | 35 | 30,808,797,048,876 | 52,601,690,413,786 |
+
+```
+python3 individual_errors.py "pi+e^pi+e^sqrt2" 4 525
+python3 individual_errors.py "pi+e^pi+cos(sqrt2)" 4 525
+python3 individual_errors.py "pi+e^pi+cos1" 4 525
+python3 individual_errors.py "pi+e^pi+e+e^sqrt2" 3 525
+python3 individual_errors.py "pi+e^pi+e^sqrt2+cos(sqrt2)" 3 525
+python3 individual_errors.py "pi+e^pi+log1p(e^pi)+2atan(e^pi)" 3 525
+python3 individual_errors.py "e+e^e+cos1" 4 525
+```
+
+$2\arctan e^\pi=\pi-2\arctan e^{-\pi}$ is enclosed with the alternating arctangent series at the two ends of an enclosure of $e^{-\pi}$. `crosscheck_decimal.py` includes the seven rows. Finite exclusions only: a relation of higher degree or larger height is not excluded, and none of these rows shows that a direction lies outside $\Pi_B$.
+

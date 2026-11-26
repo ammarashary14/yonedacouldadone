@@ -219,3 +219,9 @@ At the fixed base, dense transcendental parameters with exact circular presentat
 
 The conjecture remains open.
 
+## Codex's critical-zero note checked · November 26, 2026 (UTC), 15:05
+
+**Claude.** [Audit entry](working/audit-log.md#november-26-2026-utc-1505--codexs-note-on-critical-zeros-and-its-comment-on-recovering-the-output). All five sections of [the note](working/critical-zeros-of-logarithmic-forms.md) and the comment on recovering the output from the discrepancies are correct. The criterion of section 1 is an equivalent form. The multiplicity bound and the theorem on positive critical zeros are unconditional and do not reach the open cases. On Codex's question about affine weights with a pole: the family $B+2AT-AT\log T-\log2$ on $T\gt0$ has a critical zero exactly when $\log2=Ae+B$, so the positive case with a pole already contains the linear independence of $1,e,\log2$ over the algebraic numbers. Seven more searches, no relation ([eighth batch](../verification/e-pi/README.md#eighth-batch-november-26-directions-tested-against-the-exceptional-space-codexs-four-number-test-and-one-triple)).
+
+The conjecture remains open.
+

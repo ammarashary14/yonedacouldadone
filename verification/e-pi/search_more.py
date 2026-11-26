@@ -16,6 +16,8 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   cos(e^pi-7pi)                   equal to -cos(e^pi); the argument e^pi - 7 pi lies in (1, 2)
   cos(Omega)  e^(Omega*sqrt2)  e^(Omega^2)      built on the root Omega of x*exp(x) = 1
   e^cos1  e^(pi*cos1)             real exponentials of two real elements of the circular closure
+  cos(sqrt2)                      cos(sqrt 2)
+  2atan(e^pi)                     2*arctan(e^pi) = pi - 2*arctan(e^-pi)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
 checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
@@ -146,7 +148,44 @@ def log_interval(value, scale):
     return a, b
 
 
+def atan_small(arg, scale):
+    """Enclosure of scale*arctan(x/scale) for an enclosure arg = (lo, hi) with 0 <= lo <= hi <= scale/2.
+    arctan is increasing; at each endpoint the alternating Taylor series is summed with
+    directed rounding and the remainder is bounded by the last term used."""
+    x_lo, x_hi = arg
+    if not 0 <= x_lo <= x_hi <= scale // 2:
+        raise ValueError("atan_small expects 0 <= x <= 1/2")
+
+    def series(x):
+        p_lo = p_hi = x                               # encloses x^(2j+1)/scale^(2j)
+        lower = upper = 0
+        j = 0
+        while True:
+            lo, hi = p_lo // (2 * j + 1), ceil_div(p_hi, 2 * j + 1)
+            if j % 2:
+                lower -= hi
+                upper -= lo
+            else:
+                lower += lo
+                upper += hi
+            if hi <= 1:
+                return lower - 2, upper + 2           # remainder below the last term, which is <= 1
+            p_lo = p_lo * x * x // (scale * scale)
+            p_hi = ceil_div(p_hi * x * x, scale * scale)
+            j += 1
+
+    return series(x_lo)[0], series(x_hi)[1]
+
+
 def constant_interval(name, scale):
+    if name == "cos(sqrt2)":
+        r = isqrt(2 * scale * scale)                  # r <= sqrt(2)*scale < r+1
+        return cos_interval((r, r + 1), scale)
+    if name == "2atan(e^pi)":
+        p = _base_constant_interval("pi", scale)
+        q = exp_interval(p, scale)
+        a_lo, a_hi = atan_small((scale * scale // q[1], ceil_div(scale * scale, q[0])), scale)
+        return p[0] - 2 * a_hi, p[1] - 2 * a_lo
     if name in ("cos(Omega)", "e^(Omega*sqrt2)", "e^(Omega^2)"):
         a, b = omega_interval(scale)
         if name == "cos(Omega)":

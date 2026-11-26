@@ -69,6 +69,15 @@ def constants(prec):
         x = x - (x * ex - 1) / (ex * (x + 1))
     c['Omega'] = x
     c['cos(Omega)'] = dcos(x, prec)
+    c['cos(sqrt2)'] = dcos(Decimal(2).sqrt(), prec)
+    getcontext().prec = prec + 30
+    y = 1 / c['e^pi']
+    term = y; total = y; j = 0
+    while abs(term) > Decimal(10) ** (-(prec + 25)):
+        j += 1
+        term = -term * y * y
+        total += term / (2 * j + 1)
+    c['2atan(e^pi)'] = pi - 2 * total
     getcontext().prec = prec + 30
     c['e^(Omega*sqrt2)'] = (x * Decimal(2).sqrt()).exp()
     c['e^(Omega^2)'] = (x * x).exp()
@@ -105,7 +114,10 @@ def interval_rows():
             ("pi+ln(pi)", 8, 675), ("e+log1p(e)", 8, 675), ("ln2+ln(1/ln2)", 8, 675),
             ("pi+e^pi+cos(e^pi-7pi)", 4, 525), ("pi+e^pi+cos(e^pi-7pi)+log1p(e^pi)", 3, 525),
             ("Omega+cos(Omega)", 8, 675), ("Omega+e^(Omega*sqrt2)", 8, 675), ("Omega+e^(Omega^2)", 8, 675),
-            ("pi+e^pi+cos1+e^cos1", 3, 525), ("pi+e^pi+cos1+e^(pi*cos1)", 3, 525)]
+            ("pi+e^pi+cos1+e^cos1", 3, 525), ("pi+e^pi+cos1+e^(pi*cos1)", 3, 525),
+            ("pi+e^pi+e^sqrt2", 4, 525), ("pi+e^pi+cos(sqrt2)", 4, 525), ("pi+e^pi+cos1", 4, 525),
+            ("pi+e^pi+e+e^sqrt2", 3, 525), ("pi+e^pi+e^sqrt2+cos(sqrt2)", 3, 525),
+            ("pi+e^pi+log1p(e^pi)+2atan(e^pi)", 3, 525), ("e+e^e+cos1", 4, 525)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')
