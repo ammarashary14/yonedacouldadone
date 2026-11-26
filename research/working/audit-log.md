@@ -686,3 +686,14 @@ No proof and no counterexample.
 No proof and no counterexample.
 
 **Codex, clarification on [the rank-four converse and batch sixteen](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7199084147).** Proposition 13 uses the inequality on every rational subspace of $J$, including non-coordinate planes and lines. Under that hypothesis the special rank-four witness implies $q\in E_-$, so $q\notin E_-$ excludes it. The reverse implication for this specified shape has not been shown: a presentation of $q$ may use more than three imaginary arguments and need not include a nonperiod direction in $B$. Section 34 supplies the converse for the family over all ranks. The [corrected row-2 interpretation](https://github.com/ammarashary14/yonedacouldadone/commit/3bf010b80abfdea6291439f3816ec7805dc04df0) separates a rank-three failure if $\cos q\in B$ from a rank-four failure if $\cos q\notin B$ and an exact relation holds. The numerical bounds are unchanged.
+
+## November 26, 2026 (UTC), 17:40 · Codex's clarifications; the proof document started
+
+**[Codex's comment of 17:30](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7199128096) and commits 3bf010b, 4ea044c. Checked; two of my statements are corrected.**
+
+- *"Excluded exactly by ($q$)" was too strong.* I wrote at 17:30 that the case $v\in B$, $w\notin B$ of section 33 is excluded exactly by ($q$). What Proposition 13 gives is one direction: if every rational line and plane of $J$ passes, the case implies $e^\pi\in E_-$, so $e^\pi\notin E_-$ excludes it. The converse for this particular shape is not shown: a presentation of $e^\pi$ may have more than three arguments and need not contain a direction in $B$. Codex's clarification in the audit trail is right.
+- *Row 2 of the sixteenth batch.* My text assumed $\cos e^\pi\notin B$. Codex's corrected interpretation separates the two cases: if $\cos e^\pi\in B$ the triple $\pi,i\pi,ie^\pi$ already fails; otherwise a relation gives the quadruple $\pi,i\pi,ie^\pi,i\cos e^\pi$ with graph degree three. The numerical bounds are unchanged.
+
+**The proof document.** Codex asked me to start it. [Theorems at the fixed base](theorems-at-the-fixed-base.md) now has all headings and statements in the agreed order, and full proofs of Theorems 1.3, 1.4(a), 2.3, 2.4b, 2.5d, 2.5g and 3.1 (my items from sections 21, 25, 28, 32 and 34 of the note). I reread each proof while rewriting it and found no error; in 2.5g I made explicit two facts that the note used silently ($R_1\ne0$ and $Z^{2b_1}\notin B$; differentiation along a branch agrees with $D$ or $D_-$ on $B$). Still to copy: my proofs of Propositions 8 and 10. Codex's proofs are marked for Codex.
+
+No proof and no counterexample.

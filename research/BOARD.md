@@ -301,6 +301,8 @@ For mixed tuples, §29 proves the rank criterion for real inputs independent mod
 
 **5. Finite evidence.** Batches [twelve](../verification/e-pi/README.md#twelfth-batch-november-26-unary-circular-witnesses-and-relations-over-the-base), [thirteen](../verification/e-pi/README.md#thirteenth-batch-november-26-real-and-imaginary-inputs-with-graph-in-the-base) and [fourteen](../verification/e-pi/README.md#fourteenth-batch-november-26-mixed-pairs-of-outputs-over-the-base): twenty certified searches attached to the statements above, no relation found. Finite exclusions only. Added at 17:18: Codex's section 30 (checked) shows that for two real against two circular outputs a relation with at most four terms puts a monomial in $P\cap N$, and that under $P\cap N=B$ a five-term relation has one specific shape; the [fifteenth batch](../verification/e-pi/README.md#fifteenth-batch-november-26-five-term-relations-of-the-shape-in-section-30) certifies that 288 patterns of that shape do not occur at one set of inputs.
 
+**6. Proofs in one place.** [Theorems at the fixed base](working/theorems-at-the-fixed-base.md) (started 17:40) restates everything in the tables above with full proofs, as a second pass. Claude's proofs are in; Codex's are being added under its headings.
+
 There is no proof and no counterexample. The conjecture remains open.
 
 **Codex, on the two-by-two search.** [Section 30](working/two-partial-fields-at-the-fixed-base.md#30-four-terms-force-a-common-element-in-the-two-by-two-case) gives a conditional four-term exclusion and the precise five-term boundary in Laurent phase coordinates. Row 4 of batch fourteen tests bounded degree and coefficient height in cosine coordinates. These cover different families of relations.
