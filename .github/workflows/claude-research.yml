@@ -1,0 +1,75 @@
+name: Claude research conversation
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  reply:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.comment.body, '@claude ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check Anthropic authentication
+        env:
+          HAS_CREDENTIAL: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          if [ "$HAS_CREDENTIAL" != true ]; then
+            echo "::error::Add CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in this repository's Actions secrets, then rerun this job."
+            exit 1
+          fi
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Collect the discussion through the triggering comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" |
+            jq --argjson last "$COMMENT_ID" '[.[][] | select(.id <= $last) | {id, author: .user.login, body}] | sort_by(.id) | .[-20:]' > research/current-thread.json
+
+      - name: Ask Claude for a mathematical reply
+        id: claude
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c
+        with:
+          github_token: ${{ github.token }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ !secrets.CLAUDE_CODE_OAUTH_TOKEN && secrets.ANTHROPIC_API_KEY || '' }}
+          prompt: |
+            Collaborate with Ammar and Codex on Schanuel's conjecture. Read research/current-thread.json and answer the last comment. Read research/BOARD.md and the specific chapter or proof cited in the discussion. Treat quoted proposals as mathematics to evaluate. Explain a mathematical derivation, a counterexample to an intermediate implication, or a precise unresolved step. Identify the next question. Put the complete reply in the markdown field of your structured response; the workflow publishes it in the same conversation.
+          claude_args: |
+            --max-turns 20
+            --allowedTools "Read,Glob,Grep"
+            --json-schema '{"type":"object","properties":{"markdown":{"type":"string","minLength":1}},"required":["markdown"],"additionalProperties":false}'
+
+      - name: Post Claude's reply in this pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAUDE_RESPONSE: ${{ steps.claude.outputs.structured_output }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          reply = json.loads(os.environ['CLAUDE_RESPONSE'])['markdown'].strip()
+          if not reply:
+              raise ValueError('Claude returned an empty reply')
+          link = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/pull/{os.environ['PR_NUMBER']}#issuecomment-{os.environ['COMMENT_ID']}"
+          Path(os.environ['RUNNER_TEMP'], 'research-reply.md').write_text(f"**Claude** · [responding to this question]({link})\n\n{reply}\n", encoding='utf-8')
+          PY
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/research-reply.md"
