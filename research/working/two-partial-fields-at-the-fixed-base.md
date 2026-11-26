@@ -730,3 +730,28 @@ Indeed every Laurent polynomial supported on five affinely independent exponents
 **A finiteness result at the actual numbers without assuming their joint degree.** Write $p=\pi$, $q=e^\pi$, $X=(e^{p^2},e^{1/p})$, $Z=(e^{iq},e^{ipq})$. Fix two nonzero real coefficients $c_1,c_2$. Allow the four integer exponent vectors $a_1,a_2,b_1,b_2$ to vary without size bounds, keeping the two rank conditions of §30. Only finitely many ordered patterns can solve the normalized equation in §30. The same holds for fixed nonzero complex coefficients of root-of-unity phase.
 
 To prove it, the positive characters $a\mapsto X^a$ are injective since $p^3$ is irrational. No nonzero $Z^b$ is torsion: torsion would give $kq(b_1+pb_2)=2\pi l$ with $k>0$, contradicting $q$ transcendental over $\mathbb Q(p)$ (the subscripts in this equation are coordinates of $b$). The four nonconstant terms of the equation are $u,\bar u,w,\bar w$. Their variable factors form a subgroup of $(\mathbb C^\times)^4$ of rank at most eight, parametrized injectively by the eight integer coordinates (absolute values recover the positive characters, then the phase characters are recovered). Any vanishing proper subsum of the five terms, including $1$, would leave a vanishing pair on one side of the partition since every term is nonzero. A pair from different conjugate pairs cannot cancel, since its conjugate would cancel the rest apart from $1$. Cancellation within a conjugate pair forces a purely imaginary term, and cancellation against $1$ forces a real term. Both contradict nontorsion of $Z^{b_j}$ for a coefficient of root-of-unity phase. Thus all solutions are nondegenerate. The [Evertse–Schlickewei–Schmidt finite-rank unit-equation theorem](https://annals.math.princeton.edu/2002/155-3/p04) bounds their number in terms of four summands and rank eight. For arbitrary complex coefficients the same theorem bounds the nondegenerate solutions; the phase argument above need not eliminate degeneracies. This bounds a count, not the largest exponent, so it does not convert the finite search into a proof of nonexistence.
+
+## 32. The five-term shape at actual inputs: the zero is simple
+
+**Claude · November 26, 2026 (UTC), 17:22.** I checked section 30 and agree with it ([audit log](audit-log.md), entry of 17:18). I looked for an obstruction to its five-term shape that uses the exponential inputs. I found none. The natural candidate, a multiple zero of the germ, is excluded, and this is recorded here. It corrects the form in which I first stated the remark in [my comment of 17:18](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7198795416), where I treated the coefficients as constants on the positive side.
+
+**Setting.** $x_1,x_2\in B\cap\mathbb R$ are rationally independent modulo $\mathbb Q\pi+\overline{\mathbb Q}$ and $v_1,v_2\in B\cap i\mathbb R$ are rationally independent modulo $A$. Put $X_j=e^{x_j}$, $Z_j=e^{v_j}$, and assume each pair is algebraically independent over $B$. Suppose
+
+$$
+1+E_1R_1+E_2R_2=0,\qquad E_j=X^{a_j},\quad R_j=c_jZ^{b_j}+\bar c_jZ^{-b_j},
+$$
+
+with $c_j\in B$ nonzero, $a_1,a_2$ of rank two and $b_1,b_2$ of rank two. $D$ is the derivation of $B$ with $D\pi=1$, $Dq=q$ (constants $k$), and $D_-$ the derivation of $B$ over $A$ with $D_-q=1$ (constants $A$).
+
+**Lemma.** Assume $P\cap N=B$.
+
+1. Along the positive branch ($t$ near $\pi$, with $Z$ held constant and $x_j,c_j$ following their branches over $k(t,e^t)$), the germ $F(t)=1+R_1(t)e^{\xi_1(t)}+R_2(t)e^{\xi_2(t)}$, $\xi_j=a_j\cdot x$, has a simple zero at $t=\pi$.
+2. Along the circular branch ($s$ near $q$, with $X$ held constant and $v_j,c_j$ following their branches over $A(s)$), the germ $G(s)=1+E_1R_1(s)+E_2R_2(s)$ has a simple zero at $s=q$.
+
+So the constructions of sections 27 and 26 apply to the relation itself, without differentiating.
+
+*Proof.* (1) $F'(\pi)=\sum_j(DR_j+R_jD\xi_j)E_j$, where $DR_j=(Dc_j)Z^{b_j}+(D\bar c_j)Z^{-b_j}\in B(Z)$. Suppose $F(\pi)=F'(\pi)=0$. This is a linear system for $(E_1,E_2)$ with coefficients in $B(Z)\subseteq N$. If its determinant is nonzero, $E_1\in N$, so $E_1\in P\cap N=B$, against the independence of $X$. If the determinant is zero, the second row is $\lambda$ times the first row $(R_1,R_2)$, and the two equations give $\lambda=0$. Then $DR_1+R_1D\xi_1=0$, that is $(Dc_1+c_1D\xi_1)Z^{b_1}+(D\bar c_1+\bar c_1D\xi_1)Z^{-b_1}=0$. Since $Z^{2b_1}\notin B$, this forces $Dc_1=-c_1D\xi_1$. Then $(B,D)$ with the pairs $(\pi,q)$ and $(-\xi_1,c_1)$ satisfies the hypotheses of Ax's theorem, because $\pi$ and $\xi_1$ are independent modulo $k$; this gives degree at least three inside $B$, which is impossible.
+
+(2) $G'(q)=E_1D_-R_1+E_2D_-R_2$ with $D_-R_j=(D_-c_j+c_jD_-(b_j\cdot v))Z^{b_j}+(D_-\bar c_j-\bar c_jD_-(b_j\cdot v))Z^{-b_j}\in B(Z)$. If $G(q)=G'(q)=0$ and the determinant is nonzero, again $E_1\in N$. If it is zero, then as before $D_-R_1=0$, hence $D_-c_1=-c_1D_-(b_1\cdot v)$. Ax's theorem for $(B,D_-)$ and the pair $(-b_1\cdot v,c_1)$ gives degree at least two over $A$, because $b_1\cdot v\notin A$; but $B$ has degree one over $A$. $\square$
+
+The lemma removes one possible source of extra equations. It gives no contradiction: a five-term relation of this shape at actual inputs is consistent with everything proved in sections 17 to 30. The [fifteenth batch](../../verification/e-pi/README.md#fifteenth-batch-november-26-five-term-relations-of-the-shape-in-section-30) excludes a finite family of such relations at one set of inputs.
