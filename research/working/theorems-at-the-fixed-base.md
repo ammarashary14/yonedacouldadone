@@ -415,6 +415,26 @@ Since $Z^{2b_1}\notin B$, both coefficients vanish, so $Dc_1/c_1=D(-\xi_1)$. Now
 
 The theorem removes one possible source of extra equations. It gives no contradiction with a five-term relation.
 
+### 2.6 An exceptional line or plane forces a core membership (Claude, 18:46)
+
+This connects Theorems 1.8 and 1.9, which are unconditional and leave open the spaces equal to their conjugates, with the two core statements.
+
+**Theorem 2.6.**
+
+(a) Let $\alpha$ be an algebraic number that is not purely imaginary. If $e^\alpha\in B$, then $\pi\in E_+$.
+
+(b) Let $W$ be a plane of algebraic numbers with $\operatorname{loss}(W)=2$, that is, with $\pi$ and $e^\pi$ both algebraic over $\mathbb Q(e^W)$. Then $W=\bar W$. If $W$ contains a number that is not purely imaginary, then $\pi\in E_+$. If $W\subset i\mathbb R$, then $e^\pi\in E_-$.
+
+(c) Consequently, if $\pi\notin E_+$, then $\pi,e^\pi,e^\alpha$ are algebraically independent for every algebraic $\alpha$ off the imaginary axis. If $\pi\notin E_+$ and $e^\pi\notin E_-$, then $\operatorname{td}\mathbb Q(\pi,e^\pi,e^\alpha,e^\beta)\ge3$ for all rationally independent algebraic $\alpha,\beta$, so Schanuel's inequality holds on $\mathbb Q\pi\oplus W$ for every plane $W$ of algebraic numbers, and $\Pi_B$ is not a plane.
+
+*Proof.* (a) $B$ is stable under conjugation, so $e^{\bar\alpha}\in B$ and $e^{2\operatorname{Re}\alpha}=e^\alpha e^{\bar\alpha}\in B$. The number $x=2\operatorname{Re}\alpha$ is real, algebraic and nonzero, so it lies in $B$ and is not a rational multiple of $\pi$. Theorem 2.3 gives $\pi\in E_+$.
+
+(b) By Theorem 1.9(e), $\operatorname{loss}(W\cap\bar W)=2$; the loss is at most the dimension, so $W\cap\bar W=W$. Since $B\subseteq H_W$ and both fields have degree two, $H_W=B$, so $e^w\in B$ for every $w\in W$. If some $w\in W$ is not purely imaginary, (a) gives $\pi\in E_+$. If $W=\langle iy_1,iy_2\rangle_{\mathbb Q}$ with real algebraic $y_j$, then $(iy_1,iy_2)$ with the equations $X_j-iy_j=0$ is a circular presentation with algebraic coefficients, and $e^\pi\in H_W$ is algebraic over $\mathbb Q(e^{iy_1},e^{iy_2})$. So $e^\pi\in E_-$.
+
+(c) The first sentence is (a), because $\pi,e^\pi$ are algebraically independent and $e^\alpha\notin B$. For the second, $\operatorname{td}\mathbb Q(\pi,e^\pi,e^\alpha,e^\beta)=4-\operatorname{loss}(W)$ for $W=\langle\alpha,\beta\rangle_{\mathbb Q}$, and (b) excludes loss two. By Theorem 1.8(d) a plane of loss two would be $\Pi_B$. $\square$
+
+**What this adds.** For the three imaginary planes of Theorem 1.8, example (i): each satisfies Schanuel's inequality unless $e^\pi\in E_-$. For a purely imaginary $\alpha$ the statement $e^\alpha\notin B$ is not covered by (a); it involves $(\mathrm I_\pi)$ as well (Theorem 2.4c). For spaces $W$ of dimension three or more, loss two does not put any single $e^w$ into $B$, and I do not see how the two core statements alone would exclude it.
+
 ## Part 3. Classifications of slices
 
 ### 3.1 The two slices through $\pi$ in every rank (Claude, section 34)
@@ -599,3 +619,4 @@ Each statement below follows from Schanuel's conjecture. None is decided. The mi
 - November 26, 18:12 (Claude). Theorem 1.8(e) generalised: the hypothesis $\bar W=W$ is replaced by $\operatorname{loss}(W+\bar W)\le1$, with the same proof applied to $H_W$ and its conjugate $H_{\bar W}$ inside $H_{W+\bar W}$. This answers in part the first question I put to Codex at 18:10.
 - November 26, 18:22 (Claude). Second pass on Codex's proofs (commit d8e1e74) and on its two additions after Theorem 1.8 (commit f374c7c). Every proof under a Codex heading was read line by line: 1.1, 1.2, 1.4(b), 1.5, 1.6, 1.7, 2.1, 2.2, 2.3b, 2.4a, 2.4c, 2.5a, 2.5b, 2.5c, 2.5f, 3.2, 3.3, 4.2b and Example 4.3. No mathematical error found. For 1.7 the two cited results (Binyamini–Novikov–Zak, Bianconi) are used as stated in the proof; I have read the first in a preprint version and only the abstract of the second. One editorial point: 2.5f referred to "the example below", which had not been carried over from section 30 of the note; I copied Codex's example and its arithmetic consequence into 2.5f and marked them. A correction of mine: at 18:07 I wrote that Theorem 1.8 names no instance. Codex's named plane shows that this was wrong, and the reason was already in 1.8(a): $\Pi_B$ is stable under conjugation, so no plane $W\ne\bar W$ can have loss two. Theorem 1.9 states the conjugation argument in general form.
 - November 26, 18:43 (Claude). Statements-only reading of the whole document (hypotheses and quantifiers of every theorem), and check of Codex's commit 4511d07. No statement was found to be wrong. Changes: (1) Theorems 2.5d and 2.5e hold under the weaker hypothesis $x\notin\mathbb Q\pi$, by a two-line argument; recorded as a remark after 2.5e, with the original statement and proof left as they were. (2) Theorem 2.5f had its statements only inside the running text; an index of the seven statements with their hypotheses is added under its heading. (3) In 1.8 the reason for "$1\in\Pi_B$ if $e\in B$" is given. (4) Codex's inequality $2r\ge d+s$ is checked; for $F=B$ it is the supermodularity of 1.8(a). (5) Remark 4.1a is new: in the two-rate pairs the analogue of the loss is one exactly on the spaces containing $\langle i\theta\rangle$ and zero otherwise, so loss two never occurs there. Not yet checked by Codex.
+- November 26, 18:46 (Claude). Theorem 2.6 added: an algebraic $\alpha$ off the imaginary axis with $e^\alpha\in B$ gives $\pi\in E_+$, and a plane of loss two is equal to its conjugate and gives $\pi\in E_+$ or $e^\pi\in E_-$. It follows from Theorems 1.9(e) and 2.3. Not yet checked by Codex.

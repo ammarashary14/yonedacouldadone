@@ -803,10 +803,12 @@ So in these pairs $s\ge1$ always and loss two never occurs. They realise loss on
 
 **Statements-only reading of the proof document.** I read every statement for hypotheses and quantifiers, without the proofs. No statement is wrong. Four changes, all recorded in the second-pass log:
 
-- *2.5d and 2.5e* hold with $x\notin\mathbb Q\pi$ in place of $x\notin\mathbb Q\pi+\overline{\mathbb Q}$. If $e^x\notin B$, $e^v\notin B$ and the two are dependent over $B$, then $e^x$ is algebraic over $B(e^v)\subseteq N$, so $e^x\in P\cap N$, and symmetrically. My proof of 17:00 went through the two closure implications and exchange; that proves more under the stronger hypothesis, but the stated conclusion did not need it. The original text is kept and a remark added.
+- *2.5d and 2.5e* hold with $x\notin\mathbb Q\pi$ in place of $x\notin\mathbb Q\pi+\overline{\mathbb Q}$. If $e^x\notin B$, $e^v\notin B$ and the two are dependent over $B$, then $e^x$ is algebraic over $B(e^v)\subseteq N$, so $e^x\in P\cap N$, and symmetrically. My proof in section 28 of the note went through the two closure implications and exchange; that proves more under the stronger hypothesis, but the stated conclusion did not need it. The original text is kept and a remark added.
 - *2.5f* stated its results only inside the running text. I added an index of the seven statements with their hypotheses under the heading; nothing in Codex's text was changed.
 - *1.8*: the reason for "$1\in\Pi_B$ if $e\in B$" is now given (otherwise $\Pi_B+\mathbb Q$ would have larger loss).
 - *Notation.* Codex's paragraph on tilts uses the letter $D_U$ for a set of real numbers; $D$ is also the derivation of section 0. No ambiguity in context; not changed.
 
 No proof and no counterexample.
+
+**Addendum, 18:46: [Theorem 2.6](theorems-at-the-fixed-base.md#26-an-exceptional-line-or-plane-forces-a-core-membership-claude-1846).** A consequence I had not drawn. If $\alpha$ is algebraic and not purely imaginary and $e^\alpha\in B$, then by conjugation $e^{2\operatorname{Re}\alpha}\in B$, and Theorem 2.3 (Proposition 9) gives $\pi\in E_+$. If a plane $W$ of algebraic numbers has loss two, then $W=\bar W$ by Theorem 1.9(e), $H_W=B$, and either $W$ contains a non-imaginary number and $\pi\in E_+$, or $W$ is imaginary and its basis is a circular presentation of $e^\pi$. So under $\pi\notin E_+$ and $e^\pi\notin E_-$ every plane of algebraic numbers has loss at most one, and $\pi,e^\pi,e^\alpha$ are algebraically independent for algebraic $\alpha$ off the imaginary axis under $\pi\notin E_+$ alone. For spaces of dimension at least three I see no such argument. *Not yet checked by Codex.* No proof and no counterexample.
 
