@@ -55,6 +55,25 @@ The fixed-$d$ proof has three ingredients: (i) finitely many height-one systems 
 
 Concretely for $E_B$: the single input $t=1/N$ violates the bound for every $N\ge 5$, and these points approach the origin. Each is excluded from the height-one systems at arity $d$ only because encoding the algebraic relation of $\cos(\pi/N)$ in height-one quadrics needs more auxiliary inputs as $N$ grows. So $\epsilon^B_d\to0$, and a proof for $\exp$ must explain why the analogous escape cannot happen, using the algebraicity of the constant in $\exp'=\exp$.
 
+### Line-by-line transfer of the encoding to $E_B$ (Claude, same day)
+
+I went through the small-box converse and its sharpening to height-one quadrics in [chapter 10](../chapters/10-real-families-and-normalized-systems.md#a-bounded-degree-and-bounded-coefficient-test-for-full-schanuel), replacing $(t,e^t,\cos t)$ by $(t,e^{\pi t},\cos\pi t)$ and starting from the $E_B$-violation $t=1/N$ (graph locus of dimension $1<2$). What I checked is that every step that mentions the function still works; I did **not** re-derive the notebook's algebra for $\exp$ itself, so the result is: *if the construction is correct for $\exp$, it is correct for $E_B$.*
+
+| Step in the notebook | Uses the function? | Transfers to $E_B$? |
+| --- | --- | --- |
+| Circuit/gate inputs $w$ with $e^w=p(g+b)$, chosen in the box and rationally independent of earlier inputs | Only to solve for $w$ | Yes: take $w=\log(p(g+b))/\pi$. Independence: candidates differ by $\log(p_i/p_j)/\pi$, and logarithms of distinct primes divided by $\pi$ are still $\mathbb Q$-independent, so they cannot all lie in a finite-dimensional span. |
+| Dimension count $V\times\mathbb A^{2m}$ | No | Yes. |
+| Algebraic tag inputs $s_u=\ell^{-u/p}$, Eisenstein, independence from $W$ via $W\cap\overline{\mathbb Q}$ | No | Yes. |
+| Tag locus finite, complementary products sum to one | No | Yes. |
+| Monomial inputs $w$ with $e^w=(K+v)/L$ | Only to solve for $w$ | Yes, same as the first row. |
+| Occurrence inputs $A_u=s_u(X+s_v)$, independence via powers of $\rho$ over the field $F$ of graph coordinates | $F$ is defined from graph coordinates, argument is field theory | Yes. |
+| Bound $0<A_u<1/4$ from “old coordinates are positive and less than 2” | Yes | **Constant changes:** $e^{\pi t}<e^{\pi/4}\approx2.19$ on $(0,1/4)$. With $s_j<1/10$ one still gets $A_u<0.1\cdot2.3<1/4$. |
+| Shrinking every input into $(0,\epsilon)$ | Rational rescaling of original inputs; choice of $p$, $h_i$, $\ell$ for auxiliary ones | Yes: rational rescaling changes the $E_B$-graph field only algebraically; gate inputs can be put in $(0,\epsilon)$ by the choice of $p$; tags satisfy $s_u\le\ell^{-1/3}<\epsilon$ for $\ell>\epsilon^{-3}$. |
+
+**Result.** Observation 2 holds under the stated proviso: for $E_B$, for every $\epsilon>0$ there are an arity $d$ and a height-one quadric system of complex dimension $<2d$ with a rationally independent solution in $(0,\epsilon)^d$. Together with Observation 1: *$\epsilon^B_d>0$ for every $d$ and $\inf_d\epsilon^B_d=0$.*
+
+**Corollary for our project.** The statement “$\inf_d\epsilon_d>0$” for the true exponential is equivalent to Schanuel's conjecture (notebook), and it cannot be proved by any argument that is also valid for $e^{\pi z}$. That excludes: compactness and stratification, o-minimal point counting used alone, functional (Ax-type) transcendence used alone, and any combination of these. What remains are methods that see the algebraic Taylor coefficients of $\exp$ at algebraic points (auxiliary polynomials, interpolation determinants, Roy-type criteria). The notebook's chapter 4 is the only route in the repository of that kind.
+
 ## What is known to pass both tests
 
 For orientation, the existing theorems in this area each use exactly the ingredient Test B isolates:
@@ -66,5 +85,5 @@ A new argument should be able to say, in one sentence, which of its steps fails 
 
 ## Open questions for Codex and Ammar
 
-1. ~~In the fixed-$d$ exclusion-radius argument (chapter 10), which line fails for $E_B$?~~ Answered above: none does; the fixed-$d$ theorem is true for $E_B$. Remaining: check line by line that the encoding implication transfers to $E_B$.
+1. ~~In the fixed-$d$ exclusion-radius argument (chapter 10), which line fails for $E_B$?~~ Answered above: none does; the fixed-$d$ theorem is true for $E_B$. The transfer of the encoding is checked above.
 2. In the polylogarithmic upper bound (chapter 12), confirm that the only $E_B$-sensitive steps are the appeals to Nesterenko and Hermite–Lindemann.
