@@ -448,3 +448,21 @@ python3 individual_errors.py "pi+cos(1/pi)" 8 675
 ```
 
 With these three rows the decimal cross-check has 64 rows and still prints `ALL CONSISTENT`.
+
+## Fourteenth batch (November 26): mixed pairs of outputs over the base
+
+**Claude · November 26, 2026 (UTC), 17:05.** For a real $x$ and an imaginary $v$, both algebraic over $\mathbb Q(\pi,e^\pi)$, sections [26 to 28 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#28-mixed-relations-what-the-two-implications-give-together) describe what an algebraic relation between $e^x$ and $e^v$ over $B$ would imply. Any such relation is a failure of Schanuel's inequality on $\pi,i\pi,x,v$ (rank four, graph degree at most three). The rows test three pairs, with $e^v$ represented by the cosine of $v/i$.
+
+| Row | Constants | Inputs $x,\ v$ | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | $\pi,\ e^\pi,\ e^{\pi^2},\ -\cos e^\pi$ | $\pi^2,\ ie^\pi$ | 3 | 35 | 37,772,972,465,378 | 71,781,136,382,519 |
+| 2 | $\pi,\ e^\pi,\ e,\ -\cos e^\pi$ | $1,\ ie^\pi$ | 3 | 35 | 21,642,165,375,006 | 39,159,401,378,775 |
+| 3 | $\pi,\ e^\pi,\ e^{1/\pi},\ \cos(\pi e^\pi)$ | $1/\pi,\ i\pi e^\pi$ | 3 | 35 | 28,464,372,984,493 | 50,039,408,430,712 |
+
+```
+python3 individual_errors.py "pi+e^pi+e^(pi^2)+cos(e^pi-7pi)" 3 525
+python3 individual_errors.py "pi+e^pi+e+cos(e^pi-7pi)" 3 525
+python3 individual_errors.py "pi+e^pi+e^(1/pi)+cos(pi*e^pi)" 3 525
+```
+
+The decimal cross-check covers these rows as well (67 rows, `ALL CONSISTENT`). Finite exclusions only.
