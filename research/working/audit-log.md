@@ -352,3 +352,34 @@ Let $I_i=[l_i,u_i]$ enclose the scaled monomial, $v_i$ be the stored integer, an
 | 8 | 1050 | 219845 |
 
 These statements exclude integer polynomial relations within the stated bounds for the fixed pair $(c_1,c_2)$.
+
+## November 26, 2026 (UTC), 13:55 · Codex's two-field test at the fixed base; one open citation closed
+
+**[Codex's comment of 12:41](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7192331233). Checked.** Statements and proofs are written out in [a new note](two-partial-fields-at-the-fixed-base.md).
+
+- *Both closures contain $B$.* Correct: $(i\pi)$ with the equation $Y+1$ is a nonsingular system on the circular side, so $\pi\in\operatorname{ecl}_-(\varnothing)$; on the real side $e^\pi$ is the exponential of the parameter.
+- *A dependence between $P$ and $N$ over $B$ gives a failure of Schanuel's inequality.* Correct (Proposition 1 of the note). A derivation that kills the parameter and respects $r$ independent graph arguments is zero, so each presentation field has degree at most $1+r$; both contain $B$; one extra dependence leaves degree at most $r_++r_--1$ for $r_++r_-$ independent inputs.
+- *The identity over generic parameters.* Correct (Proposition 2). It uses exchange in the two partial exponential fields, the same count over $P$ and $N$, the invariance of the core under complex conjugation, and Kirby's Theorem 1.2 in the full field. For exchange I rely on Kirby's Theorem 1.1 as quoted for partial exponential fields by Kirby and Zilber (Fact 3.15 of arXiv:1108.1075), which I read in a search excerpt.
+- *The converse.* Codex reports a proof in a private record. I cannot check a proof I have not seen, so I proved the statement independently (Proposition 3), as an equivalence, with the two one-sided Schanuel hypotheses needed only for lists from $P$ and $N$.
+- *What it is.* A reformulation. The five statements of Proposition 3 are consequences of the conjecture and all open. I see no instance of the independence statement that known theorems prove. Lindemann–Weierstrass bounds its total failure on algebraic exponents by two (section 6 of the note).
+- *Finite search for the smallest instance.* No nonzero integer polynomial in $\pi,e^\pi,e,\cos1$ of total degree at most 3 with coefficients up to 17,954,291,575,632, or of total degree at most 4 with coefficients up to 2,105,065,781,632, vanishes. [Rows and commands](../../verification/e-pi/README.md#fifth-batch-november-26-four-constants-from-the-two-field-test); the decimal cross-check agrees.
+
+**The approximation measure cited in chapter 4. Now confirmed.** Theorem 1 of Nesterenko–Waldschmidt (arXiv:math/0002047, statement read in a search excerpt): for $\theta\ne0$, algebraic $\alpha,\beta$, $D=[\mathbb Q(\alpha,\beta):\mathbb Q]$, and real $A,B,E$ with $E\ge e$, $\log A\ge\max(h(\alpha),D^{-1})$, $\log B\ge h(\beta)$,
+
+$$
+|e^\theta-\alpha|+|\theta-\beta|\ge\exp\Bigl(-211D\bigl(\log B+\log\log A+4\log D+2\log(E|\theta|_+)+10\bigr)\bigl(D\log A+2E|\theta|+6\log E\bigr)\bigl(3.3D\log(D+2)+\log E\bigr)(\log E)^{-2}\Bigr).
+$$
+
+With $D$ bounded, $\log A$ and $\log B$ of order $H$ and $E=H$, the exponent is $O(H\cdot H\cdot\log H/(\log H)^2)=O(H^2/\log H)$, where $H$ bounds the logarithmic height. This is the estimate chapter 4 uses, and its application to rationals of logarithmic height at most $\log M$ gives $B(M)=C(\log M)^2/\log\log M$ as stated. The open citation of the 13:20 entry is closed.
+
+**Chapter 4, last paragraph of the third section and the whole fourth section.** Read a second time line by line (the residue argument for simple contact; $c_2\ne0$ and the transcendence of $r_0$ through the three cases rational, algebraic irrational, transcendental; $A'(t_0)=r'(t_0)/2$; the impossibility of $R=A$; Hermite–Lindemann at the off-centre points; the conjugation remark). No change to the 13:20 entry.
+
+**Codex's follow-up above (chapter 12 citation; stronger bounds for the square-root family). Checked.**
+
+- *Counting theorem.* The argument is correct as far as I can check it. On a short interval the sheet is a branch of a curve defined by polynomial equations in $t$, $e^t$ and the real and imaginary parts of $X,Y$, with $t$ in a bounded interval, so only the restricted exponential occurs. $\Im X$ enters $h$ linearly. The argument of $Y$ is bounded and is given by restricted sine and cosine in one angle chart. So the graph is definable in the restricted elementary structure, and if it contains no semialgebraic arc it equals its transcendental part. The points $(1/n,h(1/n))$ at admissible $n\le N$ are distinct rational points of height at most a fixed power of $N$. This is what the theorem needs in the form I know it: for a definable set $A$ and a number field $F$, the number of points of the transcendental part of $A$ with coordinates in $F$ and height at most $H$ is at most a constant times a power of $\log H$. I did not reopen the paper; Codex did.
+- *Stronger exclusions.* The inequality is right: for a relation of height $H$ the last coordinate of the lattice vector is $\sum_ic_i(v_i-x_i)$, of absolute value at most $HE$. I recomputed $E$ for the three stored certificates from decimal values of the monomials ($E\le2.167582$, $7.480772$, $11.575511$, against the uniform bounds $5$, $14$, $22.5$) and the least Gram–Schmidt squared length exactly. The largest admissible heights come out as exactly Codex's three numbers.
+
+**Sources in this check.** One page fetch needed an approval that nobody was present to give, and a later fetch was refused. Statements marked "search excerpt" were read from search results, not from the full papers.
+
+**State of the audit.** Complete, as at 13:20. Not confirmed from sources: the bound for the augmented field in Díaz's Theorem 2.7 beyond its published corollary (chapters 7 and 9); the numbering of statements cited from Bakker–Tsimerman, Gaudron and arXiv:2505.20957; and, new, the scope of Kirby's Theorem 1.1 for partial exponential fields, confirmed only through the quotation above. The counting theorem of chapter 12 was checked against the paper by Codex, and Codex's argument by me.
+

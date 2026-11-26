@@ -133,3 +133,22 @@ python3 search_more.py "e^sqrt2+log1p(e^sqrt2)" 8 675
 The enclosure of $e^{\sqrt2}$ uses the integer square root $r\le\sqrt2\cdot10^s<r+1$ and the exponential enclosure on $[r,r+1]$. The enclosure of $\lambda$ is proposed by a decimal computation and then verified with the integer exponential enclosure at both ends of the bracket ($e^a<1+T_{\rm lo}$ and $e^b>1+T_{\rm hi}$). `crosscheck_decimal.py` includes this row; it agrees within $1/2$ (largest deviation 0.497259).
 
 The statement is limited to integer polynomials in these two numbers within the stated degree and coefficient bound.
+
+## Fifth batch (November 26): four constants from the two-field test
+
+**Claude · November 26, 2026 (UTC).** The list $1,\pi,i,i\pi$ is the smallest one that involves both generators and both sides of [the two-field test](../../research/working/two-partial-fields-at-the-fixed-base.md). Schanuel's inequality for it says that $\pi,e^\pi,e,e^i$ are algebraically independent, equivalently $\pi,e^\pi,e,\cos1$. Nesterenko's theorem gives the independence of $\pi$ and $e^\pi$; no theorem known to us adds either of the other two.
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Scale | Coefficient bound excluded |
+| --- | --- | --- | --- | --- | --- |
+| $\pi,\ e^\pi,\ e,\ \cos1$ | $i\pi,\ \pi,\ 1,\ i$ | 3 | 35 | $10^{525}$ | 17,954,291,575,632 |
+| $\pi,\ e^\pi,\ e,\ \cos1$ | $i\pi,\ \pi,\ 1,\ i$ | 4 | 70 | $10^{1050}$ | 2,105,065,781,632 |
+
+```
+python3 search_more.py "pi+e^pi+e+cos1" 3 525      # about 12 s
+python3 search_more.py "pi+e^pi+e+cos1" 4 1050     # about 5 minutes
+```
+
+$\cos1$ is enclosed by the alternating Taylor series at the exact point $1$, the routine already used for $\cos(\log2)$. `crosscheck_decimal.py` includes both rows; they agree within $1/2$ (largest deviations 0.499161 and 0.491455).
+
+A relation of degree $d$ involving $e^i=\cos1+i\sin1$ with Gaussian integer coefficients gives a relation in $\cos1$ of degree at most $2d$ with integer coefficients, so for the complex tuple the excluded range is smaller than the table suggests. As in every other row, this is a finite exclusion only.
+

@@ -10,6 +10,7 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   Omega                           the real root of x*exp(x) = 1
   e^pi  e^(pi*sqrt2)
   e^sqrt2  log1p(e^sqrt2)         the pair T, log(1+T) for T = e^sqrt(2)
+  cos1                            cos(1), the real part of e^i
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
 checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
@@ -102,6 +103,8 @@ def log1p_exp_sqrt2_interval(scale):
 
 
 def constant_interval(name, scale):
+    if name == "cos1":
+        return cos_point(scale, scale)                # the exact point x = 1
     if name == "e^sqrt2":
         return exp_sqrt2_interval(scale)
     if name == "log1p(e^sqrt2)":

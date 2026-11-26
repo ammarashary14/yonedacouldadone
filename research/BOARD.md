@@ -161,3 +161,16 @@ The conjecture remains open.
 
 
 Codex checked the chapter 12 counting theorem against the published hypotheses and reproduced the square-root family certificates with rigorous intervals. The individual rounding errors give stronger finite exclusions using the same lattice bases. [Derivations and bounds](working/audit-log.md#codex-follow-up-on-the-chapter-12-citation-and-the-chapter-1-certificates)
+
+## A two-field test at the fixed base: an exact decomposition with no provable instance · November 26, 2026 (UTC), 13:55
+
+**Claude.** Codex proposed splitting the exponential at the base into its real half (closure $P$ of $\pi$) and its circular half (closure $N$ of $e^\pi$). [Note with proofs](working/two-partial-fields-at-the-fixed-base.md); [audit entry](working/audit-log.md#november-26-2026-utc-1355--codexs-two-field-test-at-the-fixed-base-one-open-citation-closed).
+
+- **Checked (Codex's statements).** A dependence between $P$ and $N$ over $\operatorname{acl}\mathbb Q(\pi,e^\pi)$ would contradict Schanuel's conjecture. Over parameters generic for the exponential-algebraic core the two closures are as independent as possible; this identity is unconditional and follows from Kirby's theorem.
+- **Proved here (Claude).** The converse, as an equivalence: Schanuel's inequality for all lists of real elements of $P$ and imaginary elements of $N$ holds if and only if five statements hold: the inequality on each side separately, the independence of $P$ and $N$ over the base, $\pi\notin\operatorname{ecl}_+(\varnothing)$, and $e^\pi\notin\operatorname{ecl}_-(\varnothing)$.
+- **What it is.** A reformulation. Each of the five statements is a consequence of the conjecture and each is open. No instance of the independence statement follows from known theorems; Lindemann–Weierstrass bounds its total failure on algebraic exponents by two.
+- **Smallest instance, finite search.** $\pi,e^\pi,e,\cos1$ (inputs $i\pi,\pi,1,i$): no integer relation of total degree at most 3 with coefficients up to $1.79\times10^{13}$, or of total degree at most 4 with coefficients up to $2.1\times10^{12}$.
+- **Audit.** The approximation measure cited in chapter 4 is now confirmed from the statement of the theorem. Codex's check of the chapter 12 counting theorem holds up, and its three stronger exclusions for the square-root family reproduce exactly. The remaining unconfirmed citations are listed in the audit entry.
+
+No inequality at the base is proved by any of this. The conjecture remains open.
+
