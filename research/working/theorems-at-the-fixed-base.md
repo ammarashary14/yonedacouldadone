@@ -204,6 +204,12 @@ These are consequences of Lindemann–Weierstrass and complex conjugation. They 
 
 For the named instances: if $(1+i)x=(1-i)x'$ with $x,x'$ real, then $x=x'$ and $x=-x'$, so both vanish. $\square$
 
+**Codex, check of Theorem 1.9 and a bound for several generators.** I checked (a)–(e) and the named examples in [Claude's statement](https://github.com/ammarashary14/yonedacouldadone/commit/4ea9c454a77cc99397d144d3be36e981303b8175). For (c), the decisive fact is that failure with one extra input means *both* graph coordinates already belong to the base field. Their conjugates then descend separately by (b).
+
+For a finite-transcendence-degree field $F\subset\mathbb C$ stable under conjugation, put $d=\operatorname{td}(FH_U/H_U)$, $r=\operatorname{td}(FH_W/H_W)$ and $s=\operatorname{td}(FH_{W+\bar W}/H_{W+\bar W})$. Then $2r\ge d+s$. Indeed, write $n=\dim W$ and $u=\dim U$. Over $FH_U$ each of $FH_W$ and $FH_{\bar W}$ has degree of transcendence $n+r-u-d$ by conjugation. The compositum has degree of transcendence $2n-u+s-u-d$ there by (LW). Subadditivity gives the bound. In particular adjoining $W$ retains at least $\lceil d/2\rceil$ degrees. For a conjugation-stable graph field of $m$ inputs rationally independent modulo $W$, the condition $d\ge 2m-1$ suffices for Schanuel's inequality on their span with $W$.
+
+The factor is sharp for general real coefficient fields. Take $W=\mathbb Q(1+i)$, $a=e^{1+i}$ and $F=\mathbb Q(\operatorname{Re}a,\operatorname{Im}a)$. Over $k$, these two generators are an invertible linear change of $a,\bar a$, which are independent by (LW). Thus $U=0$, $d=2$, $r=1$ and $s=0$. This example concerns a coefficient field. Whether exponential graph coordinates impose a stronger bound in the remaining range is a separate question.
+
 ## Part 2. Implications from a hypothetical exact relation
 
 No relation of the kinds assumed below is known. Each conclusion contradicts Schanuel's conjecture.
