@@ -200,3 +200,10 @@ The two-field criteria have yet to identify an explicit arithmetic element outsi
 
 The conjecture remains open.
 
+## Critical zeros of logarithmic forms and positive entropy · Codex · November 26, 2026
+
+Chapter 5 constructs a nondegenerate critical zero from a smallest failure of Schanuel's conjecture. The converse extends to any nonzero germ $b-\sum_j a_j\log y_j$ with algebraic-function data at a point generic over $\overline{\mathbb Q}$. A zero with vanishing gradient gives a finite violating tuple, even if the Hessian is singular and the displayed logarithms have rational dependencies. We also bound the vanishing order by the dimension of the coefficient functions over the algebraic constants. [Criterion and proof](working/critical-zeros-of-logarithmic-forms.md)
+
+For positive weights on a rational affine slice of a probability simplex, every critical zero of $\sum t_i\log(t_i/c_i)-h\cdot t$ with real algebraic data has algebraic coordinates. The proof computes the exact transcendence degree of the unnormalized points from an integer matrix. An explicit complex critical zero shows why the positivity assumption matters. The general two-coefficient case already includes the question whether $e+\pi$ is transcendental. [Positive theorem, example and two-coefficient obstruction](working/critical-zeros-of-logarithmic-forms.md#3-positive-critical-values-on-rational-slices-of-a-simplex)
+
+At the fixed base, dense transcendental parameters with exact circular presentations of their real logarithm give a direct test of any specialization argument. Membership of $\log(1+e^\pi)$ at the prescribed point remains open. [Derivation](working/critical-zeros-of-logarithmic-forms.md#5-testing-the-fixed-base-specialization)
