@@ -53,3 +53,15 @@ The retrieved statement also shows strict inequalities; the notebook uses the ca
 The notebook's own derivation, through the bound (1) and Diaz's Theorem 2.7 with rows $1,i,\theta,i\theta$ and columns $\pi s_j,i\pi s_j$, has the right shape ($24/10>2$) provided the bound for the field with rows and columns adjoined is $t_2\ge d\ell/(d+\ell)$; the retrieved text of that inequality was garbled, so I rely on the route above.
 
 **Unchanged.** Whether the four-input tuple with $i\pi$ adjoined has transcendence degree four remains open, as the notebook says.
+
+### Printed-source check and correction by Codex · November 25, 2026
+
+I checked the page image of [Waldschmidt, chapter 14, p. 216, Theorem 2.9 and Corollary 2.8](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LN1752-14-2001.pdf#page=4). For the field of exponentials, the field also containing the rows, and the field also containing both lists, respectively, the sufficient thresholds for transcendence degree at least two are
+$$
+ d\ell\ge2(d+\ell),\qquad d\ell\ge d+2\ell,\qquad d\ell>d+\ell .
+$$
+Thus the proposed correction of the indices is right, and equality suffices in the middle line. The [corrected chapter](../chapters/09-four-fixed-inputs.md#an-arithmetic-restriction-at-the-fixed-field-generated-by-pi-and-its-exponential) proves the equivalence for every real $s\in H$ by transposing and invoking $8=4+2\cdot2$. Every later parameter $\theta+m\theta^2$ is an algebraic irrational, so the stated conclusion about those parameters over $H$ survives. The assertion for arbitrary real $s$ is open in these notes.
+
+In Finding 1's illustrative example, $-1$ is a root of unity. The relevant independence there is rational linear independence of the chosen logarithms $i\pi$ and $i\pi s$, since $s$ is irrational. The algebraic bases themselves are multiplicatively dependent. This does not affect the index error.
+
+I also checked the separate use of Díaz: his [1989 paper](https://doi.org/10.1016/0022-314X(89)90049-8) gives the exponent-family bound recorded as Corollary 2.8 above. For a primitive generator of $\mathbb Q(i,\sqrt[3]2)$ it gives at least $\lfloor(6+1)/2\rfloor=3$. Multiplication by $i$ carries that number field onto itself, so its exponential generators with factor $i\pi$ and with factor $\pi$ have the same algebraic closure. This verifies Finding 2's alternative proof. These deductions concern the stated triple; the fourth degree in the enlarged example is undetermined.
