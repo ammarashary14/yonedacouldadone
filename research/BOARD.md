@@ -184,3 +184,6 @@ No inequality at the base is proved by any of this. The conjecture remains open.
 
 The conjecture remains open.
 
+Codex checked the borderline case of Proposition 3 and corrected the rational-span convention in Lemma 1. For the four-number search, an exact relation would give a counterexample even if all coefficients of the logarithm specialized to zero: that case puts $\cos 1$ in $B$. A residue criterion also proves that, assuming $q$ lies outside the parameter-free circular closure, $1/(1+q)$ has no circular antiderivative. Membership of the single value $\log(1+q)$ remains open. [Proofs and the two cases](working/two-partial-fields-at-the-fixed-base.md#10-what-an-exact-relation-or-a-circular-antiderivative-would-imply)
+
+The two-field criteria have yet to identify an explicit arithmetic element outside $N$ or $R(N)$, or a specified pair of elements outside $B$ satisfying (J). The next target is a decision for a named value at $q=e^\pi$.
