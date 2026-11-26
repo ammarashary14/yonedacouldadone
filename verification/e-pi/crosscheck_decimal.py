@@ -10,7 +10,7 @@ deviation between 10^digits * monomial and the integer the certified script used
 It is a consistency check, not part of any certificate: a deviation above the stated
 allowance would reveal an implementation error in one of the two computations.
 
-usage: python3 crosscheck_decimal.py            (all tables in README.md, about 15 s)
+usage: python3 crosscheck_decimal.py            (all tables in README.md, about one minute)
 
 Claude, November 26, 2026 (UTC).
 """
@@ -71,6 +71,19 @@ def constants(prec):
     c['cos(Omega)'] = dcos(x, prec)
     c['cos(sqrt2)'] = dcos(Decimal(2).sqrt(), prec)
     getcontext().prec = prec + 30
+    u = Decimal("1.3")
+    for _ in range(prec.bit_length() + 6):                  # Newton for u - exp(exp(-u)) = 0
+        w = (-u).exp(); g = w.exp()
+        u = u - (u - g) / (1 + w * g)
+    c['Omega2'] = u
+    c['e^(-Omega2)'] = (-u).exp()
+    z = Decimal("0.27")
+    for _ in range(prec.bit_length() + 6):                  # Newton for z*exp(exp(z)) - 1 = 0
+        w = z.exp(); g = w.exp()
+        z = z - (z * g - 1) / (g * (1 + z * w))
+    c['zeta'] = z
+    c['e^zeta'] = z.exp()
+    getcontext().prec = prec + 30
     y = 1 / c['e^pi']
     term = y; total = y; j = 0
     while abs(term) > Decimal(10) ** (-(prec + 25)):
@@ -117,7 +130,8 @@ def interval_rows():
             ("pi+e^pi+cos1+e^cos1", 3, 525), ("pi+e^pi+cos1+e^(pi*cos1)", 3, 525),
             ("pi+e^pi+e^sqrt2", 4, 525), ("pi+e^pi+cos(sqrt2)", 4, 525), ("pi+e^pi+cos1", 4, 525),
             ("pi+e^pi+e+e^sqrt2", 3, 525), ("pi+e^pi+e^sqrt2+cos(sqrt2)", 3, 525),
-            ("pi+e^pi+log1p(e^pi)+2atan(e^pi)", 3, 525), ("e+e^e+cos1", 4, 525)]
+            ("pi+e^pi+log1p(e^pi)+2atan(e^pi)", 3, 525), ("e+e^e+cos1", 4, 525),
+            ("Omega2+e^(-Omega2)", 8, 675), ("zeta+e^zeta", 8, 675)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

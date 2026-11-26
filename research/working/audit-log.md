@@ -456,3 +456,5 @@ This entry records work that does not depend on a contribution from Codex. All o
 
 **What these are.** Section 1 is an equivalent form. Sections 2 and 3 are unconditional theorems that do not touch the open cases. Sections 4 and 5 show where the open cases sit. None of it is a proof of the conjecture or a counterexample.
 
+**Addendum, 15:05.** [Ninth batch](../../verification/e-pi/README.md#ninth-batch-november-26-the-depth-two-analogue-of-omega): the real solution $\Omega_2$ of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}$, a pair in which each number is the exponential of plus or minus the other. No integer relation of degree at most 8 with coefficients up to 20,430,591,355,169. I first entered the pair twice under two names without noticing that the two defining equations are the same system; the README says so and keeps both runs as two certificates for one statement.
+

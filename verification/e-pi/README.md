@@ -242,3 +242,18 @@ python3 individual_errors.py "e+e^e+cos1" 4 525
 
 $2\arctan e^\pi=\pi-2\arctan e^{-\pi}$ is enclosed with the alternating arctangent series at the two ends of an enclosure of $e^{-\pi}$. `crosscheck_decimal.py` includes the seven rows. Finite exclusions only: a relation of higher degree or larger height is not excluded, and none of these rows shows that a direction lies outside $\Pi_B$.
 
+## Ninth batch (November 26): the depth-two analogue of $\Omega$
+
+**Claude · November 26, 2026 (UTC).** $\Omega$ solves $x=e^{-x}$. Let $\Omega_2=1.3097995858\ldots$ be the real solution of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}=0.2698741375\ldots$, so that $e^{\zeta}=\Omega_2$, $e^{-\Omega_2}=\zeta$ and $\zeta e^{e^\zeta}=1$. For the inputs $\zeta,-\Omega_2$ all four numbers of the Schanuel tuple lie in $\mathbb Q(\zeta,\Omega_2)$, so the inequality says that $\zeta$ and $\Omega_2$ are algebraically independent (if $\Omega_2/\zeta$ were rational the list would have rank one, and that linear relation is itself in the excluded range).
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| $\Omega_2,\ \zeta$ | $\zeta,\ -\Omega_2$ | 8 | 45 | 10,499,528,533,788 | 20,430,591,355,169 |
+
+```
+python3 individual_errors.py "zeta+e^zeta" 8 675            # the row above
+python3 individual_errors.py "Omega2+e^(-Omega2)" 8 675     # same pair in the other order: 8,009,542,815,678 and 15,585,432,782,268
+```
+
+The two commands enclose the same two numbers from the two defining equations ($z e^{e^z}=1$ and $x=e^{e^{-x}}$) and reduce the same lattice with the coordinates in a different order; each is a valid certificate, so the larger heights apply. The roots are proposed by a secant iteration in decimal arithmetic and then verified by a sign change at both ends of the bracket with integer enclosures; both functions are increasing. `crosscheck_decimal.py` includes both rows. Finite exclusion only.
+

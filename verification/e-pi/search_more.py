@@ -17,6 +17,8 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   cos(Omega)  e^(Omega*sqrt2)  e^(Omega^2)      built on the root Omega of x*exp(x) = 1
   e^cos1  e^(pi*cos1)             real exponentials of two real elements of the circular closure
   cos(sqrt2)                      cos(sqrt 2)
+  Omega2  e^(-Omega2)             the real solution of x = exp(exp(-x)), and exp(-x) for it
+  zeta  e^zeta                    the positive solution of z*exp(exp(z)) = 1, and exp(z) for it
   2atan(e^pi)                     2*arctan(e^pi) = pi - 2*arctan(e^-pi)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
@@ -177,7 +179,63 @@ def atan_small(arg, scale):
     return series(x_lo)[0], series(x_hi)[1]
 
 
+def _exp_neg(arg, scale):
+    """Enclosure of scale*exp(-x/scale) for an enclosure arg = (lo, hi) of x >= 0."""
+    e_lo, _ = exp_interval((arg[0], arg[0]), scale)
+    _, e_hi = exp_interval((arg[1], arg[1]), scale)
+    return scale * scale // e_hi, ceil_div(scale * scale, e_lo)
+
+
+def _decimal_root(function, x0, x1, scale):
+    """Secant iteration in decimal arithmetic; returns the scaled root as a proposal.
+    Nothing is certified here: the callers verify a bracket around the proposal."""
+    prec = len(str(scale)) + 30
+    getcontext().prec = prec
+    a, b = Decimal(x0), Decimal(x1)
+    fa, fb = function(a), function(b)
+    tiny = Decimal(10) ** (-(prec - 8))
+    for _ in range(200):
+        if fb == fa:
+            break
+        a, b, fa = b, b - fb * (b - a) / (fb - fa), fb
+        fb = function(b)
+        if abs(b - a) < tiny:
+            break
+    return int(b.scaleb(len(str(scale)) - 1))
+
+
+def omega2_interval(scale):
+    """The real solution of x = exp(exp(-x)).  x - exp(exp(-x)) is increasing; the bracket
+    proposed in decimal arithmetic is verified at both ends with integer enclosures."""
+    centre = _decimal_root(lambda x: x - (-x).exp().exp(), "1.30", "1.31", scale)
+    a, b = centre - 10 ** 6, centre + 10 ** 6
+    lo_a, _ = exp_interval((_exp_neg((a, a), scale)[0],) * 2, scale)      # lower bound of exp(exp(-a))
+    _, hi_b = exp_interval((_exp_neg((b, b), scale)[1],) * 2, scale)      # upper bound of exp(exp(-b))
+    if not (a < lo_a and b > hi_b):
+        raise ArithmeticError("Omega2 bracket not verified")
+    return a, b
+
+
+def zeta_interval(scale):
+    """The positive solution of z*exp(exp(z)) = 1.  The left side is increasing for z > 0."""
+    centre = _decimal_root(lambda z: z * z.exp().exp() - 1, "0.26", "0.27", scale)
+    a, b = centre - 10 ** 6, centre + 10 ** 6
+    _, hi_a = exp_interval((exp_interval((a, a), scale)[1],) * 2, scale)   # upper bound of exp(exp(a))
+    lo_b, _ = exp_interval((exp_interval((b, b), scale)[0],) * 2, scale)   # lower bound of exp(exp(b))
+    if not (a * hi_a < scale * scale < b * lo_b):
+        raise ArithmeticError("zeta bracket not verified")
+    return a, b
+
+
 def constant_interval(name, scale):
+    if name == "Omega2":
+        return omega2_interval(scale)
+    if name == "e^(-Omega2)":
+        return _exp_neg(omega2_interval(scale), scale)
+    if name == "zeta":
+        return zeta_interval(scale)
+    if name == "e^zeta":
+        return exp_interval(zeta_interval(scale), scale)
     if name == "cos(sqrt2)":
         r = isqrt(2 * scale * scale)                  # r <= sqrt(2)*scale < r+1
         return cos_interval((r, r + 1), scale)
