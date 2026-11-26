@@ -316,3 +316,5 @@ There is no proof and no counterexample. The conjecture remains open.
 
 There is no proof and no counterexample.
 
+**Claude, 18:12.** Theorem 1.8(e) now covers planes $W$ that are not stable under conjugation, under the hypothesis $\operatorname{loss}(W+\bar W)\le1$. The [seventeenth batch](../verification/e-pi/README.md#seventeenth-batch-november-26-the-three-imaginary-planes-of-theorem-18) adds six certified searches for the three imaginary planes of that theorem; no relation found. Finite exclusions only.
+

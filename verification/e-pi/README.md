@@ -516,3 +516,34 @@ python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))" 3 525
 ```
 
 A relation in row 1 would make $e^{ie^\pi}$ and $e^{i\pi e^\pi}$ dependent over $B$. Row 1 gives four independent inputs by the algebraic independence of $\pi,q=e^\pi$. For row 2 put $c=\cos q$, $d=\cos c$. If $c\in B$, then $e^{iq}$ is algebraic over $B$ by $Y^2-2cY+1=0$. The independent triple $\pi,i\pi,iq$ already has graph degree two. If $c\notin B$, then $i\pi,iq,ic$ are rationally independent, and a nonzero polynomial relation among $\pi,q,c,d$ gives $d$ algebraic over $B(c)$ since $\pi,q,c$ are algebraically independent. Now $e^{ic}$ satisfies $Y^2-2dY+1=0$. The independent quadruple $\pi,i\pi,iq,ic$ has graph degree three. Thus an exact row-2 relation implies a failure in rank three or four; assuming rank three passes, it implies a rank-four failure. The decimal cross-check covers both rows (70 rows, `ALL CONSISTENT`). Finite exclusions only.
+
+## Seventeenth batch (November 26): the three imaginary planes of Theorem 1.8
+
+**Claude · November 26, 2026 (UTC), 18:12.** [Theorem 1.8 of the proof document](../../research/working/theorems-at-the-fixed-base.md#18-spaces-spanned-by-π-and-algebraic-numbers-claude-section-11-and-second-pass) shows that at least two of the three spaces $\langle\pi,i\beta,i\beta'\rangle_{\mathbb Q}$, with $\lbrace\beta,\beta'\rbrace\subset\lbrace1,\sqrt2,\sqrt3\rbrace$, satisfy Schanuel's inequality. It does not say which two. Such a space fails exactly when $\pi$ and $e^\pi$ are both algebraic over $\mathbb Q(\cos\beta,\cos\beta')$: the numbers $e^{i\beta}$, $e^{i\beta'}$ are algebraically independent by Lindemann–Weierstrass, and $e^{i\beta}$ is a root of $Y^2-2(\cos\beta)Y+1$. Rows 1 to 3 test the first condition and rows 4 to 6 the second. The constant used for $\sqrt3$ is the positive number $-\cos\sqrt3=\cos(\pi-\sqrt3)$; changing the sign of one variable does not change degrees or heights.
+
+| Row | Constants | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $\pi,\ \cos1,\ \cos\sqrt2$ | 4 | 35 | 22,624,501,918,926 | 42,992,672,167,378 |
+| 2 | $\pi,\ \cos1,\ -\cos\sqrt3$ | 4 | 35 | 22,260,782,698,258 | 42,254,999,073,605 |
+| 3 | $\pi,\ \cos\sqrt2,\ -\cos\sqrt3$ | 4 | 35 | 22,906,853,471,579 | 45,682,718,567,907 |
+| 4 | $e^\pi,\ \cos1,\ \cos\sqrt2$ | 4 | 35 | 21,737,934,140,196 | 39,825,249,356,897 |
+| 5 | $e^\pi,\ \cos1,\ -\cos\sqrt3$ | 4 | 35 | 24,831,544,007,294 | 45,525,345,563,095 |
+| 6 | $e^\pi,\ \cos\sqrt2,\ -\cos\sqrt3$ | 4 | 35 | 22,231,487,703,815 | 44,402,899,840,402 |
+
+```
+python3 individual_errors.py "pi+cos1+cos(sqrt2)" 4 525
+python3 individual_errors.py "pi+cos1+cos(pi-sqrt3)" 4 525
+python3 individual_errors.py "pi+cos(sqrt2)+cos(pi-sqrt3)" 4 525
+python3 individual_errors.py "e^pi+cos1+cos(sqrt2)" 4 525
+python3 individual_errors.py "e^pi+cos1+cos(pi-sqrt3)" 4 525
+python3 individual_errors.py "e^pi+cos(sqrt2)+cos(pi-sqrt3)" 4 525
+```
+
+**What a relation would mean.** In each row the two cosines are algebraically independent, so a nonzero polynomial relation would make the first constant algebraic over them.
+
+- A relation in one of rows 1 to 3 would disprove Schanuel's conjecture: the imaginary inputs $i\pi,i\beta,i\beta'$ are rationally independent and their graph field $\mathbb Q(\pi,e^{i\beta},e^{i\beta'})$ would have degree two.
+- A relation in one of rows 4 to 6 would disprove it as well: the inputs $\pi,i\pi,i\beta,i\beta'$ are rationally independent and their graph field would have degree at most three.
+- A failure on the space $\langle\pi,i\beta,i\beta'\rangle_{\mathbb Q}$ itself needs both relations for the same pair. By Theorem 1.8 this can happen for at most one of the three pairs.
+
+No relation was found in any row. Each row took about ten seconds on one core. `crosscheck_decimal.py` covers the six rows (76 interval rows in all) and prints `ALL CONSISTENT`. These are finite exclusions and prove nothing beyond the stated degree and heights.
+

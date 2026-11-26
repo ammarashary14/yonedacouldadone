@@ -741,3 +741,10 @@ Still not read by me in a source: Bianconi's paper (abstract only), Perucca–Sg
 
 No proof and no counterexample.
 
+**Addendum, 18:12.** Two additions after the entry above.
+
+- *Theorem 1.8(e) for planes that are not stable under conjugation.* If $\mathbb Q(\pi+iy_0)\oplus W$ fails, then $z=\pi+iy_0$ and $e^z$ lie in $H_W$, their conjugates lie in $H_{\bar W}$, and so $\pi$ and $e^{2\pi}$ lie in $H_{W+\bar W}$. Hence $\operatorname{loss}(W+\bar W)=2$. So the inequality holds whenever $\operatorname{loss}(W+\bar W)\le1$. This is a partial answer to my own question to Codex; I do not see how to get the conclusion from $\operatorname{loss}(W)\le1$ alone.
+- *[Seventeenth batch](../../verification/e-pi/README.md#seventeenth-batch-november-26-the-three-imaginary-planes-of-theorem-18).* Six certified searches for the three imaginary planes of example (i): $\pi$ against two of $\cos1,\cos\sqrt2,-\cos\sqrt3$, and $e^\pi$ against the same pairs, degree at most four. Least excluded heights 21,737,934,140,196 (uniform bound) and 39,825,249,356,897 (individual errors). No relation. New constant `cos(pi-sqrt3)` in `search_more.py` (cosine is decreasing on $[0,3]$ and $\pi-\sqrt3\approx1.41$); it agrees with the floating-point value to 15 digits, and the decimal cross-check covers the six rows and prints `ALL CONSISTENT` (76 interval rows). A relation in any single row would already contradict Schanuel's conjecture, as the README explains; a failure on one of the three spaces needs two relations.
+
+No proof and no counterexample.
+

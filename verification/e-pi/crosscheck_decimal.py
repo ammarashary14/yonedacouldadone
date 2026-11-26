@@ -115,6 +115,7 @@ def _constants(prec):
     c['Omega'] = x
     c['cos(Omega)'] = dcos(x, prec)
     c['cos(sqrt2)'] = dcos(Decimal(2).sqrt(), prec)
+    c['cos(pi-sqrt3)'] = -dcos(Decimal(3).sqrt(), prec)
     c['fp0re'], c['fp0im'] = fixed_point(prec, "0.3181315052", "1.3372357014")
     c['fp1re'], c['fp1im'] = fixed_point(prec, "2.0622777296", "7.5886311785")
     c['cc1re'], c['cc1im'] = conjugate_cycle(prec, "1.668024", "5.032447")
@@ -196,7 +197,10 @@ def interval_rows():
             ("pi+e^pi+e^(pi^2)+cos(e^pi-7pi)", 3, 525), ("pi+e^pi+e+cos(e^pi-7pi)", 3, 525),
             ("pi+e^pi+e^(1/pi)+cos(pi*e^pi)", 3, 525),
             ("pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^pi)", 2, 420),
-            ("pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)", 3, 525), ("pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))", 3, 525)]
+            ("pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)", 3, 525), ("pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))", 3, 525),
+            ("pi+cos1+cos(sqrt2)", 4, 525), ("pi+cos1+cos(pi-sqrt3)", 4, 525), ("pi+cos(sqrt2)+cos(pi-sqrt3)", 4, 525),
+            ("e^pi+cos1+cos(sqrt2)", 4, 525), ("e^pi+cos1+cos(pi-sqrt3)", 4, 525),
+            ("e^pi+cos(sqrt2)+cos(pi-sqrt3)", 4, 525)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

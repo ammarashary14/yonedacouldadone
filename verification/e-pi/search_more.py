@@ -17,6 +17,7 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   cos(Omega)  e^(Omega*sqrt2)  e^(Omega^2)      built on the root Omega of x*exp(x) = 1
   e^cos1  e^(pi*cos1)             real exponentials of two real elements of the circular closure
   cos(sqrt2)                      cos(sqrt 2)
+  cos(pi-sqrt3)                   equal to -cos(sqrt 3); the argument pi - sqrt 3 lies in (1.40, 1.41)
   Omega2  e^(-Omega2)             the real solution of x = exp(exp(-x)), and exp(-x) for it
   zeta  e^zeta                    the positive solution of z*exp(exp(z)) = 1, and exp(z) for it
   fp0re fp0im fp1re fp1im         real and imaginary parts of the fixed points z = exp(z) with
@@ -474,6 +475,11 @@ def constant_interval(name, scale):
     if name == "cos(sqrt2)":
         r = isqrt(2 * scale * scale)                  # r <= sqrt(2)*scale < r+1
         return cos_interval((r, r + 1), scale)
+    if name == "cos(pi-sqrt3)":
+        # cos(sqrt 3) < 0; the positive number -cos(sqrt 3) is cos(pi - sqrt 3), and cos decreases on [0, 3]
+        p = _base_constant_interval("pi", scale)
+        r = isqrt(3 * scale * scale)                  # r <= sqrt(3)*scale < r+1
+        return cos_interval((p[0] - (r + 1), p[1] - r), scale)
     if name == "2atan(e^pi)":
         p = _base_constant_interval("pi", scale)
         q = exp_interval(p, scale)
