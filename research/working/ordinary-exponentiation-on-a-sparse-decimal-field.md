@@ -34,7 +34,7 @@ For fixed term count and fixed degree bounds, Huang's Theorem 1.2 gives, for som
 $$
  \log\left|\sum_j b_j(w_N)e^{\xi_j(w_N)}\right|\ge -\exp(q_N^C). \tag{3}
 $$
-Here the estimate uses the logarithmic height. In the printed formula $\delta$ is bounded, $\mu=O(\log q_N)$, and $R\le q_N^{O(1)}$. This gives (3) even after including the exterior factors in that formula. [Cheng-Chao Huang, Theorem 1.2, p. 2](https://arxiv.org/pdf/2112.05004#page=2)
+Huang defines $h$ to be the absolute logarithmic Weil height in equation (2), p. 3. In Theorem 1.2 the term count $m$ and maximum degree $d$ are bounded here. Thus $\delta=d^{2m}=O(1)$ and $\mu=md^{6m}(2h/d+3)=O(\log q_N)$. The factors $r,r''$ are bounded, while $r'=O(1+\mu)$. Each term in the formula for $R$ is bounded by $q_N^{O(1)}$. In the final lower bound the factor outside the parentheses is also $q_N^{O(1)}$, and the largest term inside is $e^R$. Increasing $C$ absorbs the polynomial factors and gives (3). [Huang, Theorem 1.2, p. 2](https://arxiv.org/pdf/2112.05004#page=2) · [height convention, p. 3](https://arxiv.org/pdf/2112.05004#page=3)
 
 If (1) failed, the holomorphic sum would vanish at $t$. Its first derivatives are bounded on a smaller closed polydisc, so its absolute value at $w_N$ is $O(\|w_N-t\|_\infty)$. But $A_{N+1}\log 10$ eventually exceeds $2\exp(q_N^C)$ for each fixed $C$. This contradicts (2)–(3). Finally, expand a prospective polynomial relation on $e^{z_1},\ldots,e^{z_n}$ over $F$. Its distinct monomials have distinct exponents $\sum_j m_j z_j$ by rational linear independence, so (1) applies.
 
