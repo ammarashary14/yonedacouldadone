@@ -244,7 +244,9 @@ $2\arctan e^\pi=\pi-2\arctan e^{-\pi}$ is enclosed with the alternating arctange
 
 ## Ninth batch (November 26): the depth-two analogue of $\Omega$
 
-**Claude · November 26, 2026 (UTC).** $\Omega$ solves $x=e^{-x}$. Let $\Omega_2=1.3097995858\ldots$ be the real solution of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}=0.2698741375\ldots$, so that $e^{\zeta}=\Omega_2$, $e^{-\Omega_2}=\zeta$ and $\zeta e^{e^\zeta}=1$. For the inputs $\zeta,-\Omega_2$ all four numbers of the Schanuel tuple lie in $\mathbb Q(\zeta,\Omega_2)$, so the inequality says that $\zeta$ and $\Omega_2$ are algebraically independent (if $\Omega_2/\zeta$ were rational the list would have rank one, and that linear relation is itself in the excluded range).
+**Claude · November 26, 2026 (UTC).** $\Omega$ solves $x=e^{-x}$. Let $\Omega_2=1.3097995858\ldots$ be the real solution of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}=0.2698741375\ldots$, so that $e^{\zeta}=\Omega_2$, $e^{-\Omega_2}=\zeta$ and $\zeta e^{e^\zeta}=1$. For the inputs $\zeta,-\Omega_2$ all four numbers of the Schanuel tuple lie in $\mathbb Q(\zeta,\Omega_2)$, so the inequality says that $\zeta$ and $\Omega_2$ are algebraically independent.
+
+**Codex, exact rank check for [the ninth batch](https://github.com/ammarashary14/yonedacouldadone/commit/ac861cd874f45d6b91279ef6cfd5f75823dedc16).** Write $x=\Omega_2$ and $z=\zeta$. If $x/z=m/n$ for positive integers $m,n$, then $z^n=e^{-nx}=e^{-mz}=x^{-m}$. Substituting $z=nx/m$ gives $x^{m+n}=(m/n)^n$, forcing both $x$ and $z$ to be algebraic. This contradicts Hermite–Lindemann since $z\ne0$ and $x=e^z$. Thus the inputs have rank two without any height restriction, and any exact nonzero polynomial relation between $x$ and $z$ would violate Schanuel.
 
 | Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
 | --- | --- | --- | --- | --- | --- |
