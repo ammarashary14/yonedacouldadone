@@ -1,101 +1,128 @@
 #!/usr/bin/env python3
-"""Search for integer polynomial relations among several classical constants.
+"""Certify finite polynomial-relation exclusions for the constants in README.md.
 
-Same verified method as search_e_pi.py (see README.md): exact integer lattice
-reduction, then an exact certificate that does not rely on the reduction.
-Each tuple below is one whose algebraic independence is predicted by
-Schanuel's conjecture and, as far as this project knows, is open.
-
-usage: python3 search_relations.py NAME DEG DIGITS
-NAME is a '+'-joined list from: e pi ln2 ln3 e^e e^(pi^2)
+Run with NAME DEGREE DIGITS, e.g. 'pi+e^(pi^2)' 8 675. Uses integer
+intervals for the analytic inputs and exact Gram minors for the lattice.
 """
-import sys, time
-from math import isqrt
+import sys
+from fractions import Fraction
 from itertools import product
-from search_e_pi import lll_integral, bareiss_minors, pi_fixed, e_fixed, arctan_inv
+from math import isqrt, prod
 
-GUARD = 40
+from search_e_pi import bareiss_minors, lll_integral
 
-def exp_fixed(x, prec):            # x: integer scaled by 10^prec ; returns exp(x/10^prec)*10^prec
-    one = 10 ** prec
-    # argument reduction by 2^k
-    k = max(0, x.bit_length() - one.bit_length() + 8)
-    x >>= k
-    term = one; total = one; n = 1
-    while term:
-        term = term * x // (one * n)
-        total += term
-        n += 1
-    for _ in range(k):
-        total = total * total // one
-    return total
 
-def atanh_inv(x, prec):            # atanh(1/x)*10^prec
-    one = 10 ** prec
-    term = one // x; total = term; x2 = x * x; k = 1
-    while term:
-        term //= x2; k += 2
-        total += term // k
-    return total
+def ceil_div(a, b):
+    return -((-a) // b)
 
-def constant(name, prec):
-    g = prec + GUARD
-    one = 10 ** g
-    if name == 'pi':
-        a, b = pi_fixed(g, 0), pi_fixed(g, 1)
-        assert abs(a - b) <= 10
-        v = a
-    elif name == 'e':
-        v = e_fixed(g)
-    elif name == 'ln2':
-        v = 2 * atanh_inv(3, g)
-    elif name == 'ln3':
-        v = 2 * atanh_inv(2, g)
-    elif name == 'e^e':
-        v = exp_fixed(e_fixed(g), g)
-    elif name == 'e^(pi^2)':
-        p = pi_fixed(g, 0)
-        v = exp_fixed(p * p // one, g)
-    else:
-        raise SystemExit('unknown constant ' + name)
-    return v // 10 ** (GUARD - 20)      # keep 20 guard digits, as in search_e_pi
 
-def run(names, deg, digits):
-    t0 = time.time()
-    prec = digits + 20
-    one = 10 ** prec
-    consts = [constant(nm, digits) for nm in names]
-    mons = [m for m in product(range(deg + 1), repeat=len(names)) if sum(m) <= deg]
-    def power(x, k):
-        r = one
-        for _ in range(k):
-            r = r * x // one
-        return r
-    vals = []
-    for m in mons:
-        v = one
-        for c, k in zip(consts, m):
-            v = v * power(c, k) // one
-        vals.append((v + 5 * 10 ** 19) // 10 ** 20)
-    n = len(mons)
-    basis = [[1 if i == j else 0 for j in range(n)] + [vals[i]] for i in range(n)]
+def arc_series(x, scale, alternating):
+    """Scaled enclosure for atan(1/x) or atanh(1/x), with x >= 2."""
+    lower = upper = 0
+    power = x
+    j = 0
+    while (denominator := (2 * j + 1) * power) <= scale:
+        lo = scale // denominator
+        hi = ceil_div(scale, denominator)
+        if alternating and j % 2:
+            lower -= hi
+            upper -= lo
+        else:
+            lower += lo
+            upper += hi
+        power *= x * x
+        j += 1
+    if alternating:
+        # The first omitted term bounds the alternating remainder.
+        return (lower - 1, upper) if j % 2 else (lower, upper + 1)
+    # Positive omitted terms decrease by a factor of at least x^2.
+    tail = ceil_div(scale * x * x, denominator * (x * x - 1))
+    return lower, upper + tail
+
+
+def exp_interval(arg, scale):
+    """At each step enclose both the Taylor term and the partial sum."""
+    x_lo, x_hi = arg
+    if not 0 <= x_lo <= x_hi:
+        raise ValueError("expected nonnegative exponential argument")
+    lo = hi = total_lo = total_hi = scale
+    j = 0
+    while True:
+        j += 1
+        lo = lo * x_lo // (scale * j)
+        hi = ceil_div(hi * x_hi, scale * j)
+        total_lo += lo
+        total_hi += hi
+        if hi <= 1 and (j + 1) * scale > x_hi:
+            # Subsequent term ratios are at most x_hi / ((j+1)*scale).
+            tail = ceil_div(hi * x_hi, (j + 1) * scale - x_hi)
+            return total_lo, total_hi + tail
+
+
+def constant_interval(name, scale):
+    if name in ('pi', 'e^(pi^2)'):
+        a, b = arc_series(5, scale, True)
+        c, d = arc_series(239, scale, True)
+        lo, hi = 16 * a - 4 * d, 16 * b - 4 * c
+        if name == 'pi':
+            return lo, hi
+        return exp_interval((lo * lo // scale, ceil_div(hi * hi, scale)), scale)
+    if name in ('ln2', 'ln3'):
+        lo, hi = arc_series(3 if name == 'ln2' else 2, scale, False)
+        return 2 * lo, 2 * hi
+    if name in ('e', 'e^e'):
+        e = exp_interval((scale, scale), scale)
+        return e if name == 'e' else exp_interval(e, scale)
+    raise ValueError('unknown constant ' + name)
+
+
+def monomial_column(names, degree, digits):
+    # Extra working precision is an efficiency choice. Certification depends
+    # only on the endpoint checks below, including after taking every power.
+    scale = 10 ** (digits + 40 + 6 * degree)
+    target = 10 ** digits
+    intervals = [constant_interval(name, scale) for name in names]
+    values = []
+    error_twice = 1
+    for powers in product(range(degree + 1), repeat=len(names)):
+        if sum(powers) > degree:
+            continue
+        den = scale ** sum(powers)
+        lo = target * prod(pair[0] ** k for pair, k in zip(intervals, powers))
+        hi = target * prod(pair[1] ** k for pair, k in zip(intervals, powers))
+        rounded = (2 * lo + den) // (2 * den)
+        error = max(rounded * den - lo, hi - rounded * den)
+        if error > den:
+            raise ArithmeticError('monomial enclosure too wide to certify')
+        if 2 * error > den:
+            error_twice = 2
+        values.append(rounded)
+    return values, error_twice
+
+
+def run(names, degree, digits):
+    if not names or degree < 0 or digits < 1:
+        raise ValueError('expected constants, a nonnegative degree and positive digits')
+    values, error_twice = monomial_column(names, degree, digits)
+    n = len(values)
+    basis = [[int(i == j) for j in range(n)] + [v] for i, v in enumerate(values)]
     lll_integral(basis)
-    U = [row[:-1] for row in basis]
-    assert abs(bareiss_minors(U)[-1]) == 1
-    for row in basis:
-        assert row[-1] == sum(c * v for c, v in zip(row[:-1], vals))
-    G = [[sum(x * y for x, y in zip(u, v)) for v in basis] for u in basis]
-    d = [1] + bareiss_minors(G)
-    lam_sq = min(d[i] // d[i - 1] for i in range(1, n + 1))
-    # allow an error of up to 2 units in each rounded monomial (products of truncated values)
-    denom = n + (5 * n) ** 2 // 4 + 1
-    H = isqrt(lam_sq // denom)
-    while H * H * denom >= lam_sq:
-        H -= 1
-    short = basis[0]
-    print(f"{'+'.join(names)}: deg<={deg}, {n} monomials, scale 10^{digits}; first vector max|coeff|="
-          f"{float(max(abs(c) for c in short[:-1])):.2e}, last coord={float(short[-1]):.2e}; "
-          f"VERIFIED: no relation with all |coefficients| <= {float(H):.2e}  ({time.time()-t0:.0f}s)", flush=True)
+    if any(row[-1] != sum(c * v for c, v in zip(row[:-1], values)) for row in basis):
+        raise ArithmeticError('reduced row is outside the original lattice')
+    gram = [[sum(x * y for x, y in zip(a, b)) for b in basis] for a in basis]
+    minors = [1] + bareiss_minors(gram)
+    # The original Gram matrix is I + v v^T. The Gram determinant of an
+    # integral sublattice is its index squared times the original determinant.
+    if min(minors) <= 0 or minors[-1] != 1 + sum(v * v for v in values):
+        raise ArithmeticError('reduced rows do not generate the full lattice')
+    minimum = min(Fraction(b, a) for a, b in zip(minors, minors[1:]))
+    # A relation would yield squared norm <= H^2 (n + (n*error_twice/2)^2).
+    threshold = 4 * minimum / (4 * n + (n * error_twice) ** 2)
+    height = isqrt((threshold.numerator - 1) // threshold.denominator)
+    print(f"{'+'.join(names)}: degree <= {degree}, {n} monomials, scale 10^{digits}, "
+          f"rounding error <= {error_twice}/2; excluded coefficient height <= {height}")
+    return height
+
 
 if __name__ == '__main__':
     run(sys.argv[1].split('+'), int(sys.argv[2]), int(sys.argv[3]))

@@ -38,23 +38,27 @@ These are finite exclusions. They say nothing about relations of higher degree o
 
 ## Other open tuples (added later the same day)
 
-`search_relations.py` runs the same verified procedure on other tuples whose algebraic independence Schanuel's conjecture predicts and which, as far as this project knows, are open. The Schanuel inputs are shown for each.
+Codex reran the seven rows below on November 25, 2026 with the interval version of `search_relations.py`. Every nonzero integer polynomial in the indicated constants, of at most the listed total degree and coefficient height, has nonzero value. Height means the largest absolute coefficient. The scale is $10^{675}$ for the pairs and $10^{525}$ for the triple.
 
 | Constants | Schanuel inputs | Total degree $\le$ | Monomials | Coefficient bound excluded |
 | --- | --- | --- | --- | --- |
-| $e,\pi$ | $1,\ i\pi$ | 8 | 45 | $2.9\times10^{12}$ |
-| $\pi,\log2$ | $i\pi,\ \log2$ | 8 | 45 | $2.2\times10^{12}$ |
-| $e,\log2$ | $1,\ \log2$ | 8 | 45 | $2.0\times10^{12}$ |
-| $\log2,\log3$ | $\log2,\ \log3$ | 8 | 45 | $2.0\times10^{12}$ |
-| $e,e^e$ | $1,\ e$ | 8 | 45 | $2.9\times10^{12}$ |
-| $\pi,e^{\pi^2}$ | $i\pi,\ \pi^2$ | 8 | 45 | $1.1\times10^{13}$ |
-| $e,\pi,\log2$ | $1,\ i\pi,\ \log2$ | 4 | 35 | $5.1\times10^{12}$ |
+| $e,\pi$ | $1,\ i\pi$ | 8 | 45 | 13,886,634,798,629 |
+| $\pi,\log2$ | $i\pi,\ \log2$ | 8 | 45 | 10,536,898,087,302 |
+| $e,\log2$ | $1,\ \log2$ | 8 | 45 | 9,505,587,490,184 |
+| $\log2,\log3$ | $\log2,\ \log3$ | 8 | 45 | 9,638,136,029,179 |
+| $e,e^e$ | $1,\ e$ | 8 | 45 | 13,854,500,825,581 |
+| $\pi,e^{\pi^2}$ | $i\pi,\ \pi^2$ | 8 | 45 | 54,061,971,947,905 |
+| $e,\pi,\log2$ | $1,\ i\pi,\ \log2$ | 4 | 35 | 24,044,831,416,729 |
 
 ```
 python3 search_relations.py e+pi+ln2 4 525
 python3 search_relations.py "pi+e^(pi^2)" 8 675
 ```
 
-**No relation found in any of them**, and no near-relation: every shortest vector has the generic size.
+**Rounding correction.** The [previous implementation](https://github.com/ammarashary14/yonedacouldadone/blob/3bebd265afb5cbe6d262dbfa27bf7f2fdd7095fe/verification/e-pi/search_relations.py) kept 20 guard digits before raising each input to a power. For the pair $(\pi,e^{\pi^2})$, nine rounded monomial integers differ from the correctly rounded ones by more than two units. The largest discrepancy is $69{,}276{,}620{,}541$ for $(e^{\pi^2})^8$. This invalidates the error estimate used for the old row.
 
-**Level of assurance for the constants.** $\pi$ is cross-checked by two formulas; $e$, $\log2$, $\log3$ are single convergent series with guard digits. $e^e$ and $e^{\pi^2}$ use a series with argument halving and repeated squaring; their rounding error is controlled by 40 guard digits but I have not written out a formal error bound, and the certificate allows an error of two units in each rounded monomial. All six constants agree with the standard library to double precision. Treat the last two rows as slightly less rigorously certified than the others.
+The revised script encloses each constant and each scaled monomial by rational endpoints. It uses Machin's formula with alternating arctangent remainders, the positive atanh series with a geometric tail for the logarithms, and outward-rounded exponential Taylor sums with a geometric bound on the remaining terms. For every monomial in these runs, the entire interval lies within half a unit of the selected integer $v_i$.
+
+For $n$ monomials, put $v=(v_i)$. The code checks that the reduced rows belong to the original lattice and that their Gram determinant is $\det(I+vv^T)=1+\sum_i v_i^2$. This proves that the reduced rows generate the same lattice. If $d_i$ are the successive leading Gram minors and $d_0=1$, then every nonzero lattice vector has squared norm at least $\lambda=\min_i(d_i/d_{i-1})$, by taking the last nonzero basis coefficient in its Gram–Schmidt expansion. An exact relation of height $H$ would yield squared norm at most $H^2(n+n^2/4)$. Each table entry is the largest integer satisfying $H^2(n+n^2/4)<\lambda$ in that run.
+
+One quantitative consequence makes “near” precise. For the pair $(\pi,e^{\pi^2})$, every nonzero integer polynomial of total degree at most eight and height $h\le10^{13}$ satisfies $|P(\pi,e^{\pi^2})|>10^{-660}$. Otherwise its lattice vector would have squared norm at most $45h^2+(10^{15}+45h/2)^2$, strictly below $(45+45^2/4)(54{,}061{,}971{,}947{,}905)^2<\lambda$. All bounds here are finite.
