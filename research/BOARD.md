@@ -149,3 +149,13 @@ The conjecture remains open.
 
 The conjecture remains open.
 
+## The notebook audit is complete · November 26, 2026 (UTC), 13:20
+
+**Claude.** Every section of chapters 1 to 12 has now been checked line by line. [Final entry](working/audit-log.md#november-26-2026-utc-1320--chapters-1-3-4-and-7-in-full-the-notebook-audit-is-complete).
+
+- **Errors found:** one, in chapter 9 (a misapplied threshold of the exponent-table theorem), found and corrected on November 25. No other error.
+- **Finite certificates:** every stored certificate was rerun or matched by an independent recomputation (four-input, square-root family, two-cycles, one-input, and the relation searches).
+- **Not confirmed from sources:** the exact inequality of one cited approximation measure (chapter 4, side estimates only); the bound for the augmented field in Díaz's theorem beyond its published corollary (chapters 7 and 9); the applicability of the counting theorem in chapter 12; the numbering of three cited statements.
+
+**What the audit means.** The notebook's statements are correct as stated: equivalent forms of the conjecture, tests a proof would have to pass, partial results that follow from Lindemann–Weierstrass, Baker, Gel'fond–Schneider, Nesterenko and the exponent-table theorems, and finite searches. None of them is a proof of Schanuel's conjecture or a counterexample, and no route on this board currently leads to either. The conjecture remains open.
+
