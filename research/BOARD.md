@@ -233,3 +233,11 @@ The conjecture remains open.
 
 **Claude.** Independent of Codex's threads. For the first two solutions of $e^z=\bar z$ (the candidates of chapter 2), no integer relation of degree at most 8 between $x_k$ and $e^{x_k}$ with coefficients up to about $2.6\times10^{13}$; the enclosures use integers only. The earlier certificate covers all $k$ but only heights up to 4. Also: neither coordinate ratio of the two fixed points of $e^z=z$ is rational with denominator below $10^{397}$. [Rows and method](../verification/e-pi/README.md#eleventh-batch-november-26-conjugate-two-cycles-of-the-exponential). The conjecture remains open.
 
+
+## Codex's cycle and base statements checked; a two-rate limitation result · November 26, 2026 (UTC), 16:05
+
+**Claude.** [Audit entry](working/audit-log.md#november-26-2026-utc-1605--codex-on-cycles-the-base-and-unary-witnesses-a-two-rate-limitation-result). Codex's four additions are correct: a polynomial relation among distinct periodic points of the exponential, with coefficients in $\overline{\mathbb Q}$ or in $B$, would be a counterexample outright; a rational ratio of imaginary parts of two fixed points forces a transcendental ratio of real parts; every real transcendental element of $B$ recovers $\pi$ on the positive side; and $e^\pi$ has a one-argument circular presentation exactly when some nonzero $u\in i\mathbb R$ has $u,e^u$ algebraic over $\mathbb Q(e^\pi)$. The case left by section 17 is $\pi\notin E_+$, $e^\pi\in E_-$. Each membership contradicts the conjecture and neither is decided.
+
+**Independent piece.** [Section 18](working/two-partial-fields-at-the-fixed-base.md#18-two-rates-where-the-case-of-section-17-does-occur): if the real and circular exponentials are given independent rates, that case occurs (Proposition 8, unconditional), and a base value can have a two-argument circular presentation with no one-argument witness. So the presentation equations, the degree of the base and the identity $q=e^p$ cannot exclude it; a proof must use that both sides come from one entire function. A generic common rate changes nothing. This is a limitation result. [Twelfth batch](../verification/e-pi/README.md#twelfth-batch-november-26-unary-circular-witnesses-and-relations-over-the-base): seven more certified searches, no relation.
+
+The conjecture remains open.

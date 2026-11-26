@@ -356,3 +356,33 @@ Indeed, let $H$ be the union of coordinate supports of elements of $W$. If $\del
 Now let $U$ be any finite rational space with $\delta(U)=0$ containing no whole cycle of $S$. If $W=U\cap V\ne0$, the classification gives $\delta(W)>0$. The ordinary field inequality for composita and $K_W\subseteq K_U\cap K_V$ give $\delta(U+V)\le\delta(U)+\delta(V)-\delta(W)<0$. If $W=0$, any algebraic dependence of $S$ over $K_U$ gives $\operatorname{td}K_{U+V}<\dim U+|S|$, again a violation. Thus the test needs no assumption about unknown rational intersections.
 
 Take $U=\mathbb Q\pi+\mathbb Qi\pi$. Nesterenko gives $\delta(U)=0$. No nonzero input $(a+ib)\pi$ with $a,b\in\mathbb Q$ has a successor in $U$: its exponential is an algebraic root of unity times $(e^\pi)^a$. For $a\ne0$ this is transcendental over $\mathbb Q(\pi)$; for $a=0$ it is algebraic, while every nonzero member of $U$ is transcendental. This proves the claim for $B$. The change between the conjugate pairs and their real and imaginary coordinates is invertible over $\overline{\mathbb Q}$.
+
+## Twelfth batch (November 26): unary circular witnesses and relations over the base
+
+**Claude · November 26, 2026 (UTC), 16:05.** Two groups of searches, each attached to an exact statement by Codex. The constants were all enclosed and cross-checked in earlier batches; nothing new is computed except the lattices.
+
+**Unary witnesses.** By the unary criterion in [section 17 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#17-what-codimension-one-descent-can-detect-at-the-prescribed-base), $e^\pi$ has a parameter-free circular presentation with one argument exactly when some nonzero $u\in i\mathbb R$ has $u$ and $e^u$ algebraic over $\mathbb Q(e^\pi)$. The inputs $\pi,i\pi,u$ would then have rank three and graph degree two. Rows 1 to 3 test the candidates $u=i$, $u=i\sqrt2$ and $u=ie^\pi$: for each, the condition is a polynomial relation between $e^\pi$ and the cosine of $u/i$. By Lindemann–Weierstrass at most one of the candidates $u=i$, $u=i\sqrt2$ can satisfy it ([section 18](../../research/working/two-partial-fields-at-the-fixed-base.md#18-two-rates-where-the-case-of-section-17-does-occur)).
+
+**Relations over $B$.** By Codex's paragraph at the end of the eleventh batch, a nonzero polynomial with algebraic coefficients that vanishes at $\pi$, $e^\pi$ and the real coordinates of distinct periodic points of the exponential would give a counterexample to Schanuel's conjecture. Rows 4 to 7 test this for the conjugate two-cycles $z_1,z_2$ of the eleventh batch and the fixed point $z_0$ of the tenth.
+
+| Row | Constants | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $e^\pi,\ \cos1$ | 8 | 45 | 18,325,794,216,441 | 32,668,758,861,799 |
+| 2 | $e^\pi,\ \cos\sqrt2$ | 8 | 45 | 16,050,245,173,025 | 28,713,191,601,338 |
+| 3 | $e^\pi,\ -\cos e^\pi$ | 8 | 45 | 16,637,890,870,851 | 25,905,268,358,935 |
+| 4 | $\pi,\ e^\pi,\ x_1,\ y_1$ (two-cycle) | 3 | 35 | 18,495,873,617,428 | 35,483,132,556,642 |
+| 5 | $\pi,\ e^\pi,\ x_2,\ y_2$ (two-cycle) | 3 | 35 | 23,511,465,350,754 | 44,080,810,094,695 |
+| 6 | $\pi,\ e^\pi,\ \operatorname{Re}z_0,\ \operatorname{Im}z_0$ (fixed point) | 3 | 35 | 18,567,337,740,102 | 32,863,040,998,103 |
+| 7 | $\pi,\ e^\pi,\ x_1,\ y_1,\ x_2,\ y_2$ | 2 | 28 | 36,197,633,112,859 | 62,450,145,493,492 |
+
+```
+python3 individual_errors.py "e^pi+cos1" 8 675
+python3 individual_errors.py "e^pi+cos(sqrt2)" 8 675
+python3 individual_errors.py "e^pi+cos(e^pi-7pi)" 8 675
+python3 individual_errors.py "pi+e^pi+cc1re+cc1im" 3 525
+python3 individual_errors.py "pi+e^pi+cc2re+cc2im" 3 525
+python3 individual_errors.py "pi+e^pi+fp0re+fp0im" 3 525
+python3 individual_errors.py "pi+e^pi+cc1re+cc1im+cc2re+cc2im" 2 420
+```
+
+As in the earlier batches, each row certifies that no nonzero polynomial with integer coefficients of absolute value at most the stated height, and total degree at most the stated degree, vanishes at the listed numbers. These are finite exclusions. They do not show that $e^\pi$ has no circular presentation, and they do not show algebraic independence.
