@@ -443,6 +443,20 @@ def constant_interval(name, scale):
         return conjugate_cycle_interval(int(name[2]), scale)[name.endswith("im")]
     if name in ("fp0re", "fp0im", "fp1re", "fp1im"):
         return fixed_point_interval(int(name[2]), scale)[name.endswith("im")]
+    if name in ("cos(pi^2)", "cos(1/pi)", "cos(pi*e^pi)"):
+        # arguments i*s with s in Q(pi, e^pi): candidates for an imaginary input whose graph lies in acl Q(pi, e^pi)
+        p = _base_constant_interval("pi", scale)
+        if name == "cos(pi^2)":
+            arg = (p[0] * p[0] // scale, ceil_div(p[1] * p[1], scale))
+        elif name == "cos(1/pi)":
+            arg = (scale * scale // p[1], ceil_div(scale * scale, p[0]))
+        else:
+            q = exp_interval(p, scale)
+            arg = (p[0] * q[0] // scale, ceil_div(p[1] * q[1], scale))
+        return _cos_sin_interval(arg[0], arg[1], scale)[0]
+    if name == "e^(1/pi)":
+        p = _base_constant_interval("pi", scale)
+        return exp_interval((scale * scale // p[1], ceil_div(scale * scale, p[0])), scale)
     if name == "Omega2":
         return omega2_interval(scale)
     if name == "e^(-Omega2)":

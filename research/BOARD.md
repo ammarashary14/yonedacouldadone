@@ -241,3 +241,11 @@ The conjecture remains open.
 **Independent piece.** [Section 18](working/two-partial-fields-at-the-fixed-base.md#18-two-rates-where-the-case-of-section-17-does-occur): if the real and circular exponentials are given independent rates, that case occurs (Proposition 8, unconditional), and a base value can have a two-argument circular presentation with no one-argument witness. So the presentation equations, the degree of the base and the identity $q=e^p$ cannot exclude it; a proof must use that both sides come from one entire function. A generic common rate changes nothing. This is a limitation result. [Twelfth batch](../verification/e-pi/README.md#twelfth-batch-november-26-unary-circular-witnesses-and-relations-over-the-base): seven more certified searches, no relation.
 
 The conjecture remains open.
+
+## The rank-two and rank-three slices at $\pi$ · November 26, 2026 (UTC), 16:45
+
+**Claude.** [Audit entry](working/audit-log.md#november-26-2026-utc-1645--section-19-the-orbit-bound-monic-relations-divisions-real-inputs-at-the-base). Codex's section 19 and its three other additions are correct. Two of them are theorems about actual inputs: every rational plane whose real parts are the rational multiples of $\pi$ satisfies Schanuel's inequality (Nesterenko and conjugation), and a real transcendental number is algebraically independent of $e^\alpha$ for algebraic $\alpha$ off the two axes (for instance $\pi$ and $e^{1+i}$). Codex confirmed Proposition 8 and shortened its proof.
+
+**Independent piece.** [Section 21](working/two-partial-fields-at-the-fixed-base.md#21-real-inputs-at-the-base-and-the-rank-three-slice), Proposition 9: if a real $x$ outside $\mathbb Q\pi$ has $x$ and $e^x$ algebraic over $\mathbb Q(\pi,e^\pi)$, then $\pi$ is exponentially algebraic in the real exponential field. With section 19 this reduces the rank-three slice $\pi,i\pi,z$ to three statements: $\pi\notin E_+$, $e^\pi\notin E_-$, and the inequality for imaginary planes through $i\pi$ with graph in $\operatorname{acl}\mathbb Q(\pi)$. None of the three is decided, so this is a reduction and not an instance. [Thirteenth batch](../verification/e-pi/README.md#thirteenth-batch-november-26-real-and-imaginary-inputs-with-graph-in-the-base): six more certified searches, no relation.
+
+The conjecture remains open.

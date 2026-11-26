@@ -96,6 +96,10 @@ def _constants(prec):
     c['cos(ln3)'] = dcos(c['ln3'], prec)
     c['-cos(ln6)'] = -dcos(c['ln6'], prec)
     c['cos1'] = dcos(Decimal(1), prec)
+    c['cos(pi^2)'] = dcos(pi * pi, prec)
+    c['e^(1/pi)'] = (1 / pi).exp()
+    c['cos(1/pi)'] = dcos(1 / pi, prec)
+    c['cos(pi*e^pi)'] = dcos(pi * c['e^pi'], prec)
     getcontext().prec = prec + 30
     c['log1p(e^pi)'] = (1 + c['e^pi']).ln()
     c['ln(pi)'] = pi.ln()
@@ -180,7 +184,13 @@ def interval_rows():
             ("Omega2+e^(-Omega2)", 8, 675), ("zeta+e^zeta", 8, 675),
             ("fp0re+fp0im", 8, 675), ("fp1re+fp1im", 8, 675), ("fp0re+fp0im+fp1re+fp1im", 3, 525),
             ("cc1re+cc1im", 8, 675), ("cc2re+cc2im", 8, 675), ("cc1re+cc1im+cc2re+cc2im", 3, 525),
-            ("cc1re+cc1mod", 8, 675), ("cc2re+cc2mod", 8, 675)]
+            ("cc1re+cc1mod", 8, 675), ("cc2re+cc2mod", 8, 675),
+            ("e^pi+cos1", 8, 675), ("e^pi+cos(sqrt2)", 8, 675), ("e^pi+cos(e^pi-7pi)", 8, 675),
+            ("pi+e^pi+cc1re+cc1im", 3, 525), ("pi+e^pi+cc2re+cc2im", 3, 525), ("pi+e^pi+fp0re+fp0im", 3, 525),
+            ("pi+e^pi+cc1re+cc1im+cc2re+cc2im", 2, 420),
+            ("pi+e^pi+cos(pi^2)", 4, 525), ("pi+e^pi+cos(1/pi)", 4, 525), ("pi+e^pi+cos(pi*e^pi)", 4, 525),
+            ("pi+e^pi+2atan(e^pi)", 5, 840),
+            ("pi+e^pi+e^(pi^2)", 4, 525), ("pi+e^pi+e^(1/pi)", 4, 525)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

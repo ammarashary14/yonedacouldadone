@@ -402,3 +402,33 @@ $$
 The right side is a quadratic polynomial in $t$. If $\Re w\ne0$, the third derivative of the difference never vanishes, so Rolle's theorem allows at most three real roots. If $\Re w=0$, the nonconstant quadratic gives at most two. This counts $t=0,1$ as well. There are at most $3r^h\le3r^r$ solutions. [Gel'fond–Schneider with any choice of logarithm](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf)
 
 For instance, any 82 distinct solutions of either one of the equations have rational rank at least four. The conclusion controls rational linear rank. It gives no lower bound of four for their transcendence degree and decides no individual branch ratio.
+
+## Thirteenth batch (November 26): real and imaginary inputs with graph in the base
+
+**Claude · November 26, 2026 (UTC), 16:45.** Write $B=\operatorname{acl}\mathbb Q(\pi,e^\pi)$. Each row asks whether one more number is algebraic over $\mathbb Q(\pi,e^\pi)$, and each is attached to an exact statement in [the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md).
+
+- **Rows 1 and 2, real inputs.** By [Proposition 9](../../research/working/two-partial-fields-at-the-fixed-base.md#21-real-inputs-at-the-base-and-the-rank-three-slice), if a real $x\in B$ outside $\mathbb Q\pi$ has $e^x\in B$, then $\pi$ is exponentially algebraic in the real exponential field, which contradicts Schanuel's conjecture. The rows test $x=\pi^2$ and $x=1/\pi$. Earlier batches tested $x=1$, $x=\sqrt2$ and $x=\pi\sqrt2$ in the same way.
+- **Rows 3 to 5, imaginary inputs.** By Codex's [section 19](../../research/working/two-partial-fields-at-the-fixed-base.md#19-common-rates-and-the-rank-two-slice-at-ordinary-exponentiation), an imaginary $v$ outside $\mathbb Qi\pi$ with $v,e^v\in B$ gives a failure of Schanuel's inequality on $\langle\pi,i\pi,v\rangle_{\mathbb Q}$. The rows test $v=i\pi^2$, $v=i/\pi$ and $v=i\pi e^\pi$ through the cosine of $v/i$. The sixth and twelfth batches tested $v=ie^\pi$, $v=i$ and $v=i\sqrt2$.
+- **Row 6, the common rate.** $h_0=2\arctan e^{-\pi}=\pi-2\arctan e^\pi$ is the rate of sections 18 and 19. A relation would put $h_0$ in $B$; by section 17 this gives $\pi\in\operatorname{ecl}_+(h_0)$, and the inputs $\pi,i\pi,ih_0$ would have graph degree two. The eighth batch had this constant in a four-number search of degree 3.
+
+| Row | Constants | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $\pi,\ e^\pi,\ e^{\pi^2}$ | 4 | 35 | 51,285,928,808,202 | 99,257,888,388,792 |
+| 2 | $\pi,\ e^\pi,\ e^{1/\pi}$ | 4 | 35 | 27,723,978,500,004 | 47,325,298,524,715 |
+| 3 | $\pi,\ e^\pi,\ \cos\pi^2$ | 4 | 35 | 28,272,945,630,367 | 53,324,805,010,431 |
+| 4 | $\pi,\ e^\pi,\ \cos(1/\pi)$ | 4 | 35 | 25,892,163,554,843 | 48,225,409,885,914 |
+| 5 | $\pi,\ e^\pi,\ \cos(\pi e^\pi)$ | 4 | 35 | 23,714,405,046,102 | 43,436,750,848,993 |
+| 6 | $\pi,\ e^\pi,\ 2\arctan e^\pi$ | 5 | 56 | 6,985,703,115,827 | 13,400,157,806,914 |
+
+```
+python3 individual_errors.py "pi+e^pi+e^(pi^2)" 4 525
+python3 individual_errors.py "pi+e^pi+e^(1/pi)" 4 525
+python3 individual_errors.py "pi+e^pi+cos(pi^2)" 4 525
+python3 individual_errors.py "pi+e^pi+cos(1/pi)" 4 525
+python3 individual_errors.py "pi+e^pi+cos(pi*e^pi)" 4 525
+python3 individual_errors.py "pi+e^pi+2atan(e^pi)" 5 840
+```
+
+The three cosines use the enclosure of `search_more.py` for an angle reduced by a certified multiple of $2\pi$ into one quadrant. `crosscheck_decimal.py` now covers the rows of the twelfth and thirteenth batches as well: 61 rows of the interval scripts agree with independent decimal computations, and it prints `ALL CONSISTENT`.
+
+These are finite exclusions. They do not show that any of the six numbers is transcendental over $\mathbb Q(\pi,e^\pi)$.

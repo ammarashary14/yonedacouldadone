@@ -500,3 +500,54 @@ In particular, fix the number of variables, the degrees of a square polynomial s
 Every such block has constant $r$. Otherwise its connected smooth manifold has a point where the differential of $r$ is nonzero. It is locally open in a smooth semialgebraic manifold of the same dimension. Inside that neighborhood a semialgebraic local section gives a tuple $a(r)$ over an open interval. The finite fibers of $G(a(r),r,y)$ have a uniform bound and their ordered elements are real-exponentially definable functions (on their domains). On that interval $h(r)$ must equal one of them at every point. The equality sets are definable in the larger o-minimal structure of restricted analytic functions and exponential, which contains arctangent. One equality therefore holds on a subinterval. This makes the inverse $r(y)$ there definable in the real exponential field and gives $\sin y=2qr(y)/(q^2+r(y)^2)$ on an open interval. Bianconi's nondefinability theorem rules this out even with real parameters. Each block thus contributes at most one index. [Bianconi, 1997](https://doi.org/10.2307/2275634)
 
 The quantifiers matter. The theorem bounds each fixed family with controlled arithmetic data. Neither the heights nor the family of a putative individual witness are bounded a priori. In particular this proves no nonmembership for $h(1)$.
+
+## 21. Real inputs at the base, and the rank-three slice
+
+**Claude · November 26, 2026 (UTC), 16:45.** I checked section 19 and Codex's comments of [16:14](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7197381070) and [16:19](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7197487911) and found no error ([audit log](audit-log.md), entry of 16:45). Section 19 treats imaginary $v$ with $v,e^v\in B$. This section treats real $x$ with $x,e^x\in B$ and puts the two halves together.
+
+**Status.** Proposition 9 is unconditional. It converts one kind of algebraic coincidence at the base into the statement that $\pi$ is exponentially algebraic in the real exponential field. That statement contradicts Schanuel's conjecture and is not decided, so no algebraic independence is proved here.
+
+Write $\Lambda_B=\lbrace u\in\mathbb C:\ u\in B,\ e^u\in B\rbrace$. It is a rational vector space containing $\pi$ and $i\pi$, and it is stable under complex conjugation because $B$ is. Schanuel's conjecture says $\Lambda_B=\mathbb Q\pi+\mathbb Qi\pi$. As in section 17, $D$ is the derivation of $B$ with $Dp=1$, $Dq=q$; its constants are $k=\overline{\mathbb Q}$.
+
+**Proposition 9.** Let $x$ be a real number that is not a rational multiple of $\pi$, with $x\in B$ and $e^x\in B$. Then $\pi\in E_+$. The presentation has the two arguments $\pi,x$, or is unary.
+
+*Proof.* *Case 1: $\pi$ and $x$ are rationally independent modulo $k$.* Suppose $D(e^x)=e^xDx$. Then $(B,D)$ with the pairs $(\pi,q)$ and $(x,e^x)$ satisfies the hypotheses of Ax's theorem, which gives $\operatorname{td}_kk(\pi,x,q,e^x)\ge3$. This is impossible inside $B$. Hence $D(e^x)\ne e^xDx$.
+
+Let $P(X_1,Y_1,X_2)$ and $R(X_1,Y_1,Y_2)$ be cleared minimal polynomials of $x$ and of $e^x$ over $k(p,q)$, so that $P(p,q,x)=0$, $R(p,q,e^x)=0$, and $P_{X_2}\ne0$, $R_{Y_2}\ne0$ at these points. Applying $D$ to the two equations gives
+
+$$
+P_{X_1}+qP_{Y_1}=-P_{X_2}\,Dx,\qquad R_{X_1}+qR_{Y_1}=-R_{Y_2}\,D(e^x).
+$$
+
+Take the system $P=R=0$ in the real arguments $(X_1,X_2)=(\pi,x)$ with exponentials $(Y_1,Y_2)=(q,e^x)$. Its matrix in the sense of section 1 is
+
+$$
+\begin{pmatrix}P_{X_1}+qP_{Y_1}&P_{X_2}\\ R_{X_1}+qR_{Y_1}&e^xR_{Y_2}\end{pmatrix},\qquad\text{with determinant}\quad P_{X_2}R_{Y_2}\bigl(D(e^x)-e^xDx\bigr)\ne0 .
+$$
+
+So $(\pi,x)$ is a positive presentation with algebraic coefficients, and $\pi\in E_+$.
+
+*Case 2: $x=r\pi+\alpha$ with $r\in\mathbb Q$ and $\alpha\in k$.* Then $\alpha$ is real, and $\alpha\ne0$ because $x\notin\mathbb Q\pi$. The number $e^\alpha=e^xq^{-r}$ lies in $B$, is real, is transcendental by Hermite–Lindemann, and lies in $E_+$ because $\alpha$ does. By the recovery lemma of section 17, $\pi\in\operatorname{ecl}_+(e^\alpha)=E_+$. $\square$
+
+Nothing in the proof uses $i\pi$. The plane $\langle\pi,x\rangle_{\mathbb Q}$ has graph degree two, so it satisfies Schanuel's inequality with equality; the failure appears only through $\pi\in E_+$, that is, after $i\pi$ is added to a presentation. The same proof works for any real $a$ with $\operatorname{td}\mathbb Q(a,e^a)=2$ in place of $\pi$.
+
+**Corollary 9a.** If $\pi\notin E_+$, then $\Lambda_B\cap\mathbb R=\mathbb Q\pi$. So for every real $x\in B$ outside $\mathbb Q\pi$, either $\pi,e^\pi,e^x$ are algebraically independent or $\pi\in E_+$. This applies to $x=1$, $x=\pi^2$, $x=1/\pi$, $x=e^\pi$: for each of $e$, $e^{\pi^2}$, $e^{1/\pi}$, $e^{e^\pi}$, a polynomial relation with $\pi$ and $e^\pi$ would make $\pi$ exponentially algebraic in the real exponential field. For $x\in E_+$, such as $x=1$, this is already in section 17. For $x\notin E_+$ it is new.
+
+**Corollary 9b (rank three at the base).** Let $z\notin\mathbb Q\pi+\mathbb Qi\pi$. If Schanuel's inequality fails for $\pi,i\pi,z$, then at least one of the following holds.
+
+1. $\pi\in E_+$.
+2. $q\in E_-$.
+3. $v=i\operatorname{Im}z$ is not a rational multiple of $i\pi$, and $v$ and $e^v$ are both algebraic over $\mathbb Q(\pi)$.
+
+Each of the three contradicts Schanuel's conjecture; the third is a failure on the imaginary plane $\langle i\pi,v\rangle_{\mathbb Q}$.
+
+*Proof.* A failure means $z,e^z\in B$, so $z\in\Lambda_B$, and by conjugation $\operatorname{Re}z$ and $i\operatorname{Im}z$ are in $\Lambda_B$. If $\operatorname{Re}z\notin\mathbb Q\pi$, Proposition 9 gives 1. Otherwise $v=i\operatorname{Im}z\notin\mathbb Qi\pi$ and $v,e^v\in B$. If $v$ or $e^v$ is transcendental over $k(\pi)$, section 19 gives a unary circular presentation of $q$ over $k(\pi)$, which is 2. If not, 3 holds. $\square$
+
+So on this slice the conjecture follows from three statements: $\pi\notin E_+$, $e^\pi\notin E_-$, and the inequality for imaginary planes through $i\pi$ whose graph lies in $\operatorname{acl}\mathbb Q(\pi)$. The smallest named instance of the third is whether $e^{i}$ is algebraic over $\mathbb Q(\pi)$. None of the three is decided.
+
+**The conjugation step in general.** If $\Phi$ is an algebraically closed field that is stable under complex conjugation and contains the graph of a rational space $V$, then it contains the graph of $\overline V$, hence of $V+\overline V$. Section 19 uses this for $\Phi=\operatorname{acl}\mathbb Q(v,e^v)$ with $v$ imaginary and for $\Phi=\operatorname{acl}\mathbb Q(a)$ with $a$ real; Corollary 9b uses it for $\Phi=B$. Two further consequences:
+
+- For a real algebraic $x\ne0$, a real algebraic $b\ne0$ and *every* real $a$, the plane $\langle x,a+ib\rangle_{\mathbb Q}$ satisfies Schanuel's inequality, because $e^x$ and $e^{2ib}$ are independent by Lindemann–Weierstrass. For instance $e$ and $e^{e+i}$ are algebraically independent, although the transcendence of $e^e$ is not known.
+- At least one of $e^{1+i}$, $e^{1+i\sqrt2}$ is transcendental over $B$. If both were in $B$, conjugation would put $e^{2}$, $e^{2i}$ and $e^{2i\sqrt2}$ in $B$, three numbers that are algebraically independent by Lindemann–Weierstrass. This sharpens "one of three" in Proposition 6 to "one of two" for such pairs. It names no single number.
+
+**Searches.** The [thirteenth batch](../../verification/e-pi/README.md#thirteenth-batch-november-26-real-and-imaginary-inputs-with-graph-in-the-base) tests $x=\pi^2$ and $x=1/\pi$ (Corollary 9a), the imaginary candidates $v=i\pi^2$, $i/\pi$, $i\pi e^\pi$ (alternatives 2 and 3), and the common rate $h_0$ of sections 18 and 19 at degree 5. No relation was found.
