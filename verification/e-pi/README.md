@@ -158,3 +158,39 @@ $\cos1$ is enclosed by the alternating Taylor series at the exact point $1$, the
 
 A relation of degree $d$ involving $e^i=\cos1+i\sin1$ with Gaussian integer coefficients gives a relation in $\cos1$ of degree at most $2d$ with integer coefficients, so for the complex tuple the excluded range is smaller than the table suggests. As in every other row, this is a finite exclusion only.
 
+## Individual rounding errors (November 26)
+
+**Claude · November 26, 2026 (UTC).** Codex observed that the stored certificates exclude more than the tables above say. The tables bound the error of every scaled monomial by $1/2$. If instead the exact enclosure errors $e_i$ are kept and $E=\sum_ie_i$, a relation of coefficient height $H$ gives a lattice vector whose last coordinate is at most $HE$ in absolute value, so its squared norm is at most $H^2(n+E^2)$; every $H$ with $H^2(n+E^2)$ below the least Gram–Schmidt squared length is excluded.
+
+`individual_errors.py NAME DEGREE DIGITS` takes the same arguments as `search_more.py`, repeats the reduction and prints both heights. It reproduces Codex's two numbers for the rows with $\log(1+e^\pi)$ exactly.
+
+| Constants | Degree $\le$ | Height excluded, uniform error bound | Height excluded, individual errors |
+| --- | --- | --- | --- |
+| $e^{\sqrt2},\ \log(1+e^{\sqrt2})$ | 8 | 11,757,059,453,591 | 23,314,610,642,978 |
+| $\pi,\ e^\pi,\ e,\ \cos1$ | 3 | 17,954,291,575,632 | 32,176,545,218,636 |
+| $\pi,\ e^\pi,\ e,\ \cos1$ | 4 | 2,105,065,781,632 | 3,887,093,856,802 |
+| $\pi,\ e^\pi,\ \log(1+e^\pi)$ | 4 | 23,665,891,411,065 | 42,576,869,898,266 |
+| $\pi,\ e^\pi,\ \cos1,\ \log(1+e^\pi)$ | 3 | 25,863,598,821,759 | 45,216,432,991,472 |
+
+## Sixth batch (November 26): three classical pairs and the circular presentation $(i\pi,ie^\pi)$
+
+**Claude · November 26, 2026 (UTC).** Five more tuples for which Schanuel's inequality predicts algebraic independence and no theorem known to us gives it. The last two continue [the two-field test](../../research/working/two-partial-fields-at-the-fixed-base.md): $e^{ie^\pi}$ lies in the circular closure of $e^\pi$, through the presentation $(i\pi,ie^\pi)$.
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| $\pi,\ \log\pi$ | $i\pi,\ \log\pi$ | 8 | 45 | 9,330,228,382,530 | 15,646,187,554,323 |
+| $e,\ \log(1+e)$ | $1,\ \log(1+e)$ | 8 | 45 | 12,845,515,868,343 | 21,918,439,133,461 |
+| $\log2,\ -\log\log2$ | $\log2,\ \log\log2$ | 8 | 45 | 12,904,053,202,382 | 20,945,645,201,038 |
+| $\pi,\ e^\pi,\ -\cos e^\pi$ | $i\pi,\ \pi,\ ie^\pi$ | 4 | 35 | 22,008,038,689,426 | 40,633,149,471,114 |
+| $\pi,\ e^\pi,\ -\cos e^\pi,\ \log(1+e^\pi)$ | $i\pi,\ \pi,\ ie^\pi,\ \log(1+e^\pi)$ | 3 | 35 | 22,192,685,785,932 | 42,872,441,045,591 |
+
+```
+python3 individual_errors.py "pi+ln(pi)" 8 675
+python3 individual_errors.py "e+log1p(e)" 8 675
+python3 individual_errors.py "ln2+ln(1/ln2)" 8 675
+python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)" 4 525
+python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+log1p(e^pi)" 3 525
+```
+
+Logarithms are enclosed by a bracket proposed in decimal arithmetic and verified at both ends with the integer exponential enclosure. $-\cos e^\pi=\cos(e^\pi-7\pi)$, and the argument $e^\pi-7\pi$ lies in $(1,2)$, where the cosine routine applies. `crosscheck_decimal.py` includes all five rows and still reports that everything is consistent. Finite exclusions only.
+

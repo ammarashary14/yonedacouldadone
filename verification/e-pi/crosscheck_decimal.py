@@ -58,6 +58,10 @@ def constants(prec):
     c['cos1'] = dcos(Decimal(1), prec)
     getcontext().prec = prec + 30
     c['log1p(e^pi)'] = (1 + c['e^pi']).ln()
+    c['ln(pi)'] = pi.ln()
+    c['log1p(e)'] = (1 + e).ln()
+    c['ln(1/ln2)'] = (1 / c['ln2']).ln()
+    c['cos(e^pi-7pi)'] = dcos(c['e^pi'] - 7 * pi, prec)
     getcontext().prec = prec + 30
     x = Decimal("0.567143290409783873")
     for _ in range(prec.bit_length() + 4):
@@ -91,7 +95,9 @@ def interval_rows():
             ("e+pi+e^pi", 4, 525), ("ln2+ln3+ln5", 4, 525), ("pi+e^pi+e^(pi*sqrt2)", 4, 525),
             ("e^sqrt2+log1p(e^sqrt2)", 8, 675),
             ("pi+e^pi+e+cos1", 3, 525), ("pi+e^pi+e+cos1", 4, 1050),
-            ("pi+e^pi+log1p(e^pi)", 4, 525), ("pi+e^pi+cos1+log1p(e^pi)", 3, 525)]
+            ("pi+e^pi+log1p(e^pi)", 4, 525), ("pi+e^pi+cos1+log1p(e^pi)", 3, 525),
+            ("pi+ln(pi)", 8, 675), ("e+log1p(e)", 8, 675), ("ln2+ln(1/ln2)", 8, 675),
+            ("pi+e^pi+cos(e^pi-7pi)", 4, 525), ("pi+e^pi+cos(e^pi-7pi)+log1p(e^pi)", 3, 525)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

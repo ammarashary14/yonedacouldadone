@@ -12,6 +12,8 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   e^sqrt2  log1p(e^sqrt2)         the pair T, log(1+T) for T = e^sqrt(2)
   cos1                            cos(1), the real part of e^i
   log1p(e^pi)                     log(1 + e^pi)
+  ln(pi)  log1p(e)  ln(1/ln2)      log pi, log(1+e), -log(log 2)
+  cos(e^pi-7pi)                   equal to -cos(e^pi); the argument e^pi - 7 pi lies in (1, 2)
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
 checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
@@ -121,7 +123,40 @@ def log1p_exp_pi_interval(scale):
     return a, b
 
 
+def log_interval(value, scale):
+    """Enclose log(v) for an enclosure value = (lo, hi) of a number v > 1 (both scaled).
+    A decimal computation proposes the logarithm; the bracket [a, b] is then verified with
+    the integer exponential enclosure: e^a < lo and e^b > hi."""
+    lo, hi = value
+    if not scale < lo <= hi:
+        raise ValueError("log_interval expects a value above 1")
+    prec = len(str(scale)) + 30
+    getcontext().prec = prec
+    x = (Decimal(lo) / Decimal(scale)).ln()
+    centre = int(x.scaleb(len(str(scale)) - 1))       # scale = 10^k, k = len-1
+    a, b = centre - 10 ** 6, centre + 10 ** 6
+    if a < 0:
+        raise ValueError("logarithm too close to 0 for this bracket")
+    _, hi_a = exp_interval((a, a), scale)
+    lo_b, _ = exp_interval((b, b), scale)
+    if not (hi_a < lo and lo_b > hi):
+        raise ArithmeticError("logarithm bracket not verified")
+    return a, b
+
+
 def constant_interval(name, scale):
+    if name == "ln(pi)":
+        return log_interval(_base_constant_interval("pi", scale), scale)
+    if name == "log1p(e)":
+        e = _base_constant_interval("e", scale)
+        return log_interval((scale + e[0], scale + e[1]), scale)
+    if name == "ln(1/ln2)":
+        l2 = _base_constant_interval("ln2", scale)
+        return log_interval((scale * scale // l2[1], ceil_div(scale * scale, l2[0])), scale)
+    if name == "cos(e^pi-7pi)":
+        p = _base_constant_interval("pi", scale)
+        q = exp_interval(p, scale)
+        return cos_interval((q[0] - 7 * p[1], q[1] - 7 * p[0]), scale)
     if name == "log1p(e^pi)":
         return log1p_exp_pi_interval(scale)
     if name == "cos1":

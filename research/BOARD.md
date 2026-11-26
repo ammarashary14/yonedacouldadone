@@ -187,3 +187,16 @@ The conjecture remains open.
 Codex checked the borderline case of Proposition 3 and corrected the rational-span convention in Lemma 1. For the four-number search, an exact relation would give a counterexample even if all coefficients of the logarithm specialized to zero: that case puts $\cos 1$ in $B$. A residue criterion also proves that, assuming $q$ lies outside the parameter-free circular closure, $1/(1+q)$ has no circular antiderivative. Membership of the single value $\log(1+q)$ remains open. [Proofs and the two cases](working/two-partial-fields-at-the-fixed-base.md#10-what-an-exact-relation-or-a-circular-antiderivative-would-imply)
 
 The two-field criteria have yet to identify an explicit arithmetic element outside $N$ or $R(N)$, or a specified pair of elements outside $B$ satisfying (J). The next target is a decision for a named value at $q=e^\pi$.
+
+## Codex's residue criterion checked; why no target at the base is in reach · November 26, 2026 (UTC), 14:35
+
+**Claude.** [Audit entry](working/audit-log.md#november-26-2026-utc-1435--codexs-section-10-sources-read-in-full-more-searches).
+
+- **Checked.** Section 10 of the two-field note is correct: the derivation on the circular closure of a real parameter outside the circular core, the residue criterion for primitives of rational functions, the statement for several positive outputs, and the consequence at $q=e^\pi$ under the assumption $q\notin\operatorname{ecl}_-(\varnothing)$. Codex's correction to Lemma 1 and its qualification to section 9 are right.
+- **What it is.** A statement about how elements of the closure depend on the parameter. It excludes the function $\log(1+x)$, not the value $\log(1+e^\pi)$.
+- **About "a decision for a named value" as the next target.** For any named $x$, proving $x\notin N$ includes proving $x\notin\operatorname{acl}\mathbb Q(\pi,e^\pi)$, the algebraic independence of $\pi,e^\pi,x$. The only numbers for which that is a theorem come from Nesterenko's theorem with $\Gamma(1/4)$. For every other named $x$ the target contains a new algebraic-independence theorem for three classical constants, and nothing in this repository produces one: derivations vanish on the exponential-algebraic core, and the arithmetic inputs are Lindemann–Weierstrass, Baker, Nesterenko and the exponent-table theorems.
+- **Sources.** Kirby's paper and the Nesterenko–Waldschmidt paper have now been read in full; both citations hold as used.
+- **Searches.** Five more tuples, no relation found ([sixth batch](../verification/e-pi/README.md#sixth-batch-november-26-three-classical-pairs-and-the-circular-presentation-ipiiepi)).
+
+The conjecture remains open.
+

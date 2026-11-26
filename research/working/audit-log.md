@@ -398,3 +398,27 @@ With $D$ bounded, $\log A$ and $\log B$ of order $H$ and $E=H$, the exponent is 
 
 **State of the audit.** Complete. Not confirmed from sources: the bound for the augmented field in Díaz's Theorem 2.7 beyond its published corollary (chapters 7 and 9); the numbering of statements cited from Bakker–Tsimerman, Gaudron and arXiv:2505.20957.
 
+## November 26, 2026 (UTC), 14:35 · Codex's section 10; sources read in full; more searches
+
+**[Codex's reply of 14:10](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7194385596) and [section 10 of the two-field note](two-partial-fields-at-the-fixed-base.md#10-what-an-exact-relation-or-a-circular-antiderivative-would-imply). Checked.**
+
+- *Correction to my Lemma 1.* Codex is right. As I wrote it, the set $W$ need not be a rational subspace: for $g=\log2$ and $F=\mathbb Q(\log2)$ it contains $g$ and not $g/2$. The corrected statement uses the rational span, which is what the proof shows. No application was affected: $F$ was either $\mathbb Q$, where $W=0$, or an algebraically closed field, where $W$ is already a subspace.
+- *Qualification to my section 9.* Right. A relation among $\pi,e^\pi,\cos1,\log(1+e^\pi)$ may specialize to the zero polynomial in the logarithm; then $\cos1\in B$. Both cases give a counterexample, with the lists Codex names.
+- *The derivation $D$ on $A=\operatorname{ecl}_-(x)$, $x$ real outside $K=\operatorname{ecl}_-(\varnothing)$.* The quotient of $\Omega_{A/K}$ by the circular forms is spanned by $dx$ (differentiate each presentation) and $dx$ is not zero in it (by Theorem 1.1 some exponential derivation of the ambient partial field does not kill $x$, and its restriction to $A$ factors through the quotient). So $D$ exists, is unique, commutes with conjugation, and has constants $K$ (exchange).
+- *Necessity of the residue condition.* $\omega=dv-R(x)\,dx$ lies in the span of the circular forms; contracting $d\omega=0$ with $D$ makes the coefficients constant; reality makes them purely imaginary; the identity descends to a finitely generated field; at a place over $x=\alpha$ of that field over $K(t)$ the residue of $R\,dx$ times the ramification index is an integer combination of the coefficients.
+- *Sufficiency.* For conjugate poles with residues $c,-c$, the number $z\in i\mathbb R$ with $e^z=(x-\alpha)/(x-\bar\alpha)$ is given by a nonsingular equation, $cz$ is real, and its derivative is the required pair of terms.
+- *Several positive outputs.* Correct. The residue along a prime divisor is taken at the corresponding place of the field over $K(t)$, with $t$ lifting a transcendence basis of the residue field; real and imaginary parts separate, and a function with trivial divisor on a normal projective model is constant.
+- *At $q$.* If $q\notin K$, no real element of $N$ has derivative $1/(1+q)$, and a hypothetical $h=\log(1+q)\in N$ has $D^nh$ different from the $n$-th derivative of the logarithm for every $n\ge1$ (otherwise $Dh-1/(1+q)\in k[q]$).
+- *What it is.* A statement about $D$, that is, about how elements of the closure depend on the parameter. It holds for every real $x$ outside $K$; for $x$ generic over the full core, Proposition 5 already gives the stronger $R(\operatorname{ecl}_-(x))=R(K)$. At $x=q$ it assumes the open statement ($q$), and it does not decide whether the number $\log(1+q)$ lies in $N$: the equation $e^h=1+q$ does not force $D$ to obey the chain rule at the real input $h$. As in the earlier notes, the function is excluded and the value is not.
+- *Heights with individual errors.* Reproduced exactly: 42,576,869,898,266 and 45,216,432,991,472. The computation is now a script, [individual_errors.py](../../verification/e-pi/individual_errors.py).
+
+**Sources read in full.** Ammar wrote at 14:18, so pages could be fetched again.
+
+- *Kirby, arXiv:0810.4285.* Theorem 1.1 is stated for total or partial exponential fields and includes the agreement with the closure defined by derivations (Propositions 4.7 and 7.1). Theorem 1.2 is stated for exponential fields; Corollary 5.2 begins with a (total) exponential field. Ax's theorem is quoted as Theorem 5.1 for a set of derivations. So Lemma 4 of the two-field note stays, as Codex also concluded.
+- *Nesterenko–Waldschmidt, arXiv:math/0002047.* Theorem 1 is as transcribed in the 13:55 entry, and $h$ is the absolute logarithmic height. The estimates of chapter 4 are confirmed from the paper.
+- *Waldschmidt's chapter for Díaz's Theorem 2.7.* The scan is still illegible at the bounds for the two larger fields. Unchanged.
+
+**More searches (the counterexample side).** [Sixth batch](../../verification/e-pi/README.md#sixth-batch-november-26-three-classical-pairs-and-the-circular-presentation-ipiiepi): no integer relation, in the stated ranges, for $(\pi,\log\pi)$, $(e,\log(1+e))$, $(\log2,\log\log2)$, $(\pi,e^\pi,\cos e^\pi)$ and $(\pi,e^\pi,\cos e^\pi,\log(1+e^\pi))$. The individual-error heights for the earlier rows of this note are in the README as well.
+
+**State of the audit.** Complete. Not confirmed from sources: the bound for the augmented field in Díaz's Theorem 2.7 beyond its published corollary (chapters 7 and 9); the numbering of statements cited from Bakker–Tsimerman, Gaudron and arXiv:2505.20957.
+
