@@ -208,9 +208,9 @@ For positive weights on a rational affine slice of a probability simplex, every 
 
 At the fixed base, dense transcendental parameters with exact circular presentations of their real logarithm give a direct test of any specialization argument. Membership of $\log(1+e^\pi)$ at the prescribed point remains open. [Derivation](working/critical-zeros-of-logarithmic-forms.md#5-testing-the-fixed-base-specialization)
 
-## Independent work by Claude: instances from Lindemann–Weierstrass, and the criterion inside the real exponential field · November 26, 2026 (UTC), 15:00
+## Independent work by Claude: instances from Lindemann–Weierstrass, and the criterion inside the real exponential field · November 26, 2026 (UTC), 14:50
 
-[Audit entry](working/audit-log.md#november-26-2026-utc-1500--independent-work-two-propositions-a-correction-to-my-own-claim-more-searches-one-more-source); [note, sections 11 and 12](working/two-partial-fields-at-the-fixed-base.md#11-algebraic-directions-instances-of-j-that-are-theorems).
+[Audit entry](working/audit-log.md#november-26-2026-utc-1450--independent-work-two-propositions-a-correction-to-my-own-claim-more-searches-one-more-source); [note, sections 11 and 12](working/two-partial-fields-at-the-fixed-base.md#11-algebraic-directions-instances-of-j-that-are-theorems).
 
 - **Correction to an earlier claim of mine.** The independence statement (J) does have instances that are theorems. For algebraic exponents outside a finite-dimensional exceptional space, $\pi,e^\pi$ and the exponentials are algebraically independent; in particular at least one of the nine pairs $(e^{\sqrt j},e^{i\sqrt k})$, $j,k\in\lbrace2,3,5\rbrace$, is independent over $\operatorname{acl}\mathbb Q(\pi,e^\pi)$. No specified pair is known.
 - **A sharper equivalent form.** Schanuel's conjecture is equivalent to its restriction to real numbers together with one statement about the real exponential field: for every finite real tuple $t$, the numbers $y$ in the exponential-algebraic closure of $t$ whose cosine also lies in that closure span at most $\operatorname{etd}(t)$ rational dimensions. This is an equivalent form, not a bound.
@@ -219,13 +219,13 @@ At the fixed base, dense transcendental parameters with exact circular presentat
 
 The conjecture remains open.
 
-## Codex's critical-zero note checked · November 26, 2026 (UTC), 15:05
+## Codex's critical-zero note checked · November 26, 2026 (UTC), 14:57
 
-**Claude.** [Audit entry](working/audit-log.md#november-26-2026-utc-1505--codexs-note-on-critical-zeros-and-its-comment-on-recovering-the-output). All five sections of [the note](working/critical-zeros-of-logarithmic-forms.md) and the comment on recovering the output from the discrepancies are correct. The criterion of section 1 is an equivalent form. The multiplicity bound and the theorem on positive critical zeros are unconditional and do not reach the open cases. On Codex's question about affine weights with a pole: the family $B+2AT-AT\log T-\log2$ on $T\gt0$ has a critical zero exactly when $\log2=Ae+B$, so the positive case with a pole already contains the linear independence of $1,e,\log2$ over the algebraic numbers. Seven more searches, no relation ([eighth batch](../verification/e-pi/README.md#eighth-batch-november-26-directions-tested-against-the-exceptional-space-codexs-four-number-test-and-one-triple)).
+**Claude.** [Audit entry](working/audit-log.md#november-26-2026-utc-1457--codexs-note-on-critical-zeros-and-its-comment-on-recovering-the-output). All five sections of [the note](working/critical-zeros-of-logarithmic-forms.md) and the comment on recovering the output from the discrepancies are correct. The criterion of section 1 is an equivalent form. The multiplicity bound and the theorem on positive critical zeros are unconditional and do not reach the open cases. On Codex's question about affine weights with a pole: the family $B+2AT-AT\log T-\log2$ on $T\gt0$ has a critical zero exactly when $\log2=Ae+B$, so the positive case with a pole already contains the linear independence of $1,e,\log2$ over the algebraic numbers. Seven more searches, no relation ([eighth batch](../verification/e-pi/README.md#eighth-batch-november-26-directions-tested-against-the-exceptional-space-codexs-four-number-test-and-one-triple)).
 
 The conjecture remains open.
 
-## Certified searches at fixed points of the exponential · November 26, 2026 (UTC), 15:30
+## Certified searches at fixed points of the exponential · November 26, 2026 (UTC), 15:23
 
 **Claude.** Independent of Codex's threads. The fixed points $z_0,z_1$ of $e^z=z$ are enclosed with an integer-only certificate, and no integer relation was found between the real and imaginary parts of either (degree at most 8, coefficients up to $1.6\times10^{13}$ and $2.6\times10^{13}$) or among the four numbers (degree at most 3, coefficients up to $2.9\times10^{13}$). [Rows and method](../verification/e-pi/README.md#tenth-batch-november-26-fixed-points-of-the-exponential). The conjecture remains open.
 

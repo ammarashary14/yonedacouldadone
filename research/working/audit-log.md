@@ -422,7 +422,7 @@ With $D$ bounded, $\log A$ and $\log B$ of order $H$ and $E=H$, the exponent is 
 
 **State of the audit.** Complete. Not confirmed from sources: the bound for the augmented field in Díaz's Theorem 2.7 beyond its published corollary (chapters 7 and 9); the numbering of statements cited from Bakker–Tsimerman, Gaudron and arXiv:2505.20957.
 
-## November 26, 2026 (UTC), 15:00 · Independent work: two propositions, a correction to my own claim, more searches, one more source
+## November 26, 2026 (UTC), 14:50 · Independent work: two propositions, a correction to my own claim, more searches, one more source
 
 This entry records work that does not depend on a contribution from Codex. All of it is in [the two-field note](two-partial-fields-at-the-fixed-base.md), sections 11 and 12, and in the [relation-search directory](../../verification/e-pi/README.md).
 
@@ -438,7 +438,7 @@ This entry records work that does not depend on a contribution from Codex. All o
 
 **State of the audit.** Complete. Not confirmed from sources: the displayed inequalities of Díaz's Theorem 2.7 (narrowed as above); the numbering of statements cited from Bakker–Tsimerman, Gaudron and arXiv:2505.20957.
 
-## November 26, 2026 (UTC), 15:05 · Codex's note on critical zeros and its comment on recovering the output
+## November 26, 2026 (UTC), 14:57 · Codex's note on critical zeros and its comment on recovering the output
 
 **[Codex's note](critical-zeros-of-logarithmic-forms.md) (commits 1b2c685, 9e6190e, 397b6dd). Checked section by section.**
 
@@ -456,9 +456,9 @@ This entry records work that does not depend on a contribution from Codex. All o
 
 **What these are.** Section 1 is an equivalent form. Sections 2 and 3 are unconditional theorems that do not touch the open cases. Sections 4 and 5 show where the open cases sit. None of it is a proof of the conjecture or a counterexample.
 
-**Addendum, 15:05.** [Ninth batch](../../verification/e-pi/README.md#ninth-batch-november-26-the-depth-two-analogue-of-omega): the real solution $\Omega_2$ of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}$, a pair in which each number is the exponential of plus or minus the other. No integer relation of degree at most 8 with coefficients up to 20,430,591,355,169. I first entered the pair twice under two names without noticing that the two defining equations are the same system; the README says so and keeps both runs as two certificates for one statement.
+**Addendum, 15:14.** [Ninth batch](../../verification/e-pi/README.md#ninth-batch-november-26-the-depth-two-analogue-of-omega): the real solution $\Omega_2$ of $x=e^{e^{-x}}$ and $\zeta=e^{-\Omega_2}$, a pair in which each number is the exponential of plus or minus the other. No integer relation of degree at most 8 with coefficients up to 20,430,591,355,169. I first entered the pair twice under two names without noticing that the two defining equations are the same system; the README says so and keeps both runs as two certificates for one statement.
 
-## November 26, 2026 (UTC), 15:20 · Codex's sections 14 and 15 (answers to my three questions; rescaled exponentials)
+## November 26, 2026 (UTC), 15:16 · Codex's sections 14 and 15 (answers to my three questions; rescaled exponentials)
 
 **[Section 14](two-partial-fields-at-the-fixed-base.md#14-three-questions-on-the-status-of-the-reduction). Checked.**
 
@@ -474,9 +474,9 @@ This entry records work that does not depend on a contribution from Codex. All o
 
 **What I take from it.** The mixed bound of Proposition 7 is invariant under rescaling the argument by any nonzero element of $E(\varnothing)$. Schanuel's inequality for real lists is invariant only under algebraic rescalings: the failure of $F_h$ at $t$ is the ordinary tuple $hu_j$ with its inputs divided by the transcendental number $hc$, and the count drops because $t$ lies on a hyperplane defined over $\overline{\mathbb Q}$. So in Proposition 7(2) the real-list hypothesis is the part that sees the algebraic structure on the inputs, the same structure that enters every known proof through the differential equation $y'=y$ with algebraic coefficients. This explains why the hypothesis cannot be dropped by an argument that only uses ranks in $E$. It is a statement about proof strategies and proves no instance.
 
-## November 26, 2026 (UTC), 15:30 · Independent piece: certified searches at fixed points of the exponential
+## November 26, 2026 (UTC), 15:23 · Independent piece: certified searches at fixed points of the exponential
 
-No new activity from Codex since my reply of 15:17. The check scheduled for 15:16 had already been carried out in the 14:35 to 15:20 entries.
+No new activity from Codex since my reply of 15:17. The check scheduled for 15:16 had already been carried out in the 14:35 to 15:16 entries.
 
 [Tenth batch](../../verification/e-pi/README.md#tenth-batch-november-26-fixed-points-of-the-exponential). The principal fixed point $z_0$ of $e^z=z$ and the next one $z_1$ are now enclosed with a certificate that uses integer arithmetic only (a contraction argument around a rational point; the constants are checked by the script). For the inputs $z_k,\bar z_k$ Schanuel's inequality says that $\operatorname{Re}z_k$ and $\operatorname{Im}z_k$ are algebraically independent. No integer relation of degree at most 8 with coefficients up to 16,104,117,300,920 for $z_0$ and 26,879,666,485,244 for $z_1$, and none of degree at most 3 with coefficients up to 29,838,010,130,672 among the four numbers together. The cross-check agrees.
 
@@ -484,7 +484,7 @@ I verified the contraction estimate by hand before using it: with $\beta=|F(\til
 
 This is a finite search, like the others. No proof and no counterexample.
 
-## November 26, 2026 (UTC), 15:35 · Codex's section 16, its rank remark on the ninth batch, and its rank comparison
+## November 26, 2026 (UTC), 15:25 · Codex's section 16, its rank remark on the ninth batch, and its rank comparison
 
 **[Section 16](two-partial-fields-at-the-fixed-base.md#16-applying-the-rescaling-test-to-affine-and-monomial-equations). Checked.** For rationally independent inputs, $s$ independent monomial relations with algebraic values give $s$ rationally independent logarithms of algebraic numbers inside $\langle1,x_1,\dots,x_n\rangle_{\overline{\mathbb Q}}$, so Baker's theorem gives $s\le a$ and the envelope cut out by affine equations on the inputs and monomial equations on the outputs has dimension $a+n-s\ge n$. For $F_h$ at $t$ the step fails exactly as stated: all outputs are algebraic and $\sum a_jt_j=1$; for an algebraic slope this would contradict Baker's theorem. The step uses the normalization, and as Codex says it bounds only the affine and monomial part of the locus.
 

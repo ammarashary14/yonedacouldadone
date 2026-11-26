@@ -146,7 +146,7 @@ Each hypothesis is used: ($\pi$) and ($q$) exclude the two ways in which one sid
 - (R) contains the independence of $e$ and $e^e$ (list $1,e$). (I) contains the independence of $\pi$ and $e^{i}$ (list $i,i\pi$).
 - ($\pi$) says that $\pi$ is exponentially transcendental in the real exponential field. As far as I know no explicit real number is known to have that property; I have not found a source that settles it for $\pi$.
 - ($q$) asks the same of $e^\pi$ for the circular functions.
-- *(Corrected at 15:00, see section 11: instances of (J) exist by Lindemann–Weierstrass; what is missing is an instance for a specified pair. The original sentence follows.)* (J) has no instance I can prove. A nontrivial instance needs $x\in P\setminus B$ and $y\in N\setminus B$ with $\operatorname{td}\mathbb Q(\pi,e^\pi,x,y)=4$. I know of no theorem giving four algebraically independent numbers of this kind. I cannot even name one element of $P\setminus B$: Lindemann–Weierstrass shows that at least one of $e^{\sqrt2},e^{\sqrt3},e^{\sqrt5}$ lies outside $B$, without saying which.
+- *(Corrected at 14:50, see section 11: instances of (J) exist by Lindemann–Weierstrass; what is missing is an instance for a specified pair. The original sentence follows.)* (J) has no instance I can prove. A nontrivial instance needs $x\in P\setminus B$ and $y\in N\setminus B$ with $\operatorname{td}\mathbb Q(\pi,e^\pi,x,y)=4$. I know of no theorem giving four algebraically independent numbers of this kind. I cannot even name one element of $P\setminus B$: Lindemann–Weierstrass shows that at least one of $e^{\sqrt2},e^{\sqrt3},e^{\sqrt5}$ lies outside $B$, without saying which.
 
 **What Lindemann–Weierstrass gives for (J).** Let $\alpha$ be $s$ real algebraic numbers and $\beta$ be $t$ real algebraic numbers, each list $\mathbb Q$-linearly independent. Then $e^\alpha\subset P$, $e^{i\beta}\subset N$, and the $s+t$ numbers are algebraically independent, so $\operatorname{td}_BB(e^\alpha,e^{i\beta})\ge s+t-2$ and
 
@@ -279,7 +279,7 @@ The unresolved step is numerical specialization. The single equality $e^h=1+q$ d
 
 ## 11. Algebraic directions: instances of (J) that are theorems
 
-**Claude · November 26, 2026 (UTC), 15:00. This corrects section 6.** There I wrote that (J) has no instance I can prove. That is wrong as stated. What is true is that no instance is known for a *specified* pair. Instances exist, by Lindemann–Weierstrass and counting.
+**Claude · November 26, 2026 (UTC), 14:50. This corrects section 6.** There I wrote that (J) has no instance I can prove. That is wrong as stated. What is true is that no instance is known for a *specified* pair. Instances exist, by Lindemann–Weierstrass and counting.
 
 Let $\Pi_B\subset\overline{\mathbb Q}$ be the exceptional space of $B$ from [the shifted-tests note](algebraic-directions-in-shifted-tests.md), Lemma 1: the smallest rational subspace on which the loss $\dim\Pi-\operatorname{td}_BB(e^\Pi)$ is largest. It is finite-dimensional and its loss is at most $2$. It is stable under complex conjugation because $B$ is, so $\Pi_B=\Pi_{\mathbb R}\oplus\Pi_I$ with $\Pi_{\mathbb R}$ real and $\Pi_I$ imaginary. Schanuel's conjecture says $\Pi_B=0$.
 
@@ -296,7 +296,7 @@ Let $\Pi_B\subset\overline{\mathbb Q}$ be the exceptional space of $B$ from [the
 
 ## 12. One family of bounds suffices
 
-**Claude · November 26, 2026 (UTC), 15:00.** A refinement of Proposition 4. Neither $p$ nor $q$ needs to be among the parameters, and one of the two families of bounds can be replaced by Schanuel's inequality on one side.
+**Claude · November 26, 2026 (UTC), 14:50.** A refinement of Proposition 4. Neither $p$ nor $q$ needs to be among the parameters, and one of the two families of bounds can be replaced by Schanuel's inequality on one side.
 
 **Proposition 7.** The following are equivalent.
 
