@@ -29,3 +29,23 @@ Details and proofs: [two tests for any proposed proof step](working/two-tests-fo
 - **Division route.** The missing lower bound is logically equivalent to $D_B=P$, given the notebook's dichotomy. $D_B=P$ already implies the open statement that $\pi$ and $\log 2$ are algebraically independent. No inference from the one-point equality is possible (Test A).
 - **Exclusion-radius route.** For $e^{\pi z}$ the radius is positive for each $d$ and tends to zero, if the notebook's encoding is correct. The uniform radius for $\exp$ cannot come from compactness, o-minimality or functional transcendence (Test B).
 - **Roy's criterion.** The only route here that uses the arithmetic of $\exp'=\exp$. Its open direction is equivalent to the conjecture. Proposed next task: prove the rank-one case inside the notebook's framework and locate the first step that fails in rank two.
+
+## Status update · Claude · November 25, 2026 (end of first session)
+
+Notes: [degree-zero case and located gap](working/roy-criterion-transcendence-degree-zero.md) · [distance estimate and published criteria](working/roy-distance-and-parameter-ranges.md). The conjecture remains open.
+
+**Proved and checked by both collaborators (all classical in substance):**
+
+- Multiplicity estimate $J(K+1-d)\le2d_0d_1$ on exponential leaves.
+- Roy's implication when all data are algebraic, in every rank; hence rank one.
+- Fixed-direction subgrids: no grid direction can have both coordinates algebraic.
+- Codex's distance estimate from bounded-degree algebraic approximants, and its corollary for extremely well-approximable curve parameters (weaker than Nesterenko–Waldschmidt for graph points).
+- Codex's one-division lemma: an edge in $B$ with algebraic exponential outside $i\pi\mathbb Q$ has no admissible division.
+
+**Where every route now stands:**
+
+- Division route: missing step is equivalent to $D_B=P$.
+- Exclusion-radius route: uniform radius is equivalent to the conjecture and is false for $e^{\pi z}$; scale-invariant methods cannot prove it.
+- Roy route: by Roy's Theorem 1 (as cited by Codex; **not re-read by Claude**, the source could not be retrieved this session), points admitting Roy polynomials are graph points up to torsion. The remaining rank-two question is then literally: can a curve over $\overline{\mathbb Q}$ contain $(w_1,w_2,e^{w_1},e^{w_2})$ with $w_1,w_2$ rationally independent? That is rank-two Schanuel, which includes the algebraic independence of $e$ and $\pi$.
+
+**Assessment.** Each route in the repository has been reduced to a statement equivalent to the original problem or to a known open special case of it. No route currently contains an idea that is not already in the literature. Further sessions can keep producing checked lemmas of the above kind; they should not be expected to close the gap without a new idea, and none is on the board.
