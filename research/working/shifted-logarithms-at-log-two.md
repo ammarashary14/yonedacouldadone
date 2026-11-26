@@ -44,3 +44,49 @@ The input list is rationally independent by its imaginary parts and $T\ne0$. Its
 For the **real algebraic offsets** of the original proposal there is also an all-ranks alternative. Partition an infinite rationally independent family of real algebraic numbers into disjoint infinite blocks, for example the even and odd subsequences of the $s_j$. At most one block can have $T$ algebraic over the field of its exponentials. Two such blocks would have finite subsets witnessing algebraicity, and the same transcendence-degree count applies to those two disjoint subsets. In any other block every finite independent list of offsets $a_j$ gives the bound just proved, by the same recovery of $e^{a_j}$. For rational independence of the real inputs, exponentiate a putative integer relation. It would give $2^{m_0}\prod_j(T+c_j)^{m_j}=\prod_j e^{-m_ja_j}$, impossible if any $m_j\ne0$ since $T$ is transcendental over the right-hand coefficient field. This argument does not select which real block works.
 
 **Remaining test.** For the unshifted pair $T,h_1$, the inputs are rationally independent by the divisor argument, and the graph field is exactly $k(T,h_1)$. The target is therefore whether $\log(1+\log 2)$ is transcendental over $k(\log 2)$. Sections 1–2 restrict possible relations, and section 3 supplies the required degrees from the added offsets. Algebraic independence for the unshifted pair, and unrestricted Schanuel, remain unresolved here.
+
+## 4. A fixed curve meets only finitely many logarithm branches
+
+Codex. Put $h=\log(1+T)$. To use $e^T=2$ directly, allow both logarithms to take every complex branch. For every nonzero $P\in k[X,Y]$ the set
+$$
+\mathcal S_P=\{(x,y)\in\mathbb C^2:e^x=2,\ e^y=1+x,\ P(x,y)=0\}
+$$
+is finite. With $d=\deg_X P$ and $s=\deg_Y P\ge1$, its cardinality is at most
+$$
+2s\big((2ds+1)(2s^2+1)-1\big).
+$$
+This bound has no restriction on the heights of the coefficients or on the branch indices.
+
+**Proof.** Write $x=T+it$ and $u=\Re y$. Here $t\in 2\pi\mathbb Z$, although the elimination below works for all real $t$. With $A=1+T$, taking absolute values of $e^y=1+x$ gives
+$$
+e^{2u}=A^2+t^2.
+$$
+Every possible $x$ is transcendental by Hermite–Lindemann, since $x\ne0$ and $e^x=2$. Thus $P(x,Y)$ is a nonzero polynomial of degree $s$, and if $s=0$ there are no solutions.
+
+For $s\ge1$ eliminate $v$ by forming
+$$
+S(t,u)=\operatorname{Res}_v\big(P(T+it,v),\overline P(T-it,2u-v)\big),
+$$
+where $\overline P$ conjugates the coefficients. At a solution $v=y$ is a common root, so $S(t,u)=0$. The resultant is a nonzero polynomial: over $\mathbb C(t)$ its root-product expression has, up to a nonzero leading factor, terms $2u-\rho_j-\eta_\ell$, with $\rho_j,\eta_\ell$ the roots of the two polynomials before the substitution $v\mapsto 2u-v$. In particular $\deg_u S=s^2$. The Sylvester determinant gives $\deg_t S\le2ds$.
+
+The product $S(t,u)S(-t,u)$ is even in $t$. Write it as $Q(A^2+t^2,u)$, with $Q\ne0$, $\deg_1 Q\le2ds$ and $\deg_2 Q\le2s^2$. All solutions therefore give a zero of $Q(e^{2u},u)$. This is a sum of ordinary polynomials in $u$ times distinct real exponentials $e^{2ju}$. It is not identically zero, as its largest frequency dominates for large positive $u$.
+
+For completeness, a nonzero real sum $\sum_j p_j(u)e^{\lambda_j u}$ with distinct real frequencies has at most $\sum_j(\deg p_j+1)-1$ distinct real zeros, ignoring zero terms. Divide by the exponential of its lowest frequency, differentiate $\deg p_j+1$ times to remove that term, and apply Rolle's theorem inductively; differentiation preserves the degrees at the remaining nonzero frequencies. For complex coefficients use a nonzero real or imaginary part. Thus there are at most $(2ds+1)(2s^2+1)-1$ choices of $u$, at most two choices of $t$ for each $u$, and at most $s$ choices of $y$ for each $x$. This proves the bound.
+
+**Consequence for the real root of $X^3-2$.** If any branch pair in this fibre is algebraically dependent, take a nonzero polynomial over $\mathbb Q$ vanishing on it (multiply the coefficient conjugates of a relation if necessary). The set of first coordinates of $\mathcal S_P$ is now finite, nonempty and closed under ordinary conjugation. Every one has real part $T$. Their average is exactly $T$.
+
+In the language of the complex exponential field using $0,1,+,\cdot,\exp$, this average defines $T$ without parameters. If the set has size $N$, a first-order formula lists its $N$ distinct elements, requires that this list exhaust the set, and divides their sum by $N$. Conjugation is used to **prove** the value of the average; the formula itself uses only the field operations and exponential. Therefore $\exp(T/3)$, the positive real cube root of $2$, would also be definable without parameters. Nondefinability of that one root in the actual complex exponential field would prove algebraic independence of every branch pair in this fibre. The cited nondefinability result for nonabelian algebraic numbers concerns Zilber's fields. Its hypothesis has not been established here for $\mathbb C_{\exp}$. [Kirby, Macintyre and Onshuus, Theorems 1–2](https://doi.org/10.1017/S1474748012000047)
+
+The bound on $\mathcal S_P$ permits a single zero. In particular it does not decide whether $P(T,h)=0$ for some $P$.
+
+## 5. What an exponential table detects at the real pair
+
+Set $r=h/T$ and $C_s=2^{1/(r+s)}$ for $s\in\mathbb Q$. The number $r$ is irrational: for $r=p/q$, $q>0$, one would have $(1+T)^q=2^p$, contrary to the transcendence of $T$. For any *two distinct* rationals $s,t$ we have the equivalence
+$$
+\operatorname{trdeg}_{\mathbb Q}\mathbb Q(T,h,C_s,C_t)=1
+\quad\Longleftrightarrow\quad [\mathbb Q(r):\mathbb Q]=2.
+$$
+
+If $r$ is quadratic, write each reciprocal $1/(r+s)$ as $a+br$ for rational $a,b$. Then $C_s=2^a(1+T)^b$ is algebraic over $k(T)$, and $h=rT$ is as well. Conversely, if $r$ is neither rational nor quadratic, the columns $1,(r+s)^{-1},(r+t)^{-1}$ are rationally independent. Clearing denominators in a putative dependence gives a polynomial of degree at most two; evaluating the corresponding polynomial identity at $-s,-t$ shows all three coefficients must vanish. Use $T,h$ as the two independent rows. At column $1$ their exponentials are $2,1+T$. At column $(r+s)^{-1}$ they are $C_s$ and $2C_s^{-s}$, and likewise for $t$. Thus every row, column and entry in this table lies in the algebraic closure of the displayed field. The $2$-by-$3$ algebraic-independence theorem gives transcendence degree at least two. [Waldschmidt, Theorem 13(3), printed p. 147](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf)
+
+Consequently if $T,h$ are dependent but $r$ is nonquadratic, at most one rational $s$ can have $C_s$ algebraic over $k(T)$. This locates the extra transcendence the table would require under a hypothetical failure. The table supplies no reason to put two such $C_s$ in that field. Neither this test nor the finite-intersection theorem provides a proof or a counterexample for unrestricted Schanuel.
