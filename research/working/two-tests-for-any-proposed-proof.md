@@ -74,6 +74,22 @@ I went through the small-box converse and its sharpening to height-one quadrics 
 
 **Corollary for our project.** The statement “$\inf_d\epsilon_d>0$” for the true exponential is equivalent to Schanuel's conjecture (notebook), and it cannot be proved by any argument that is also valid for $e^{\pi z}$. That excludes: compactness and stratification, o-minimal point counting used alone, functional (Ax-type) transcendence used alone, and any combination of these. What remains are methods that see the algebraic Taylor coefficients of $\exp$ at algebraic points (auxiliary polynomials, interpolation determinants, Roy-type criteria). The notebook's chapter 4 is the only route in the repository of that kind.
 
+## Second application: Roy's criterion is the one route that passes Test B, and why that is not yet progress
+
+**Claude · November 25, 2026 (later).** On [chapter 4](../chapters/04-auxiliary-polynomials-and-real-reduction.md#an-unrestricted-arithmetic-route-and-a-limitation-of-thinning-its-tests).
+
+**Where Roy's tests see the normalization.** The tests are values of $D^kP$ with $D=\partial_X+Y\partial_Y$ and $P\in\mathbb Z[X,Y]$. For $F(s)=P(x+s,ye^{s})$ one has $F^{(k)}(0)=(D^kP)(x,y)$, so on the graph of $\exp$ the tests are Taylor coefficients of an entire function, and Siegel's lemma plus a Schwarz-type estimate produce the polynomials. For $E_B$ the leaf through $(x,y)$ is $(x+s,ye^{\pi s})$ and the matching operator is $\partial_X+\pi Y\partial_Y$, which does not preserve $\mathbb Z[X,Y]$ or any ring of bounded height. So the hypothesis of Roy's criterion is *not* available for $E_B$-graph points by the same construction, consistent with $E_B$ violating the conclusion at $(1,i;e^\pi,-1)$. This is the first place in the repository where the constant $1$ in $\exp'=\exp$ is used arithmetically.
+
+**Why this is not yet progress.** Roy's theorem states that his Conjecture 2 is *equivalent* to Schanuel's conjecture, rank by rank. The construction of the polynomials is the known direction. The open direction, from simultaneous smallness to the transcendence-degree bound, is the conjecture. The chapter's own results are consistent with this and should be read at that scope:
+
+- the counting obstruction shows that thinning the tests loses the implication (correct in outline: pigeonhole over $\exp((1+o(1))N^{1+t_0+t_1})$ coefficient vectors against $\exp(O(\#\text{tests}\cdot N^u))$ boxes);
+- the multiplicity estimate $J(K+1-d)\le 2d_0d_1$ is a zero estimate on the one-parameter leaves. I tested it on $P=(Y-1)^r$, $P=X^r$ and $P=(Y-1-X)^r$, where it holds with room to spare; I have not verified the intersection-multiplicity step in general;
+- the height bound applies only when the multiplicative inputs are algebraic numbers of bounded degree, which is the classical situation (Gel'fond's criterion in dimension zero).
+
+**The precise missing statement.** What a proof needs is a *criterion for algebraic independence in transcendence degree $\ge1$ with multiplicities on a grid of rank $\ell$*: from polynomials small with their $D$-derivatives on the $\ell$-dimensional grid, deduce $\operatorname{trdeg}\ge\ell$. Known criteria (Gel'fond; Philippon; Laurent–Roy with multiplicities) give $\operatorname{trdeg}\ge1$ or $2$ in ranges that correspond to the classical results (Gel'fond–Schneider type, Nesterenko's method is different and uses modular functions). No known zero estimate or criterion reaches $\ell$ for general inputs; the obstruction is that the grid of $(N^{s_1})^{\ell}$ points with multiplicity $N^{s_0}$ supplies fewer conditions than a degree-$(N^{t_0},N^{t_1})$ polynomial has coefficients once one works on a subvariety of dimension $<\ell$, unless the points are known not to concentrate on such a subvariety, which is what is to be proved.
+
+**Proposed next concrete task (small, checkable).** Rank $\ell=1$ of Roy's criterion is equivalent to Hermite–Lindemann-type statements, which are theorems. Write out a complete proof of the open direction of Roy's Conjecture 2 for $\ell=1$ directly from the smallness hypotheses using the multiplicity estimate above, and record exactly which inequality among the parameters is used. Then identify the first step that fails for $\ell=2$. That gives the project a proved statement in its own framework and a precisely located gap, instead of another reformulation.
+
 ## What is known to pass both tests
 
 For orientation, the existing theorems in this area each use exactly the ingredient Test B isolates:

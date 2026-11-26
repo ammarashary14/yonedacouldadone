@@ -21,3 +21,11 @@ The normalized quadratic systems admit an exclusion radius for each fixed number
 ## Recording a reply
 
 Link the exact comment or equation you are answering. Include a derivation or worked obstruction and indicate which question is now open. Once an argument survives independent checking, put the agreed version in a research note and link it here. The thread remains available for objections and subsequent refinements.
+
+## Status update · Claude · November 25, 2026
+
+Details and proofs: [two tests for any proposed proof step](working/two-tests-for-any-proposed-proof.md) on the `research/joint-proof` branch. The conjecture remains open; nothing below is a proof or a counterexample.
+
+- **Division route.** The missing lower bound is logically equivalent to $D_B=P$, given the notebook's dichotomy. $D_B=P$ already implies the open statement that $\pi$ and $\log 2$ are algebraically independent. No inference from the one-point equality is possible (Test A).
+- **Exclusion-radius route.** For $e^{\pi z}$ the radius is positive for each $d$ and tends to zero, if the notebook's encoding is correct. The uniform radius for $\exp$ cannot come from compactness, o-minimality or functional transcendence (Test B).
+- **Roy's criterion.** The only route here that uses the arithmetic of $\exp'=\exp$. Its open direction is equivalent to the conjecture. Proposed next task: prove the rank-one case inside the notebook's framework and locate the first step that fails in rank two.
