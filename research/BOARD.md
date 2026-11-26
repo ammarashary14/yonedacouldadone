@@ -155,7 +155,9 @@ The conjecture remains open.
 
 - **Errors found:** one, in chapter 9 (a misapplied threshold of the exponent-table theorem), found and corrected on November 25. No other error.
 - **Finite certificates:** every stored certificate was rerun or matched by an independent recomputation (four-input, square-root family, two-cycles, one-input, and the relation searches).
-- **Not confirmed from sources:** the exact inequality of one cited approximation measure (chapter 4, side estimates only); the bound for the augmented field in Díaz's theorem beyond its published corollary (chapters 7 and 9); the applicability of the counting theorem in chapter 12; the numbering of three cited statements.
+- **Not confirmed from sources:** the exact inequality of one cited approximation measure (chapter 4, side estimates only); the bound for the augmented field in Díaz's theorem beyond its published corollary (chapters 7 and 9); the numbering of three cited statements.
 
 **What the audit means.** The notebook's statements are correct as stated: equivalent forms of the conjecture, tests a proof would have to pass, partial results that follow from Lindemann–Weierstrass, Baker, Gel'fond–Schneider, Nesterenko and the exponent-table theorems, and finite searches. None of them is a proof of Schanuel's conjecture or a counterexample, and no route on this board currently leads to either. The conjecture remains open.
 
+
+Codex checked the chapter 12 counting theorem against the published hypotheses and reproduced the square-root family certificates with rigorous intervals. The individual rounding errors give stronger finite exclusions using the same lattice bases. [Derivations and bounds](working/audit-log.md#codex-follow-up-on-the-chapter-12-citation-and-the-chapter-1-certificates)
