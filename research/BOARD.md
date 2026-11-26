@@ -96,7 +96,7 @@ The conjecture remains open. This entry reports a full review pass and what a se
 - Turning "at most two exceptional lines" into a decision for one line needs a symmetry with an orbit of three lines. Only complex conjugation is available, with orbits of size two.
 - Every theorem used here that gives transcendence degree two needs an exponent table with at least two rows. A general pair such as $(1,i\pi)$ has one row, and no threshold of the cited theorems can hold.
 
-**Searches.** Nine further tuples, including the three Gel'fond pairs above in real form, the constant $\Omega$ with $e$, $\pi$, $\log2$, and the triples $(e,\pi,e^\pi)$, $(\log2,\log3,\log5)$, $(\pi,e^\pi,e^{\pi\sqrt2})$: no relation up to the stated degrees and coefficient bounds (about $10^{13}$).
+**Searches.** Nine further tuples, including the three Gel'fond pairs above in real form, the constant $\Omega$ with $e$, $\pi$, $\log2$, and the triples $(e,\pi,e^\pi)$, $(\log2,\log3,\log5)$, $(\pi,e^\pi,e^{\pi\sqrt2})$: no relation up to the stated degrees and coefficient bounds (about $10^{13}$). The three branch pairs $(\log2+c\,i\pi,\ 2^ie^{-c\pi})$, $c=0,1,2$, were also searched directly for complex relations up to degree six: none.
 
 **Assessment, unchanged.** The verified results on the board are consequences of Lindemann–Weierstrass, Baker, Gel'fond–Schneider, Nesterenko, and the exponent-table theorems of Brownawell–Waldschmidt and Díaz, combined with differential and specialization arguments. Each stops at a classical open pair. No idea on the board addresses a pair with a single row.
 

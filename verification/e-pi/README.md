@@ -94,4 +94,20 @@ python3 crosscheck_decimal.py
 
 **Independent cross-check.** `crosscheck_decimal.py` recomputes every constant of all three tables with Python's `decimal` module (a different library and different algorithms: Gauss–Legendre for $\pi$, library `exp` and `ln`, a decimal Taylor series for $\cos$, decimal Newton for $\Omega$) and compares each scaled monomial with the integer the certified scripts used. All 16 rows of the interval scripts agree within $1/2$, and all 8 runs of the original `search_e_pi.py` agree within $0.5$, inside the allowance $1.5$ that its certificate uses. This is a consistency check on the implementations, not part of the certificates.
 
+### Gel'fond pairs on three branches of $\log 2$ (complex relations)
+
+`search_branches.py` treats the complex pair directly. For $c=0,1,2$ put $x=\log2+c\,i\pi$ and $U=e^{ix}=2^ie^{-c\pi}$. By [Corollary 2 of the review note](../../research/working/review-and-second-attempt.md#1-gelfond-pairs-across-the-branches-of-the-logarithm-proved), at most one of these three pairs can be algebraically dependent. The search excludes, for each of them, every relation $P(x,U)=0$ with $P\in\mathbb Z[i][X,Y]$ nonzero of total degree at most 6 whose coefficients have real and imaginary parts of absolute value at most the listed bound.
+
+| Branch | $x$ | $U$ | Degree $\le$ | Monomials | Coefficient bound excluded |
+| --- | --- | --- | --- | --- | --- |
+| $c=0$ | $\log2$ | $2^i$ | 6 | 28 | 3,543,583,168,007 |
+| $c=1$ | $\log2+i\pi$ | $2^ie^{-\pi}$ | 6 | 28 | 3,901,702,634,090 |
+| $c=2$ | $\log2+2\pi i$ | $2^ie^{-2\pi}$ | 6 | 28 | 4,606,151,580,153 |
+
+```
+python3 search_branches.py 1 6 420        # about 100 s
+```
+
+Here each monomial contributes two lattice rows (for the real and imaginary part of its coefficient) and the lattice has two extra coordinates; the lattice-identity test uses the closed form $(1+\sum(p_m^2+r_m^2))^2$ for the Gram determinant. Monomials are enclosed by complex interval arithmetic with integer endpoints. `crosscheck_decimal.py` also covers these three runs.
+
 **Scope, unchanged.** Finite exclusions only. Shortest vectors have the generic size in every run; there is no near-relation in range.

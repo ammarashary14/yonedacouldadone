@@ -82,7 +82,7 @@ Apart from Lindemann–Weierstrass (algebraic inputs) and Nesterenko's theorem (
 
 ## 5. Further certified searches (checked)
 
-Nine more tuples were searched with the interval pipeline; no relation was found. Tables, commands and the independent cross-check are in the [verification README](../../verification/e-pi/README.md#third-batch-november-26). They include the three pairs $(\log a,\cos\log a)$ for $a=2,3,6$, which are equivalent to the Gel'fond pairs $(\log a,a^i)$ of Section 1 and of the two-line theorem.
+Nine more tuples were searched with the interval pipeline, and the three complex pairs of Corollary 2 for $a=2$ (branches $c=0,1,2$) were searched directly for relations with Gaussian-integer coefficients up to degree six; no relation was found. Tables, commands and the independent cross-check are in the [verification README](../../verification/e-pi/README.md#third-batch-november-26). They include the three pairs $(\log a,\cos\log a)$ for $a=2,3,6$, which are equivalent to the Gel'fond pairs $(\log a,a^i)$ of Section 1 and of the two-line theorem.
 
 ## What would change this assessment
 

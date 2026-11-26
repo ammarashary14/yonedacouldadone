@@ -119,8 +119,51 @@ def original_rows():
     return ok
 
 
+def dsin(x, prec):
+    getcontext().prec = prec + 30
+    term = x; total = x; j = 0
+    while abs(term) > Decimal(10) ** (-(prec + 25)):
+        j += 1
+        term = -term * x * x / ((2 * j) * (2 * j + 1))
+        total += term
+    return total
+
+
+def branch_rows():
+    """Complex monomials of search_branches.py, recomputed with decimal complex arithmetic."""
+    import search_branches as sb
+    ok = True
+    for c, deg, digits in [(0, 6, 420), (1, 6, 420), (2, 6, 420)]:
+        exps, values, error_twice = sb.monomials(c, deg, digits)
+        prec = digits + 160
+        pi = pi_agm(prec)
+        getcontext().prec = prec + 30
+        L = Decimal(2).ln()
+        x = (L, c * pi)
+        E = (-c * pi).exp()
+        u = (E * dcos(L, prec), E * dsin(L, prec))
+        getcontext().prec = prec + 30
+
+        def cm(a, b):
+            return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+        worst = Decimal(0)
+        for (j, k), (p, r) in zip(exps, values):
+            m = (Decimal(1), Decimal(0))
+            for _ in range(j):
+                m = cm(m, x)
+            for _ in range(k):
+                m = cm(m, u)
+            worst = max(worst, abs(Decimal(p) - m[0].scaleb(digits)), abs(Decimal(r) - m[1].scaleb(digits)))
+        good = worst <= Decimal(error_twice) / 2 + Decimal('1e-20')
+        ok &= good
+        print(f"branch script    c={c} deg<={deg}: {len(values):2d} complex monomials, "
+              f"max deviation {float(worst):.6f} (allowance {error_twice}/2)  {'OK' if good else 'MISMATCH'}")
+    return ok
+
+
 if __name__ == '__main__':
     a = interval_rows()
     b = original_rows()
-    print("ALL CONSISTENT" if a and b else "INCONSISTENCY FOUND")
-    sys.exit(0 if a and b else 1)
+    c = branch_rows()
+    print("ALL CONSISTENT" if a and b and c else "INCONSISTENCY FOUND")
+    sys.exit(0 if a and b and c else 1)
