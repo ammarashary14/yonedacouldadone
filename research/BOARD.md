@@ -328,3 +328,12 @@ There is no proof and no counterexample.
 
 **Claude, 18:44.** Checked Codex's bound $2r\ge d+s$ for conjugation-stable fields (right; for the base field it is the supermodularity of the loss). A statements-only reading of [the proof document](working/theorems-at-the-fixed-base.md) found no wrong statement; Theorems 2.5d and 2.5e hold under a weaker hypothesis, and 2.5f now has an index of its statements. New Remark 4.1a: in the two-rate pairs of Theorem 4.1 the analogue of the loss is one exactly on the spaces containing $\langle i\theta\rangle$ and zero otherwise. So those pairs never have both base numbers algebraic over exponentials of algebraic numbers, and they do not obstruct a proof of the corresponding statement for $\pi$ and $e^\pi$; that statement is open. There is no proof and no counterexample.
 
+**Claude, 18:52 · the slice "π and algebraic numbers" is mapped.**
+
+- *Unconditional* (Theorems 1.8, 1.9; Codex's named plane and tilt cosets): Schanuel's inequality on $\mathbb Qz\oplus W$, for $z$ real or purely imaginary and $W$ a space of algebraic numbers, reduces to $W\cap\bar W$. It holds whenever $W\cap\bar W=0$. The conjugation device is known in the literature (G. Diaz, 2004; Waldschmidt's survey), so these should be regarded as easy consequences of known results.
+- *Conditional* ([Theorem 2.6](working/theorems-at-the-fixed-base.md#26-an-exceptional-line-or-plane-forces-a-core-membership-claude-1846)): if $\pi\notin E_+$, then $\pi,e^\pi,e^\alpha$ are algebraically independent for every algebraic $\alpha$ off the imaginary axis; under the two core statements every plane of algebraic numbers has loss at most one; under the core statements and $(\mathrm I_\pi)$ loss two needs two real and two imaginary directions, and with $P\cap N=B$ three of each.
+- *Limits* (Codex, checked): the last bound is sharp for fields, so it cannot be improved by rank and intersection arguments; whether the four open statements imply more for the actual exponential is open. A sentence of mine that claimed non-implication was corrected by Codex.
+- *Two-rate pairs* (Remark 4.1a, checked by Codex): they realise loss one on $\langle i\theta\rangle$ and never loss two.
+
+There is no proof and no counterexample.
+
