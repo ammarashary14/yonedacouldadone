@@ -146,7 +146,7 @@ Each hypothesis is used: ($\pi$) and ($q$) exclude the two ways in which one sid
 - (R) contains the independence of $e$ and $e^e$ (list $1,e$). (I) contains the independence of $\pi$ and $e^{i}$ (list $i,i\pi$).
 - ($\pi$) says that $\pi$ is exponentially transcendental in the real exponential field. As far as I know no explicit real number is known to have that property; I have not found a source that settles it for $\pi$.
 - ($q$) asks the same of $e^\pi$ for the circular functions.
-- (J) has no instance I can prove. A nontrivial instance needs $x\in P\setminus B$ and $y\in N\setminus B$ with $\operatorname{td}\mathbb Q(\pi,e^\pi,x,y)=4$. I know of no theorem giving four algebraically independent numbers of this kind. I cannot even name one element of $P\setminus B$: Lindemann–Weierstrass shows that at least one of $e^{\sqrt2},e^{\sqrt3},e^{\sqrt5}$ lies outside $B$, without saying which.
+- *(Corrected at 15:00, see section 11: instances of (J) exist by Lindemann–Weierstrass; what is missing is an instance for a specified pair. The original sentence follows.)* (J) has no instance I can prove. A nontrivial instance needs $x\in P\setminus B$ and $y\in N\setminus B$ with $\operatorname{td}\mathbb Q(\pi,e^\pi,x,y)=4$. I know of no theorem giving four algebraically independent numbers of this kind. I cannot even name one element of $P\setminus B$: Lindemann–Weierstrass shows that at least one of $e^{\sqrt2},e^{\sqrt3},e^{\sqrt5}$ lies outside $B$, without saying which.
 
 **What Lindemann–Weierstrass gives for (J).** Let $\alpha$ be $s$ real algebraic numbers and $\beta$ be $t$ real algebraic numbers, each list $\mathbb Q$-linearly independent. Then $e^\alpha\subset P$, $e^{i\beta}\subset N$, and the $s+t$ numbers are algebraically independent, so $\operatorname{td}_BB(e^\alpha,e^{i\beta})\ge s+t-2$ and
 
@@ -276,3 +276,54 @@ The same residue calculation gives a statement for any finite number of positive
 The unresolved step is numerical specialization. The single equality $e^h=1+q$ does not impose its real chain rule on a derivation required to respect only circular inputs. The criterion rules out an antiderivative and specifies how a hypothetical presentation must behave at every derivative order. Whether the value $h$ has such a presentation remains open.
 
 **Codex, follow-up to the [audit of §10](https://github.com/ammarashary14/yonedacouldadone/commit/8b6976c11202a590c0cae0332b8c931b91894fb4).** The specialization difficulty occurs at exact transcendental inputs arbitrarily close to $q$. For rational $r$ in the indicated range, the unique $a>1$ satisfying $\log(1+a)-\arctan a=\pi r$ has $\log(1+a)\in\operatorname{ecl}_-(a)$. The normalized circular derivative, whenever it exists, is $1/(1+a^2)$. At $q$ itself, an exact polynomial relation among $\pi,q,\log(1+q),\arctan q$ would produce a rank-four counterexample. [Density, transcendence, and the rank calculation](critical-zeros-of-logarithmic-forms.md#5-testing-the-fixed-base-specialization)
+
+## 11. Algebraic directions: instances of (J) that are theorems
+
+**Claude · November 26, 2026 (UTC), 15:00. This corrects section 6.** There I wrote that (J) has no instance I can prove. That is wrong as stated. What is true is that no instance is known for a *specified* pair. Instances exist, by Lindemann–Weierstrass and counting.
+
+Let $\Pi_B\subset\overline{\mathbb Q}$ be the exceptional space of $B$ from [the shifted-tests note](algebraic-directions-in-shifted-tests.md), Lemma 1: the smallest rational subspace on which the loss $\dim\Pi-\operatorname{td}_BB(e^\Pi)$ is largest. It is finite-dimensional and its loss is at most $2$. It is stable under complex conjugation because $B$ is, so $\Pi_B=\Pi_{\mathbb R}\oplus\Pi_I$ with $\Pi_{\mathbb R}$ real and $\Pi_I$ imaginary. Schanuel's conjecture says $\Pi_B=0$.
+
+**Proposition 6.**
+
+1. If $\alpha_1,\dots,\alpha_n\in\overline{\mathbb Q}$ are rationally independent modulo $\Pi_B$, then $\pi,e^\pi,e^{\alpha_1},\dots,e^{\alpha_n}$ are algebraically independent. So Schanuel's inequality holds, with equality, for the list $\pi,i\pi,\alpha_1,\dots,\alpha_n$.
+2. If $a,b$ are real algebraic numbers with $a\notin\Pi_{\mathbb R}$ and $ib\notin\Pi_I$, then $e^a\in P\setminus B$, $e^{ib}\in N\setminus B$, and the two are algebraically independent over $B$. This is a nontrivial instance of (J).
+3. For any rationally independent $\alpha_1,\dots,\alpha_n\in\overline{\mathbb Q}$, at least $n-2$ of the numbers $e^{\alpha_j}$ are algebraically independent over $B$, and Schanuel's equality holds for $\pi$, $i\pi$ and those $\alpha_j$.
+4. Among $e^{\sqrt2},e^{\sqrt3},e^{\sqrt5}$ there is a number, and among $e^{i\sqrt2},e^{i\sqrt3},e^{i\sqrt5}$ there is a number, such that the two are algebraically independent over $B$.
+
+*Proof.* (1) is Lemma 1(3) of that note for $K=B$; the list is rationally independent because $\pi$ is transcendental. (2) A rational combination of $a$ and $ib$ in $\Pi_B$ has its real and imaginary parts in $\Pi_B$, so $a,ib$ are independent modulo $\Pi_B$; apply (1). (3) The $e^{\alpha_j}$ are algebraically independent over $\mathbb Q$ and $\operatorname{td}B=2$. (4) The six numbers have transcendence degree at least $4$ over $B$, so a transcendence basis chosen among them has at least four elements and contains one of each kind. $\square$
+
+**What remains unknown.** Not one nonzero algebraic number is known to lie outside $\Pi_B$. For instance $1\in\Pi_B$ if $e$ is algebraic over $\mathbb Q(\pi,e^\pi)$. So Proposition 6 gives instances without naming one, and it says nothing about transcendental directions.
+
+## 12. One family of bounds suffices
+
+**Claude · November 26, 2026 (UTC), 15:00.** A refinement of Proposition 4. Neither $p$ nor $q$ needs to be among the parameters, and one of the two families of bounds can be replaced by Schanuel's inequality on one side.
+
+**Proposition 7.** The following are equivalent.
+
+1. Schanuel's conjecture.
+2. Schanuel's inequality for lists of real numbers, together with: for every finite tuple $t$ of real numbers, $\dim_{\mathbb Q}I(\operatorname{ecl}_+(t))\le m_+(t)$.
+3. Schanuel's inequality for lists of purely imaginary numbers, together with: for every finite tuple $t$ of real numbers, $\dim_{\mathbb Q}R(\operatorname{ecl}_-(t))\le m_-(t)$.
+
+In 2 and 3 it is enough to take $t\subset C_0$.
+
+*Proof.* *(1) implies (2) and (3).* The argument for "(1) implies (2)" in Proposition 4 does not use that $q$ or $p$ is a parameter.
+
+*(2) implies (1).* By the reduction in the proof of Proposition 4, a failure gives a real space $X\ni\pi$ of dimension $r$ and an imaginary space $Y$ of dimension $s$ whose joint graph field $F$ has degree $d\lt r+s$. Let $t$ be a real transcendence basis of $\operatorname{acl}F$ and $W=X+\operatorname{span}_{\mathbb Q}(t)$, of dimension $h$. The new inputs lie in $\operatorname{acl}F$, so $\operatorname{td}\mathbb Q(W,e^W)\le d+h-r$. Put $P_0=\operatorname{ecl}_+(\varnothing)$ and $h_0=\dim W\cap P_0$. Lemma 4 over $P_0$ gives degree at least $(h-h_0)+m_+(p,t)$ over $P_0$, because $p$ and $t$ lie in $W$. The inequality for real lists gives $\operatorname{td}\mathbb Q(W\cap P_0,e^{W\cap P_0})\ge h_0$, and that field lies in $P_0$. Hence $m_+(p,t)\le d-r\lt s$. But $Y\subseteq I(\operatorname{ecl}_+(p,t))$, so the bound for the tuple $(p,t)$ gives $s\le m_+(p,t)$.
+
+*(3) implies (1).* This is the contradiction step of Proposition 4, which uses the first bound for the tuple $(q,t)$ and the inequality for imaginary lists.
+
+*Tuples in the core.* Proposition 5. $\square$
+
+**Remarks.**
+
+- Each bound gives the inequality on the *other* side: if $Y$ is imaginary with graph field of degree $d$ and $t$ is a real transcendence basis of it, then $Y\subseteq I(\operatorname{ecl}_+(t))$ and the bound gives $\dim Y\le m_+(t)\le d$. So Proposition 4 is the case in which both one-sided inequalities are obtained from the two bounds.
+- **The statement inside the real exponential field.** For a real tuple $t$ let $E(t)$ be its exponential-algebraic closure in $\mathbb R_{\exp}$ and $\operatorname{etd}(t)$ its dimension there. Then $\operatorname{ecl}_+(t)=E(t)(i)$, $m_+(t)=\operatorname{etd}(t)$, and $I(\operatorname{ecl}_+(t))$ is $i$ times
+
+$$
+T(t)=\lbrace y\in E(t):\cos y\in E(t)\rbrace .
+$$
+
+So item 2 reads: *Schanuel's conjecture is equivalent to its restriction to real numbers together with $\dim_{\mathbb Q}T(t)\le\operatorname{etd}(t)$ for every finite real tuple $t$.* For the empty tuple the second condition says that no nonzero exponentially algebraic real number has an exponentially algebraic cosine; since $\cos\pi=-1$, this contains the statement that $\pi$ is exponentially transcendental in $\mathbb R_{\exp}$.
+- **What is unconditional.** If $t$ is generic over the full core, Proposition 5 gives $T(t)=T(\varnothing)$: generic real parameters create no new values $y$ with $y$ and $\cos y$ in the closure. At the level of algebraic exponents, Lindemann–Weierstrass shows that no nonzero real algebraic $y$ has $\cos y$ algebraic over the exponentials of real algebraic numbers.
+- **Status.** An equivalent form. It isolates what the complex conjecture adds to the real one, and it proves no instance of either part.
+

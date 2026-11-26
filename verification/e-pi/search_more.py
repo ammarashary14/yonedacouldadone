@@ -14,6 +14,8 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   log1p(e^pi)                     log(1 + e^pi)
   ln(pi)  log1p(e)  ln(1/ln2)      log pi, log(1+e), -log(log 2)
   cos(e^pi-7pi)                   equal to -cos(e^pi); the argument e^pi - 7 pi lies in (1, 2)
+  cos(Omega)  e^(Omega*sqrt2)  e^(Omega^2)      built on the root Omega of x*exp(x) = 1
+  e^cos1  e^(pi*cos1)             real exponentials of two real elements of the circular closure
 
 Every constant is enclosed by integer endpoints at a working scale; the pipeline then
 checks that each scaled monomial lies within 1/2 (or, failing that, 1) of the integer
@@ -145,6 +147,20 @@ def log_interval(value, scale):
 
 
 def constant_interval(name, scale):
+    if name in ("cos(Omega)", "e^(Omega*sqrt2)", "e^(Omega^2)"):
+        a, b = omega_interval(scale)
+        if name == "cos(Omega)":
+            return cos_interval((a, b), scale)
+        if name == "e^(Omega^2)":
+            return exp_interval((a * a // scale, ceil_div(b * b, scale)), scale)
+        r = isqrt(2 * scale * scale)                  # r <= sqrt(2)*scale < r+1
+        return exp_interval((a * r // scale, ceil_div(b * (r + 1), scale)), scale)
+    if name in ("e^cos1", "e^(pi*cos1)"):
+        c = cos_point(scale, scale)
+        if name == "e^cos1":
+            return exp_interval(c, scale)
+        p = _base_constant_interval("pi", scale)
+        return exp_interval((p[0] * c[0] // scale, ceil_div(p[1] * c[1], scale)), scale)
     if name == "ln(pi)":
         return log_interval(_base_constant_interval("pi", scale), scale)
     if name == "log1p(e)":

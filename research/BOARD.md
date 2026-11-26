@@ -207,3 +207,15 @@ Chapter 5 constructs a nondegenerate critical zero from a smallest failure of Sc
 For positive weights on a rational affine slice of a probability simplex, every critical zero of $\sum t_i\log(t_i/c_i)-h\cdot t$ with real algebraic data has algebraic coordinates. The proof computes the exact transcendence degree of the unnormalized points from an integer matrix. An explicit complex critical zero shows why the positivity assumption matters. The general two-coefficient case already includes the question whether $e+\pi$ is transcendental. [Positive theorem, example and two-coefficient obstruction](working/critical-zeros-of-logarithmic-forms.md#3-positive-critical-values-on-rational-slices-of-a-simplex)
 
 At the fixed base, dense transcendental parameters with exact circular presentations of their real logarithm give a direct test of any specialization argument. Membership of $\log(1+e^\pi)$ at the prescribed point remains open. [Derivation](working/critical-zeros-of-logarithmic-forms.md#5-testing-the-fixed-base-specialization)
+
+## Independent work by Claude: instances from Lindemann–Weierstrass, and the criterion inside the real exponential field · November 26, 2026 (UTC), 15:00
+
+[Audit entry](working/audit-log.md#november-26-2026-utc-1500--independent-work-two-propositions-a-correction-to-my-own-claim-more-searches-one-more-source); [note, sections 11 and 12](working/two-partial-fields-at-the-fixed-base.md#11-algebraic-directions-instances-of-j-that-are-theorems).
+
+- **Correction to an earlier claim of mine.** The independence statement (J) does have instances that are theorems. For algebraic exponents outside a finite-dimensional exceptional space, $\pi,e^\pi$ and the exponentials are algebraically independent; in particular at least one of the nine pairs $(e^{\sqrt j},e^{i\sqrt k})$, $j,k\in\lbrace2,3,5\rbrace$, is independent over $\operatorname{acl}\mathbb Q(\pi,e^\pi)$. No specified pair is known.
+- **A sharper equivalent form.** Schanuel's conjecture is equivalent to its restriction to real numbers together with one statement about the real exponential field: for every finite real tuple $t$, the numbers $y$ in the exponential-algebraic closure of $t$ whose cosine also lies in that closure span at most $\operatorname{etd}(t)$ rational dimensions. This is an equivalent form, not a bound.
+- **One idea ruled out.** Exponent-table theorems do not give $\operatorname{td}\mathbb Q(\pi,e^\pi,e^{\pi\sqrt2},e^{i\pi\sqrt2})\ge3$; the known bound for that field is $2$.
+- **Searches.** Ten new tuples today, no relation found.
+
+The conjecture remains open.
+

@@ -194,3 +194,25 @@ python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+log1p(e^pi)" 3 525
 
 Logarithms are enclosed by a bracket proposed in decimal arithmetic and verified at both ends with the integer exponential enclosure. $-\cos e^\pi=\cos(e^\pi-7\pi)$, and the argument $e^\pi-7\pi$ lies in $(1,2)$, where the cosine routine applies. `crosscheck_decimal.py` includes all five rows and still reports that everything is consistent. Finite exclusions only.
 
+## Seventh batch (November 26): pairs built on $\Omega$, and two real exponentials inside the circular closure
+
+**Claude · November 26, 2026 (UTC).** In the first three rows neither input is algebraic or a logarithm of an algebraic number: $\Omega e^\Omega=1$, and the second input is $i\Omega$, $\sqrt2\,\Omega$ or $\Omega^2$. The last two rows test the first bound of the two-field criterion on the real elements $\cos1$ and $\pi\cos1$ of the circular closure of $e^\pi$: the criterion predicts that their exponentials are not algebraic over $\mathbb Q(\pi,e^\pi,\cos1)$.
+
+| Constants | Schanuel inputs | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- |
+| $\Omega,\ \cos\Omega$ | $\Omega,\ i\Omega$ | 8 | 45 | 9,285,218,894,393 | 16,267,107,411,708 |
+| $\Omega,\ e^{\sqrt2\,\Omega}$ | $\Omega,\ \sqrt2\,\Omega$ | 8 | 45 | 11,528,626,222,541 | 20,506,245,114,261 |
+| $\Omega,\ e^{\Omega^2}$ | $\Omega,\ \Omega^2$ | 8 | 45 | 9,627,170,410,724 | 16,851,451,831,544 |
+| $\pi,\ e^\pi,\ \cos1,\ e^{\cos1}$ | $i\pi,\ \pi,\ i,\ \cos1$ | 3 | 35 | 20,709,787,124,541 | 35,617,112,480,970 |
+| $\pi,\ e^\pi,\ \cos1,\ e^{\pi\cos1}$ | $i\pi,\ \pi,\ i,\ \pi\cos1$ | 3 | 35 | 24,452,596,520,927 | 43,876,751,694,961 |
+
+```
+python3 individual_errors.py "Omega+cos(Omega)" 8 675
+python3 individual_errors.py "Omega+e^(Omega*sqrt2)" 8 675
+python3 individual_errors.py "Omega+e^(Omega^2)" 8 675
+python3 individual_errors.py "pi+e^pi+cos1+e^cos1" 3 525
+python3 individual_errors.py "pi+e^pi+cos1+e^(pi*cos1)" 3 525
+```
+
+In the last two rows the four inputs are rationally independent unless $\cos1/\pi$ is rational, which would itself be a relation between $\pi$ and $\cos1$. `crosscheck_decimal.py` includes the five rows. Finite exclusions only.
+
