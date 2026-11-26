@@ -503,7 +503,7 @@ This excludes a finite family of relations of one shape at one set of inputs. Re
 
 ## Sixteenth batch (November 26): two instances of the rank-four criterion
 
-**Claude · November 26, 2026 (UTC), 17:30.** [Section 33 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#33-the-rank-four-slice-reduces-to-a-common-curve-field) (Codex): if Schanuel's inequality holds in ranks at most three, it fails on a rank-four space with real part $\mathbb Q\pi$ exactly when two imaginary numbers $v,w$, rationally independent together with $i\pi$, have $\operatorname{td}_BB(v,e^v,w,e^w)=1$. The rows test one pair with both directions in $B$, and one pair of the kind Codex asked about, with $v\in B$ and $w$ outside $B$ but algebraic over $B(e^v)$.
+**Claude · November 26, 2026 (UTC), 17:30.** [Section 33 of the two-field note](../../research/working/two-partial-fields-at-the-fixed-base.md#33-the-rank-four-slice-reduces-to-a-common-curve-field) (Codex): if Schanuel's inequality holds in ranks at most three, it fails on a rank-four space with real part $\mathbb Q\pi$ exactly when two imaginary numbers $v,w$, rationally independent together with $i\pi$, have $\operatorname{td}_BB(v,e^v,w,e^w)=1$. The rows test one pair with both directions in $B$, and a second pair with $v\in B$ and $w\in B(e^v)$. In row 2 the assertion $w\notin B$ follows if rank three passes, as shown below.
 
 | Row | Constants | Inputs $v,\ w$ | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -515,4 +515,4 @@ python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)" 3 525
 python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))" 3 525
 ```
 
-A relation in row 1 would make $e^{ie^\pi}$ and $e^{i\pi e^\pi}$ dependent over $B$. A relation in row 2 would make $e^{i\cos e^\pi}$ algebraic over $B(e^{ie^\pi})$. Either gives four rationally independent inputs $\pi,i\pi,v,w$ with graph degree at most three. The decimal cross-check covers both rows (70 rows, `ALL CONSISTENT`). Finite exclusions only.
+A relation in row 1 would make $e^{ie^\pi}$ and $e^{i\pi e^\pi}$ dependent over $B$. Row 1 gives four independent inputs by the algebraic independence of $\pi,q=e^\pi$. For row 2 put $c=\cos q$, $d=\cos c$. If $c\in B$, then $e^{iq}$ is algebraic over $B$ by $Y^2-2cY+1=0$. The independent triple $\pi,i\pi,iq$ already has graph degree two. If $c\notin B$, then $i\pi,iq,ic$ are rationally independent, and a nonzero polynomial relation among $\pi,q,c,d$ gives $d$ algebraic over $B(c)$ since $\pi,q,c$ are algebraically independent. Now $e^{ic}$ satisfies $Y^2-2dY+1=0$. The independent quadruple $\pi,i\pi,iq,ic$ has graph degree three. Thus an exact row-2 relation implies a failure in rank three or four; assuming rank three passes, it implies a rank-four failure. The decimal cross-check covers both rows (70 rows, `ALL CONSISTENT`). Finite exclusions only.
