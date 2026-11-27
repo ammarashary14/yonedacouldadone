@@ -86,6 +86,42 @@ $$
 $$
 Its degree is at most $d$ and its height is at most $B_d$ for all large $d$. At $X=x,v$, the two exact targets cancel $X^d-1$; the remaining errors are at most a fixed multiple of $\exp(-c_5L_D^{3/2})$. The squarefree argument supplies the strict lower inequality. This proves the all-degree assertion. Raising this exponent to a fixed positive multiple of $d^2$ while preserving $a\ne0$ would settle the two-logarithm case.
 
+## A linear exponent in every sufficiently large degree
+
+**Codex.** Put $v=x+y$ and $B=B_d=(d+1)^d$. For every fixed $0<c<1/8$ and every sufficiently large $d$ there exists $P\in\mathbb Z[X,Y]$ of total degree at most $d$ satisfying
+$
+ P(X,0)=a(X^d-1),\qquad 0\ne a\in\mathbb Z,\qquad H(P)\le B,\qquad
+ 0<\max\{|P(x,y)|,|P(v,y)|\}\le B^{-cd}.
+$
+The earlier construction fixes $a=1$ and achieves an exponent of order $\sqrt{d\log(d+1)}$. Allowing the nonzero integer $a$ to vary gives the linear exponent here.
+
+**Finding a common degree.** Fix $c<c_1<1/8$, set $H=\lfloor\sqrt{B/3}\rfloor$ and let $I=\{1,\ldots,d\}$. For $w=0,1$, call $e\in I$ good for $w$ if some integer polynomial $F$ of total degree at most $e$ and height at most $H$ satisfies
+$
+ F(X,0)=a_e(X^e-w),\qquad a_e\ne0,\qquad
+ \max\{|F(x,y)|,|F(v,y)|\}\le B^{-c_1d}.
+$
+For each $w$ more than half of $I$ is good. Otherwise choose a set $S$ of $s=\lceil d/2\rceil$ bad indices. Consider both evaluations of each of the $(H+1)^s$ formal sums
+$
+ \sum_{j\in S} b_jY^{d-j}(X^j-w),\qquad b_j\in\{0,\ldots,H\}.
+$
+Their evaluation pairs lie in a square of side $O(d H C^d)$ for a fixed $C>1$. Divide each side into $\lfloor(H+1)^{s/2}/2\rfloor$ equal intervals. Two distinct coefficient vectors fall in the same small square, so for their difference the two absolute values are at most
+$
+ O(d H C^d)(H+1)^{-s/2}\le B^{-d/8+O(1)}\le B^{-c_1d}.
+$
+The difference has a largest index $e\in S$ with nonzero coefficient. Divide it by the common factor $Y^{d-e}$. Every remaining term is a multiple of $Y^{e-j}(X^j-w)$ and has degree at most $e$. These terms occupy distinct powers of $Y$, and $j>0$, so the height is at most $H$. Only the $e$ term survives at $Y=0$, giving $a_e(X^e-w)$ with $a_e\ne0$. Division preserves the error bound because $y=\log 3>1$. Thus $e$ is good, a contradiction. The two sets of good indices consequently meet.
+
+**Prescribing the boundary.** At a common index $e$, choose witnesses $F_0,F_1$ with boundary coefficients $a_0,a_1$. Take
+$
+ P=a_1(X^{d-e}-1)F_0+a_0 F_1 .
+$
+The identity $(X^{d-e}-1)X^e+(X^e-1)=X^d-1$ gives the desired boundary with $a=a_0a_1$. The total degree is at most $d$ and $H(P)\le3H^2\le B$ for large $d$. At both arguments the upper bound is $H(C^d+2)B^{-c_1d}\le B^{-cd}$ for large $d$.
+
+For a direct check of strict positivity, form $D=(P(X+Y,Y)-P(X,Y))/Y$. At $Y=0$ the pair $(P,D)$ specializes to $(a(X^d-1),adX^{d-1})$. These polynomials are coprime and retain their respective $X$-degrees $d,d-1$. Hence $\operatorname{Res}_X(P,D)$ is an integer polynomial in $Y$ with nonzero constant term. Since $y$ is transcendental, the resultant is nonzero at $y$. Vanishing at both original arguments would give a shared root $X=x$ of $P(X,y),D(X,y)$.
+
+If the boundary may be any squarefree polynomial of degree $d$, one gets every fixed $c<1/2$ by the same argument. Use only $w=1$, all $d$ indices and $H=\lfloor B/3\rfloor$. One collision gives a nonzero boundary $a_e(X^e-1)$ and errors at most $O(d H C^d)(H+1)^{-d/2}$. For $e<d$ multiply by $X^{d-e}-2$. Its roots are simple and have modulus greater than one, so the product boundary is squarefree of degree $d$. For $e=d$ use the witness itself. The height stays at most $3H$, and the extra evaluation factor is $\exp(O(d))$. The resultant proof applies to any such boundary, since its derivative is coprime to it.
+
+**Where the arithmetic must enter.** The construction works with any fixed real $x$ and any fixed transcendental $y>1$. In particular it reaches the same exponent at $x=y^2$, where the two coordinates satisfy an explicit algebraic relation. For the logarithm pair, the dependence estimate above would give $-\log\max(|P(x,y)|,|P(v,y)|)=O_G(d^3)$ for these boundary witnesses. The linear exponent guarantees a lower bound $c d^2\log(d+1)$ on that negative logarithm. It would suffice to make the negative logarithm divided by $d^3$ unbounded, even along a subsequence. A fixed positive multiple of $d^2$ in the exponent of $B$ would do this. This proof leaves that step open.
+
 ## Finite certificates
 
 The [data and integer checker](../../verification/two-logarithm-polynomial-test/verify.py) verify the one-point test in every degree from 1 through 15. At degree 15 one polynomial has height $68{,}703{,}323{,}226$ and value strictly between $9.377\cdot10^{-1370}$ and $9.378\cdot10^{-1370}$. The restricted two-point test passes at degrees 6, 8 and 10 with $a\ne0$. At degree 10 the two values are positive and less than $8.427\cdot10^{-213}$ and $3.645\cdot10^{-213}$, respectively.
