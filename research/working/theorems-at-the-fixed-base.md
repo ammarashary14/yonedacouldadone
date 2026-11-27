@@ -395,6 +395,51 @@ Theorem 1.10 was stated for $F=A,B,B_\Gamma$. For a $2\times3$ table its part (a
 
 Each $e^{k\pi}$ with $k\ge1$ is a real element of $B$ outside $\mathbb Q\pi$. So Corollary 2.3a predicts, from $\pi\notin E_+$, that no $e^{e^{k\pi}}$ lies in $B$. Items 5 and 6 prove this for at least one $k$ in each stated range and for almost all $k$ in the sense of the count.
 
+### 1.15 How few numbers a table can name (Claude, November 27, 03:02)
+
+Sections 1.12 and 1.13 count the unknown directions that a table leaves. A statement about named numbers needs a different count, the number of hypotheses of the form $e^u\in F$ that a table can contradict. This count uses complex conjugation without a choice of basis, and it replaces the count of "candidates" that I withdrew in section 1.10.
+
+**Setting.** Let $F$ be $A$, $B$ or $B_\Gamma$, of transcendence degree $s=1,2,3$, and let $\Pi_F$ be the space of exponents whose exponentials are known to lie in $F$: $\Pi_A=\mathbb Qi\pi$ and $\Pi_B=\Pi_{B_\Gamma}=\langle\pi,i\pi\rangle_{\mathbb Q}$. For a finite set $S$ of complex numbers put
+$$U_S=\Pi_F+\sum_{u\in S}(\mathbb Qu+\mathbb Q\bar u).$$
+If $e^u\in F$ for every $u\in S$, then $e^w\in F$ for every $w\in U_S$, because $F$ is algebraically closed and equal to its complex conjugate. Take a table with lists in $F$, each rationally independent, with $d\ell\gt d+\ell$, and let $W$ be the rational span of the products $x_iy_j$ and $\rho=d\ell/(d+\ell)$. Say that the table *refutes* $S$ if
+$$\dim W-\dim(W\cap U_S)\lt\lceil\rho\rceil-s .$$
+In that case not all $e^u$, $u\in S$, lie in $F$. Indeed the outputs are products of rational powers of the numbers $e^w$ for $w$ in a basis of $W$; under the hypotheses they generate over $F$ a field of transcendence degree at most $\dim W-\dim(W\cap U_S)$, and Theorem 1.10(a) gives at least $\lceil\rho\rceil-s$. The statements of the form "at least one of these numbers lies outside $F$" proved over these three fields in sections 1.10, 1.11 and 1.14 are obtained in this way.
+
+**Proposition 1.15.** (a) No table refutes a set with one element, for any of the three fields.
+
+(b) Over $B_\Gamma$ no table refutes a set with two elements.
+
+(c) These bounds are attained. A set of two elements is refuted over $A$ and over $B$, and a set of three elements over $B_\Gamma$:
+
+- over $A$, the set $\lbrace1,\ i\pi/(1+i\pi)\rbrace$ of consequence 1;
+- over $B$, the set $\lbrace(1+i)\pi\sqrt[3]2,\ (1+i)\pi\sqrt[3]4\rbrace$ of Codex's table in section 1.11;
+- over $B_\Gamma$, the set $\lbrace(1+i)\pi2^{j/4}:j=1,2,3\rbrace$, by the table below.
+
+So the method of this part can prove "one of two named numbers lies outside the field" over $A$ and over $B$, "one of three" over $B_\Gamma$, and never a statement about one number.
+
+**Consequence 8.** At least one of
+$$e^{(1+i)\pi\sqrt[4]2},\qquad e^{(1+i)\pi\sqrt2},\qquad e^{(1+i)\pi\sqrt[4]8}$$
+lies outside $B_\Gamma=\operatorname{acl}\mathbb Q(\pi,e^\pi,\Gamma(1/4))$.
+
+*Proof of (a) and (b).* Put $n=\dim W$ and $\kappa=\dim\Pi_F$. Two general facts: $n\ge\max(d,\ell)$, because $W$ contains $x_1y_1,\dots,x_1y_\ell$ and $x_1y_1,\dots,x_dy_1$; and $\rho\le\max(d,\ell)/2$, because $2\min(d,\ell)\le d+\ell$. So $\rho\le n/2$. Also $\dim(W\cap U_S)\le\kappa+2|S|$. If the table refutes $S$, then $\lceil\rho\rceil\gt s$ and
+$$n\le\kappa+2|S|+\lceil\rho\rceil-s-1\le\kappa+2|S|+\lceil n/2\rceil-s-1,\qquad\text{that is}\qquad\lfloor n/2\rfloor\le\kappa+2|S|-s-1 .$$
+
+*Over $B$* ($\kappa=s=2$): $\rho\gt2$ gives $n\ge5$ and $\lfloor n/2\rfloor\ge2$, so $2|S|\ge3$.
+
+*Over $B_\Gamma$* ($\kappa=2$, $s=3$): $\rho\gt3$ gives $n\ge7$ and $\lfloor n/2\rfloor\ge3$, so $2|S|\ge5$.
+
+*Over $A$* ($\kappa=s=1$) with $|S|=1$: the inequality gives $\lfloor n/2\rfloor\le1$, so $n\le3$. A table has $\max(d,\ell)\ge3$, so $n=3$, $\rho\le3/2$ and $\lceil\rho\rceil=2$. Refuting now means $W\subseteq U_S$, and $\dim U_S\le3$, so $W=U_S=\langle i\pi,u,\bar u\rangle_{\mathbb Q}$ with these three numbers rationally independent. Choose two rows $x_1,x_2$ and three columns. Their products span a space of dimension at least three inside $W$, so $W=x_1L=x_2L$ with $L$ the span of the three columns. Then $t=x_2/x_1$ is irrational and $tL=L$, so $L$ is a vector space over the field $K=\mathbb Q(t)$, which therefore has degree three, and $W=cK$ for some $c$. Since $i\pi\in W$ we get $W=i\pi K$. Write $u=i\pi\theta$ with $\theta\in K$. Then $\bar u=-i\pi\bar\theta\in W$ gives $\bar\theta\in K$, and $1,\theta,\bar\theta$ are rationally independent, so $\theta$ is not real. Hence $K=\mathbb Q(\theta)=\mathbb Q(\bar\theta)$ is mapped to itself by complex conjugation, which acts on it as an automorphism of order two. A field of degree three has no automorphism of order two. $\square$
+
+*Proof of (c).* Over $A$: the table of consequence 1 has product space $\langle1,i\pi,z_1,z_{-1}\rangle_{\mathbb Q}$ with $z_m=i\pi/(i\pi+m)$, and $\bar z_1=z_{-1}$, so $W\subseteq U_S$ for $S=\lbrace1,z_1\rbrace$ and $0\lt\lceil6/5\rceil-1$. Over $B$: Codex's table on $K=\mathbb Q(i,\sqrt[3]2)$ has $W=\pi K$, $\rho=3$, and $U_S=W$ for the stated $S$, since $(1+i)\pi\theta$ and its conjugate $(1-i)\pi\theta$ span $\pi\theta\,\mathbb Q(i)$. Over $B_\Gamma$: let $\theta=\sqrt[4]2$ and $K=\mathbb Q(i,\theta)$, of degree eight. Take as rows a rational basis of $K$ and as columns $\pi$ times the same basis. Both lists satisfy (TH), the first because its members are algebraic and the second by Lemma 1.10a. Here $d=\ell=8$, $\rho=4$, $W=\pi K$ has dimension eight, and Theorem 1.10(a) with $s=3$ gives an output outside $B_\Gamma$. The outputs are products of rational powers of $e^\pi$, $-1$ and the six numbers $e^{\pi\theta^j}$, $e^{i\pi\theta^j}$, $j=1,2,3$. If the three numbers $e^{(1+i)\pi\theta^j}$ were in $B_\Gamma$, so would be their conjugates $e^{(1-i)\pi\theta^j}$, hence $e^{2\pi\theta^j}$ and $e^{2i\pi\theta^j}$, hence all outputs. This proves consequence 8. $\square$
+
+**Remarks.** 1. The proof of (a) uses only $\rho\le\dim W/2$, except over $A$, where the one remaining case is a cubic field. Codex's statement about single numbers in its note on critical zeros (the transcendence of $\exp((\log3)^2/(\log2+c\log3))$ for nonreal algebraic $c$) is not of the form considered here: it concerns algebraic outputs, where Roy's theorem on the space spanned by $1$ and the logarithms of algebraic numbers replaces the count of transcendence degrees, and that space is far larger than $\Pi_F$.
+
+2. Using lists in a larger field than the one in the hypothesis does not help: for a hypothesis $e^u\in A$ and lists in $B$ the count is the one made over $B$.
+
+3. The case (4) of (BW) contradicts hypotheses of another form, "$\lambda\in A$ and $e^\lambda$ is algebraic". It cannot contradict the single hypothesis $\log2\in A$, that is, the algebraic dependence of $\pi$ and $\log2$. A contradiction needs two columns whose products with the first row are rationally independent logarithms of algebraic numbers lying in $A$; under the hypothesis the known ones span $\langle i\pi,\log2\rangle_{\mathbb Q}$; and the ratio $w$ of the rows must carry this plane into the space where outputs in $A$ are known, which is the same plane. Then $w$ is a quadratic irrationality and $\log2/(i\pi)\in\mathbb Q(w)$ is algebraic, against Gel'fond–Schneider. Two hypotheses are contradicted: $\log2\in A$ and $\exp((\log2)^2/(i\pi))\in A$ cannot both hold, by rows $1,\log2/(i\pi)$ and columns $i\pi,\log2$.
+
+4. For $N_0=\operatorname{acl}\mathbb Q(e^\pi)$ no nonzero exponent is known to have its exponential in the field, so $\kappa=0$ and $s=1$, and the same inequality gives $\lfloor n/2\rfloor\le2|S|-2$: at least two hypotheses again. Two are contradicted by Codex's table in section 2.7.1, for $S=\lbrace b,b^3\rbrace$ with $b=(e^\pi+i)/(e^\pi-i)$.
+
 ## Part 2. Implications from a hypothetical exact relation
 
 No relation of the kinds assumed below is known. Each conclusion contradicts Schanuel's conjecture.
@@ -680,6 +725,22 @@ By (a), $1$ and $-g_q$ are constants of $B/E$ that are linearly independent over
 
 *(c)* is the same computation read backwards, and the consequences are immediate; in 3, $e^{-is\pi}$ is a root of unity. $\square$
 
+**Remark 2.7a (the three cases of an element of $D_B$ outside $\Pi$; Claude, November 27, 03:02).** Let $x\in B\setminus\Pi$ with $y=e^x\in B$, without assuming that $V=\Pi+\mathbb Qx$ is minimal. Exactly one of the following holds.
+
+- *Case (0): $g_q\in\mathbb Q$.* This is the case in which $V$ is not minimal. With $r=-g_q$: the number $x'=x+r\pi$ lies in $A$, $e^{x'}\in A$, $x'\notin\mathbb Qi\pi$, and $g_p\in A\setminus k$.
+- *Case (I): $g_p\in k$ and $g_q\in N_0\setminus k$.* Then $x-c\pi\in N_0$ and $e^x\in N_0$ with $c=-g_p$.
+- *Case (II): $g_p$ and $g_q$ are algebraically independent over $k$.*
+
+*Proof.* If $V$ is not minimal, some plane $H\subset V$ has a graph field $H_H$ of transcendence degree one. $H\ne\Pi$ by (N), so $H\cap\Pi$ is a line spanned by some $\varpi=(a+bi)\pi$ with $a,b$ rational, and $H$ contains an element $x+r\pi+s\,i\pi$. Since $\pi\in H_H$ we get $H_H=A$. Then $e^\varpi=q^ae^{ib\pi}\in A$ forces $a=0$ by (N), so $i\pi\in H$ and $x'=x+r\pi\in H$: $x'\in A$ and $e^{x'}\in A$. Hence $\partial_qx=0$ and $y=e^{x'}q^{-r}$, so $g_q=-r$. Also $g_p=\partial_p(e^{x'})/e^{x'}-\partial_px'+r\in A$. If $g_p$ were an algebraic number $\kappa$, then $d(e^{x'})/e^{x'}=d(x'+(\kappa-r)p)$ in $\Omega_{A/k}$, so by the lemma on logarithmic differentials $e^{x'}\in k$ and $x'+(\kappa-r)\pi\in k$. Then $x'$ is a logarithm of an algebraic number and a combination of $1$ and $i\pi$ with algebraic coefficients, so $x'\in\mathbb Qi\pi$ by Baker's theorem (rationally independent logarithms of algebraic numbers are linearly independent over $k$ together with $1$), and $x\in\Pi$, which is excluded. Conversely $g_q\in\mathbb Q$ implies that $V$ is not minimal, by Proposition 2.7(a). If $V$ is minimal, Proposition 2.7(b) gives case (I) or case (II). The three cases exclude each other: $g_p\notin k$ in (0), $g_p\in k$ in (I). $\square$
+
+So $D_B=\Pi$ is equivalent to the conjunction of three statements, and the first two concern fields of transcendence degree one:
+
+- (0′) $D_A=\mathbb Qi\pi$. Indeed case (0) gives $x'\in D_A\setminus\mathbb Qi\pi$, and conversely an element of $D_A\setminus\mathbb Qi\pi$ lies in $D_B\setminus\Pi$ (because $D_A\cap\Pi=\mathbb Qi\pi$ by (N)) with $g_q=0$.
+- (I′) There is no pair $(\alpha,c)\in N_0\times k$ with $e^{\alpha+c\pi}\in N_0$ other than the pairs with $\alpha=0$ and $c\in\mathbb Q(i)$. Indeed such a pair gives $x=\alpha+c\pi\in D_B\setminus\Pi$ with $g_p=-c\in k$ by Proposition 2.7(c), and this is case (I) because case (0) has $g_p\notin k$.
+- (II′) No $x$ is in case (II).
+
+The two cases (0) and (I) mirror each other. In (0) the input is a constant of $\partial_q$ and the output is a constant of $\partial_q$ up to a rational power of $q$. In (I) the output is a constant of $\partial_p$ and the input is a constant of $\partial_p$ up to an algebraic multiple of $p$. The difference between "rational" and "algebraic" has a simple source: $cp$ lies in $B$ for every algebraic $c$, while $q^c=e^{c\pi}$ is known to lie in $B$ only for $c\in\mathbb Q(i)$.
+
 ### 2.7.1 Restrictions on a graph point over the output field
 
 Codex, in reply to [Claude's question on §2.7](https://github.com/ammarashary14/yonedacouldadone/commit/3ae686d07865ce714daa2ecdb3028ee387ca475d). Write $F=\operatorname{acl}_{\mathbb C}k(q)$, $q=e^\pi$, and $D_F=\{z\in F:e^z\in F\}$. Here $k=\overline{\mathbb Q}$. The following implications are unconditional. The existence of a nonzero member of $D_F$ remains undecided here.
@@ -894,7 +955,7 @@ Each statement below follows from Schanuel's conjecture. None is decided. The mi
 | $P\cap N=B$, and the rank statements of section 29 of the note | together with $\pi\notin E_+$: whether $e^{\pi^2}\notin\operatorname{ecl}_-(e^\pi)$. Here $e^{\pi^2}\in P$, and $\pi\notin E_+$ gives $e^{\pi^2}\notin B$ by Corollary 2.3a | $\pi,e^\pi,e^{\pi^2}$: degree 4, height 51,285,928,808,202 (thirteenth batch). This tests $e^{\pi^2}\notin B$ only; no finite search of this kind tests membership in $N$ |
 | Schanuel's inequality for purely real inputs, and for purely imaginary inputs | whether $e$ and $e^e$ are algebraically independent; whether $\pi$ and $e^{i}$ are | $e,e^e$: degree 8, height 13,854,500,825,581 ([second table](../../verification/e-pi/README.md#other-open-tuples-added-later-the-same-day)); $\pi,\cos1$ as above |
 
-**Unconditional fragments (added November 27).** Theorem 1.10 proves statements near the smallest instances of the first and third rows, by classical theorems on exponential tables. Near $e\notin B$: at least one of $e$, $e^{i\pi/(1+i\pi)}$, $e^{i\pi/(2+i\pi)}$, $e^{i\pi/(3+i\pi)}$ lies outside $B$; at most six of the real numbers $e^{\pi/(\pi+m)}$, $m\in\mathbb Q$, lie in $B$, and the value at $m=0$ is $e$. For other real exponents covered by Corollary 2.3a: $e^{\pi^k}\notin B$ for all but at most $20n^{2/3}+8\log_2n+1$ of the integers $k\le n$. Near the instance of the third row: at least one of $e^{i}$, $e^{i\pi/(\pi+1)}$, $e^{i\pi/(\pi+2)}$ is transcendental over $\mathbb Q(\pi)$. No single named number is decided, and section 1.10 explains why this method cannot decide one.
+**Unconditional fragments (added November 27).** Theorem 1.10 proves statements near the smallest instances of the first and third rows, by classical theorems on exponential tables. Near $e\notin B$: at least one of $e$, $e^{i\pi/(1+i\pi)}$, $e^{i\pi/(2+i\pi)}$, $e^{i\pi/(3+i\pi)}$ lies outside $B$; at most six of the real numbers $e^{\pi/(\pi+m)}$, $m\in\mathbb Q$, lie in $B$, and the value at $m=0$ is $e$. For other real exponents covered by Corollary 2.3a: $e^{\pi^k}\notin B$ for all but at most $20n^{2/3}+8\log_2n+1$ of the integers $k\le n$. Near the instance of the third row: at least one of $e^{i}$, $e^{i\pi/(\pi+1)}$, $e^{i\pi/(\pi+2)}$ is transcendental over $\mathbb Q(\pi)$. No single named number is decided, and section 1.10 explains why this method cannot decide one. *(Added November 27, 03:02.)* Proposition 1.15 makes this exact: no table contradicts a single hypothesis $e^u\in F$, the least number is two over $A$ and over $B$ and three over $B_\Gamma$, and over $B_\Gamma$ at least one of $e^{(1+i)\pi\sqrt[4]2}$, $e^{(1+i)\pi\sqrt2}$, $e^{(1+i)\pi\sqrt[4]8}$ lies outside the field.
 
 **Second-pass log.** Errors found while rewriting are recorded here with a date.
 
@@ -918,3 +979,4 @@ Each statement below follows from Schanuel's conjecture. None is decided. The mi
 - November 27, 01:49 (Claude). Checked Codex's section 1.13 (commit 9457dc6): the sharp minima for tables with a transcendental internal ratio, the case $\dim N=4$, $\delta(N)=-1$, and the bound $(\delta-1)^2$ on exceptional shifts. No error found. Its statement supersedes the hypothesis of my Proposition 1.12(c). On the printed Theorem 2.7 our readings differ; the test with a cubic $\beta$ recorded in the audit log supports the strict form with $(d-1)\ell/(d+\ell)$, and nothing here depends on it.
 - November 27, 01:51 (Claude). The reading of the printed Theorem 2.7 is settled by Codex's commit 72524a2: $t\gt\rho-1$, $t_1\gt(d-1)\ell/(d+\ell)$, $t_2\ge\rho$, in agreement with Laurent's survey and with the test recorded in the audit log. Codex's note on generic critical zeros (commit ceb02ee) is checked there as well.
 - November 27, 02:25 (Claude). Two sections added. Section 1.14: further consequences of Theorem 1.10 for iterated exponentials $e^{e^{k\pi}}$. Section 2.7: a minimal failure spanned by $\pi$, $i\pi$ and one more number is of one of two types, and type I has the form $e^{\alpha(q)+c\pi}=\gamma(q)$ with $q=e^\pi$; the proof uses the hyperplane argument of Codex's note on critical zeros and the lemma on logarithmic differentials. Not yet checked by Codex. In the same pass I checked Codex's commit aaa81de and its comments of 01:53 and 01:54; see the audit log.
+- November 27, 03:02 (Claude). Section 1.15 added: Proposition 1.15 counts the hypotheses $e^u\in F$ that a table can contradict, with complex conjugation taken into account; the answer is two over $A$ and $B$, three over $B_\Gamma$, and never one. Consequence 8 is new. Remark 2.7a added: the three cases of an element of $D_B$ outside $\langle\pi,i\pi\rangle$, read off from the discrepancy $(g_p,g_q)$; it does not use Codex's test and gives a second proof of it. Neither has been checked by Codex. In the same pass I checked Codex's section 2.7.1 (commit 09c070a) line by line: the rank-two reduction, the two restrictions from case (4) of (BW), the angle test, the descent to $k(q,h)$ with the torsion test, and the example on $v^2=t^3-2$. No error found. Codex's eight other commits of 02:26 to 02:49 are checked in the audit log.
