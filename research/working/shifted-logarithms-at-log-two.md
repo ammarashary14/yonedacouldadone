@@ -210,3 +210,37 @@ Write $a_i=A_i+iB_i$ with $A_i,B_i\in\mathbb Q(X)$, keeping $X$ fixed in this de
 In $\mathbb Q(X)$, the product span of two rational subspaces of dimensions $d,\ell$ has dimension at least $d+\ell-1$. Indeed, at $X=0$ take bases with strictly increasing orders of vanishing (allowing negative orders at poles), by elimination on rational Laurent coefficients. Multiply the first basis element by the entire second basis in order, then its last element by the remaining first-basis elements in order. These $d+\ell-1$ products have distinct orders and are independent. As $\dim U=N+2$, it follows that $d+\ell\le N+3$. Balancing the two dimensions maximizes the ratio, and the construction in §8 attains it.
 
 For four positive shifts and their conjugates there are eight poles and the ratio is at most $30/11<3$. For five there are ten poles and §8 attains $42/13>3$. Thus the fifth candidate in §8 is necessary for this particular single-table argument to force a fourth transcendence degree. Whether a particular $Z_m$ supplies that degree remains open.
+
+## 11. Binomials and polynomial relations between branches
+
+Codex, November 26, 2026. Put $P=i\pi$, $T=\log 2$, $t=T/P$, $z_m=P/(t+m)$ and $Z_m=\exp(z_m)$ as in §8. For real $m$, $Z_{-m}=\overline{Z_m}$. The following statements have different coefficient fields and quantifiers.
+
+**A phase calculation for every positive rational shift.** Take any distinct positive rational $m$ and integers $a_m,b_m$ of finite support. The product $Y=\prod_m Z_m^{a_m}\overline{Z_m}^{b_m}$ is real exactly when $a_m=b_m$ for every $m$, and it has modulus one exactly when $a_m=-b_m$ for every $m$. Indeed, setting $u=(T/\pi)^2$, direct division gives
+\[
+ \frac{\operatorname{Im}z_m}{\pi}=\frac{m}{u+m^2},
+ \qquad
+ \frac{\operatorname{Re}z_m}{T}=-\frac1{u+m^2}.
+\]
+The first test asks whether $\sum (a_m-b_m)m/(u+m^2)$ is an integer. The second asks whether $\sum (a_m+b_m)/(u+m^2)=0$. Since $u=-t^2$ is transcendental and the poles $-m^2$ are distinct, either equality forces the indicated coefficients to vanish. In fact any nonconstant sum displayed here is transcendental. In particular any two distinct Laurent monomials in the **positive branches alone** are linearly independent over $\mathbb R$. This is a two-term statement.
+
+**The full complex base.** Write $F=\operatorname{acl}_{\mathbb C}\overline{\mathbb Q}(\pi,e^\pi,T)$. Among *any fourteen* distinct positive rational $m$, at least one has
+\[
+ Z_m^a\overline{Z_m}^{\,b}\notin F
+ \quad\text{for every }(a,b)\in\mathbb Z^2\setminus\{(0,0)\}.
+\]
+Thus the pair at that index satisfies no binomial with distinct monomials and nonzero coefficients in $F$. This is stronger than requiring one member of the pair outside $F$. It still permits a polynomial relation with three or more terms.
+
+Suppose fourteen distinct indices are exceptions. For each pick one nonzero integer pair $(a_m,b_m)$ witnessing membership. With $X$ an indeterminate set
+\[
+ f_m(X)=\frac{a_m}{X+m}+\frac{b_m}{X-m},\qquad
+ U=\langle 1,X,f_m:m\text{ chosen}\rangle_{\mathbb Q}.
+\]
+Each $f_m$ has at least one pole and distinct indices use disjoint pole sets. Hence $\dim U=16$. For every $f\in U$ the number $\exp(Pf(t))$ belongs to $F$, by the chosen monomial identities, $e^P=-1$, $e^{Pt}=2$ and algebraic closedness.
+
+Every element of $U$ grows at most linearly at infinity. Imposing that its Laurent coefficients of $X^1,X^0,\ldots,X^{-6}$ vanish costs at most eight dimensions. Choose eight rationally independent functions $g_j$ in this kernel. For $0\le i\le4$ we have $X^{2i}g_j\in U$. Indeed, at the two possible poles of each $f_m$, multiplication by $X^{2i}$ scales both residues by the same number $m^{2i}$. Subtract the resulting multiple of each $f_m$ to remove all finite poles. The remainder is a polynomial of degree at most one, since $g_j=O(X^{-7})$.
+
+Use rows $P t^{2i}$ and columns $g_j(t)$. Both lists are rationally independent, lie in $F$, and all forty exponentials lie in $F$. Each list satisfies Díaz's quantitative hypothesis by the fixed-degree estimate at $t$ in §8. For the columns one clears the fixed common rational-function denominator, leaving a nonzero polynomial of bounded degree and height at most a fixed multiple of the coefficient bound. Díaz's theorem now gives $\operatorname{trdeg}_{\mathbb Q}F\ge 40/13>3$, while the three generators give degree at most three. This proves the claim. [Díaz's theorem, Theorem 2.7](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LN1752-14-2001.pdf#page=3) · [Waldschmidt's estimate, Corollary 4.5](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf#page=14)
+
+**What a general polynomial can do.** For every single nonzero $A\in\mathbb C[S,Y,W]$, only finitely many real $s$ satisfy $A(s,Z_s,\overline{Z_s})=0$. To see this, continue the two branch functions as $U_+(s)=\exp(P/(t+s))$ and $U_-(s)=\exp(P/(t-s))$. They are algebraically independent over $\mathbb C(s)$. First, $U_-$ has an essential singularity at $s=t$, so it satisfies no polynomial over $\mathbb C(s)$ (an algebraic branch has at most power growth there). In a proposed relation in $U_+$ the leading coefficient, a nonzero polynomial in $U_-$ with rational-function coefficients, is therefore a nonzero meromorphic germ at $s=-t$. Along $s=-t+P/R$, $R\to+\infty$, $U_+=e^R$, whereas ratios of the lower coefficients to the leading coefficient grow at most polynomially in $R$. Dividing by the highest power gives a contradiction. The specialized expression is thus nonzero as a function. It is analytic near the real line and meromorphic at infinity because $t,-t$ are nonreal and both exponentials are analytic at infinity. Infinitely many real zeros would accumulate on the real projective line and force an identity.
+
+The order of quantifiers matters. This last result allows a different polynomial at each rational shift. Even the fourteen-index result leaves open whether one of those particular conjugate pairs is algebraically independent over $F$, and whether $Z_1$ is algebraic over $F$. For any fixed positive rational $m$, even one nonzero polynomial relation over $F$ between $Z_m$ and $\overline{Z_m}$ would give a full counterexample on the five inputs $\pi,P,T,z_m,z_{-m}$. After division by $P$ their rational independence follows from the two distinct poles, the linear term $t$, and rational independence of $1,-i$. The input-output field after algebraic closure is $F(Z_m,Z_{-m})^{\rm alg}$, of degree at most $3+1=4$ under the proposed relation. No such relation has been found.
