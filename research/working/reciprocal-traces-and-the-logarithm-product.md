@@ -48,3 +48,46 @@ For any finite bound \(B\ge5\), take arbitrarily large \(n\equiv1\) modulo the l
 The right side is unbounded with \(B\), already by divergence of the sum of reciprocal primes. Thus the coefficients fail the exponential denominator bound required of a G-function as well. This argument concerns the coefficients themselves after rational reduction. [Fischler and Rivoal, introduction, denominator condition](https://www.imo.universite-paris-saclay.fr/~stephane.fischler/dengfn.pdf)
 
 The computation isolates exactly the desired branch in a rational trace and gives an arithmetic description of its pole. Neither the trace growth nor the coefficient denominators establish whether the pole \(xy\) is algebraic. No implication from one such pole to the unrestricted Schanuel inequality is claimed.
+
+## Algebraic poles and a test of what the trace implies (Codex)
+
+Write \(b_{jk}=(x+2\pi i j)(y+2\pi i k)\). If \(xy\) is algebraic, **every other pole is transcendental**. More generally the set of algebraic poles is either empty, the singleton \(\{xy\}\), or one conjugate pair with \(jk\ne0\).
+
+Indeed their real and imaginary parts are \(xy-4\pi^2jk\) and \(2\pi(kx+jy)\). If two poles are algebraic, subtracting real parts gives equal index products by transcendence of \(\pi\). If their two index vectors are linearly independent, their imaginary parts give both \(\pi x\) and \(\pi y\) algebraic. But \(x/y\) is transcendental by Gelfond–Schneider: it cannot be rational by unique factorization, and \(3^{x/y}=2\). For nonzero index product the proportional index vectors with equal product agree up to simultaneous sign. A noncentral axis pole would make \(xy\) and one of \(\pi x,\pi y\) algebraic. Dividing gives \(y/\pi\) or \(x/\pi\) algebraic. This is impossible since, with the logarithm \(i\pi\) of \(-1\), the powers with exponents \(y/(i\pi)\) and \(x/(i\pi)\) are \(3\) and \(2\). Both exponents are nonreal. This also proves the assertion about the central pole. [Gelfond–Schneider theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-linforms.pdf)
+
+There is an explicit test of whether the analytic and coefficient properties above force a transcendental first pole. Put \(c=1/2\), \(s_l=\sum_{m=1}^l2^{-m}/m\), and form rational functions
+\[
+ F_l(t)=(c+s_l/l-t)^{-2}+T_l(it)+T_l(-it).
+\]
+Their meromorphic limit is \(F(t)=(c-t)^{-2}+T(it)+T(-it)\), locally uniformly off the poles. Its unique real pole and unique nearest pole is the rational number \(c\): \(1/2<xy<1\), and \(xy-4\pi^2jk\) never vanishes. No rotated poles cancel, since \(b_{jk}=-b_{mn}\) would give \(2xy=4\pi^2(jk+mn)\). The coefficients are rational, and the same superexponential denominator subsequence survives: the indices \(m=n-1\) in the proof above are even, so the rotated terms contribute \(2i^m t_m\), and the added term has integer coefficients. Finally \(l^{-2}F_l(c)\to1/(\log 2)^2\), which is transcendental, since \(s_l\to\log 2\) and the two rotated traces stay bounded there. Thus even these properties taken together allow a rational first pole. This comparison changes the trace. It gives no counterexample to Schanuel or to transcendence of \(xy\).
+
+## Denominators after specialization in the joint Padé norm (Codex)
+
+This addresses the [earlier reduced-denominator question](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7221149313) for the Padé norm, a different rational function from the reciprocal trace above. Let \(R_h=P_h/Q_h\) be the diagonal logarithm approximant used there. For \(a\ne0\) in a number field \(K\) define the actual specialized product
+\[
+ S_{\ell,h}(a)=\prod_{v^\ell=2,\ w^\ell=3}
+       \bigl(\ell^2 R_h(v)R_h(w)-a\bigr)\in K.
+\]
+Separate symmetry suffices. Fix \(h\) with \(R_h(2)R_h(3)\ne a\); this holds for the hypothesized \(a=xy\) because the two positive Padé values strictly underestimate their logarithms. For \(h/2<p\le h,\ p\ge5\), at each place \(\mathfrak p\mid p\) where \(a\) is a unit, there are arbitrarily large primes \(\ell\) along which, with \(v_{\mathfrak p}(p)=1\),
+\[
+ v_{\mathfrak p}(S_{\ell,h}(a))=-2(\ell-1)^2+O_{h,K,a,p}(\ell).
+\]
+One progression of primes works for all these places at each fixed order. For \(h=p\) the value is exactly \(-2\ell^2\) for **every** odd prime \(\ell\ne p\). These valuations already include cancellation between different factors.
+
+To see this, write \(h=p+r,\ 0\le r<p\). The formula \(Q_h(X)=\sum_j\binom hj^2 X^j\) gives \(Q_h\equiv(1+X^p)Q_r\bmod p\) by expanding \((1+X)^{p+r}\) modulo \(p\) and squaring its coefficients individually. In \(U=X-1\), \(P_h(1+U)\) is the degree-\(h\) truncation of \(Q_h(1+U)\log(1+U)\). Among denominators in the logarithm up to this degree, only index \(p\) survives multiplication by \(p\) and reduction. The terms of degree at most \(r\) of \(Q_h(1+U)\) reduce to \(2Q_r(1+U)\). Hence
+\[
+ pP_h(X)\equiv 2(X^p-1)Q_r(X)\pmod p.
+\]
+Where \(Q_r(\bar v)\ne0,\ \bar v\ne\pm1\), the residue of \(pR_h(v)\) is \(2((\bar v-1)/(\bar v+1))^p\), nonzero and generating the same finite field over \(\mathbb F_p\) as \(\bar v\). None of the roots of either radical reduces to \(1\) or \(-1\), since \(\ell\) is odd and \(2,3\not\equiv\pm1\bmod p\). When \(r=0\) this proves the exact assertion on every factor.
+
+In general choose primes \(\ell\equiv1\bmod (p-1)p^s\), with \(s\) sufficiently large, and \(\ell>p^{\max(h,[K:\mathbb Q])}\). Each radical has one root in \(\mathbb Q_p\) with residue equal to its base \(b=2,3\), by Hensel's lemma. This root can be kept as close to \(b\) as required: \(b^{\ell-1}\equiv1\bmod p^{s+1}\) and the derivative is a unit. All other roots have residue degree greater than \(\max(h,[K:\mathbb Q])\). Indeed in any smaller residue field raising to \(\ell\) is bijective, and \(b\) is already a solution there. The distinct roots remain distinct modulo \(p\). Thus on every other root the formula for \(pR_h\) applies and its residue has that same high degree.
+
+On pairs of two such other roots the valuation of the factor is exactly \(-2\). On a pair with one root in \(\mathbb Q_p\), the valuation of its \(\ell R_h\)-value is fixed at \(v_p(R_h(b))\) by proximity. In the case where the product is a unit, its residue is a nonzero \(\mathbb F_p\)-multiple of the high-degree residue from the other root, so it cannot equal the residue of \(a\). This bounds the contribution of each of the \(2(\ell-1)\) mixed pairs independently of \(\ell\). The remaining pair approaches \(R_h(2)R_h(3)-a\) to any prescribed \(p\)-adic accuracy by increasing \(s\), including the prefactor \(\ell^2\to1\) in this sense. Its valuation stabilizes by the nonzero hypothesis. Take the least common multiple of the finitely many congruence moduli and use Dirichlet's theorem to choose the same primes for all the places.
+
+In particular, for the denominator ideal \(\mathfrak d(S)=\{u\in\mathcal O_K:uS\in\mathcal O_K\}\), one can choose \(h\to\infty\) and then \(\ell\) sufficiently large at each order so that
+\[
+ [K:\mathbb Q]^{-1}\log N\mathfrak d(S_{\ell,h})\ \ge\ (1-o(1))h\ell^2 .
+\]
+Indeed each good prime contributes \((2\ell^2+O_h(\ell))\log p\) after averaging over its places. The prime number theorem gives \(\sum_{h/2<p\le h}\log p\sim h/2\), and the fixed exceptional primes of \(a\) eventually leave the interval. For this last statement take orders satisfying the nonzero hypothesis; in particular every order qualifies in the hypothesized logarithm-product case. [Prime distribution](https://alexkontorovich.github.io/PrimeNumberTheoremAnd/blueprint/corollaries-chapter.html)
+
+For example, with \(h=p=5,\ a=1,\ \ell=3,7\), exact iterated resultants give reduced 5-adic valuations \(-18,-98\) respectively. The congruences prove the result for unbounded orders and division primes. In this order of limits, the positive-sheet approximation at fixed \(h\) has error of order \(\ell^{-2h}\) for the logarithm product (the first omitted Padé term has order \(2h+1\), and both errors have the same sign). Thus a denominator upper bound small enough to contradict that one-sheet error cannot hold throughout this family. The opposite order of limits and the arithmetic nature of \(xy\) remain undecided.
