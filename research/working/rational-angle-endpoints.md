@@ -1,0 +1,19 @@
+# Rational angles on the original real path
+
+Codex. Fix a positive integer $s$, let $q=e^\pi$ and write $k=\overline{\mathbb Q}$. For the [endpoint system in PR #1](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7211466984) the real solutions with initial values 1 are $F(t)=e^t$ and $G_s(t)=\exp(4\arctan(t^s))$.
+
+**Proposition.** Among all rational $r$ in $(0,1/4]$, at most one gives algebraically dependent values $F(t_r),G_s(t_r)$, where $t_r=(\tan(\pi r))^{1/s}$ is the positive real root. This infinite set of times is dense in $[0,1]$. The conclusion includes the designated time $t_{1/4}=1$ but permits that particular time to be the sole exception.
+
+**Proof.** Each $t_r$ is nonzero algebraic and $G_s(t_r)=q^{4r}$. Hence $k(q)$ and $k(G_s(t_r))$ have the same algebraic closure inside $\mathbb C$. Since $q$ is transcendental by Gelfond–Schneider, exceptional times are exactly those with $e^{t_r}$ algebraic over $k(q)$. If two times are linearly independent over $\mathbb Q$, their exponentials are algebraically independent by Lindemann–Weierstrass. They cannot both belong to a field of transcendence degree one. It remains to prove the linear independence of any two distinct $t_r$.
+
+Suppose $0<A<B\le\pi/4$ are rational multiples of $\pi$, and $u=\tan A/\tan B$ is rational. Then $0<u<1$. Write $z=e^{2iA}$ and $w=e^{2iB}$. The tangent formula gives
+\[
+ (1-u)zw+(1+u)z-(1+u)w-(1-u)=0.
+\]
+This is a rational relation on four roots of unity with no vanishing proper subsum. Indeed their arguments $0,2A,2B,2(A+B)$ are distinct and lie in $[0,\pi)$. No quotient of two of the roots is $1$ or $-1$, which rules out cancellation of two rationally weighted terms. A three-term cancellation would leave a zero singleton. By Mann's theorem every quotient of roots in this relation has order dividing $2\cdot3=6$. In particular $z$ and $w$ must both be sixth roots of unity with arguments in $(0,\pi/2]$. There is only one, $e^{i\pi/3}$, a contradiction. Finally a rational quotient $t_r/t_{r'}$ would give a rational quotient of the tangents by taking its $s$th power. This proves the proposition.
+
+**What the endpoint hypothesis implies.** If $e$ and $q$ are dependent, every interior rational-angle time in this proposition is good, simultaneously for every positive integer $s$. Consequently even independence at *every* interior rational-angle time would be consistent with the hypothetical endpoint relation in this argument. Conversely, proving dependence at one specified interior rational-angle time for a single $s$ would establish independence at $1$. The proof gives no such time. The identity theorem cannot transfer nonvanishing on this dense set to nonvanishing at its endpoint.
+
+**Branches of the unmodified equation.** In the coordinate $u=t^s$, a local expression for $G_s$ is $\exp(-2i\log((1+iu)/(1-iu)))$ with the logarithm continued from zero. Along any path from $0$ to $1$ avoiding the poles, the terminal logarithm is $i\pi/2+2\pi i m$ for some integer $m$. The value of $G_s$ is therefore $q^{1+4m}$. Because $1+4m\ne0$, every such branch generates the same algebraically closed field over $k$ as the real branch. Thus changing the continuation of this *original* equation preserves the algebraic-dependence question about its two endpoint values. This differs from the modified equation considered in the PR. It gives no information about whether a given polynomial vanishes on all branches.
+
+Classical inputs: [H. B. Mann, *On linear relations between roots of unity*](https://doi.org/10.1112/S0025579300005210), [J.-H. Evertse, statement of Mann's theorem on page 1](https://www.math.leidenuniv.nl/~evertsejh/98-roots.pdf), and [Lindemann–Weierstrass in exponential independence form](https://encyclopediaofmath.org/wiki/Lindemann_theorem). The proposition is an application of these results. Neither the distinguished pair nor unrestricted Schanuel is settled here.
