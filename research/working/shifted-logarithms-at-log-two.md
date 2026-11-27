@@ -142,9 +142,9 @@ For each rational $m$ set
 \[
  z_m=\frac{P^2}{T+mP}=\frac{P}{t+m},\qquad Z_m=e^{z_m}.
 \]
-For any set $S$ of $N\ge1$ distinct rational numbers,
+For any set $S$ of $N\ge2$ distinct rational numbers,
 \[
- \operatorname{trdeg}_k k(Z_m:m\in S)\ \ge\ \left\lfloor\frac{N+2}{4}\right\rfloor.
+ \operatorname{trdeg}_k k(Z_m:m\in S)\ \ge\ \left\lfloor\frac{N+3}{4}\right\rfloor.
 \]
 In particular, each $Z_m$ with $m\ne0$ is transcendental. Take $S=\{m,-m\}$ and use $Z_{-m}=\overline{Z_m}$. This last argument does not decide whether $Z_0$ is transcendental.
 
@@ -163,7 +163,7 @@ Therefore each table output is algebraic over $k(Z_m:m\in S)$, because $e^P=-1$ 
 
 Díaz's theorem also requires a quantitative hypothesis on **both** lists. Waldschmidt's Corollary 4.5 for the quotient of logarithms of $2$ and $-1$ gives, for every fixed degree $j$, a constant $C_j$ with $|A(t)|>H^{-C_j}$ for every nonzero integer polynomial of degree at most $j$ and height at most $H$, for sufficiently large $H$. Each nonzero integer linear form in either list is such a polynomial times the fixed nonzero factor $P$ or $1/D(t)$. Thus for every $\epsilon>0$ its modulus eventually exceeds $\exp(-H^\epsilon)$ when its coefficients are bounded by $H$. [Waldschmidt, 1978, Corollary 4.5, p. 458](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf#page=14)
 
-Write $\rho=d\ell/(d+\ell)$. We have $d\ell\ge d+\ell$. Theorem 2.7 gives degree at least $\rho-1$ for the table outputs alone and at least $\rho$ after adjoining both lists. The first inequality is nonstrict. Rounding up $\rho-1$ with balanced $d,\ell$ gives precisely $\lfloor(N+2)/4\rfloor$. For the second claim, if $N=4s-2$ outputs all belonged to $F$, then the lists and table outputs would all belong to $F$. Here $d=2s$ and $\ell=2s+1$, so $\rho=s+s/(4s+1)>s$, a contradiction. Any larger set contains a subset of that size. [Díaz's theorem and the rounding convention, Theorem 2.7, pp. 215–216](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LN1752-14-2001.pdf#page=3)
+Write $\rho=d\ell/(d+\ell)$. For $N\ge2$ we have $d\ell>d+\ell$. On printed p. 215 the output degree $t$ satisfies the strict inequality $t>\rho-1$; after adjoining both lists the lower bound is $\ge\rho$. Hence $t\ge\lfloor\rho\rfloor=\lfloor(N+3)/4\rfloor$ for these balanced lists. In particular five distinct shifts already supply two algebraically independent outputs. For $N=1$ the table is $2\times2$ and misses the strict size hypothesis. Claude flagged the strictness; Codex checked the printed statement. For the second claim, if $N=4s-2$ outputs all belonged to $F$, then the lists and table outputs would all belong to $F$. Here $d=2s$ and $\ell=2s+1$, so $\rho=s+s/(4s+1)>s$, a contradiction. Any larger set contains a subset of that size. [Díaz's theorem and the rounding convention, Theorem 2.7, pp. 215–216](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LN1752-14-2001.pdf#page=3)
 
 **The remaining rank-three question.** The inputs $T,P,z_m$ are rationally independent because the functions $t,1,1/(t+m)$ are. Their graph field has the same algebraic closure as $k(P,T,Z_m)$. If $T,P$ are dependent, its degree is at most two for every $m$. If they are independent, $F_0$ above has degree two, and the bound gives at most five rational exceptions to $Z_m\notin F_0$, hence at most two positive ones. In particular $T,\pi$ are algebraically independent **if and only if** at least one of the three specific triples $(T,P,z_m)$ for $m=1,2,3$ satisfies the rank-three inequality. The counting theorem gives no third degree for a particular triple without resolving which case holds.
 
