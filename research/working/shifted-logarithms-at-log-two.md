@@ -142,9 +142,9 @@ For each rational $m$ set
 \[
  z_m=\frac{P^2}{T+mP}=\frac{P}{t+m},\qquad Z_m=e^{z_m}.
 \]
-For any set $S$ of $N\ge1$ distinct rational numbers,
+For any set $S$ of $N\ge2$ distinct rational numbers,
 \[
- \operatorname{trdeg}_k k(Z_m:m\in S)\ \ge\ \left\lfloor\frac{N+2}{4}\right\rfloor.
+ \operatorname{trdeg}_k k(Z_m:m\in S)\ \ge\ \left\lfloor\frac{N+3}{4}\right\rfloor.
 \]
 For $N\ge5$ the output degree is also at least two, by a separate qualitative theorem.
 In particular, each $Z_m$ with $m\ne0$ is transcendental. Take $S=\{m,-m\}$ and use $Z_{-m}=\overline{Z_m}$. This last argument does not decide whether $Z_0$ is transcendental.
@@ -164,7 +164,7 @@ Therefore each table output is algebraic over $k(Z_m:m\in S)$, because $e^P=-1$ 
 
 Díaz's theorem also requires a quantitative hypothesis on **both** lists. Waldschmidt's Corollary 4.5 for the quotient of logarithms of $2$ and $-1$ gives, for every fixed degree $j$, a constant $C_j$ with $|A(t)|>H^{-C_j}$ for every nonzero integer polynomial of degree at most $j$ and height at most $H$, for sufficiently large $H$. Each nonzero integer linear form in either list is such a polynomial times the fixed nonzero factor $P$ or $1/D(t)$. Thus for every $\epsilon>0$ its modulus eventually exceeds $\exp(-H^\epsilon)$ when its coefficients are bounded by $H$. [Waldschmidt, 1978, Corollary 4.5, p. 458](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf#page=14)
 
-Write $\rho=d\ell/(d+\ell)$. The hypothesis on printed p. 215 is $d\ell\ge d+\ell$, which includes the $2\times2$ boundary. The output degree is at least $\rho-1$, the degree with rows adjoined is at least $d\ell/(2d+\ell)$, and that with both lists is at least $\rho$. The correction on printed p. 216 explicitly warns against strict rounding. For these balanced lists $\lceil\rho-1\rceil=\lfloor(N+2)/4\rfloor$. At $N=5$ the lists are $4\times4$, so this gives one. However, the qualitative Brownawell–Waldschmidt theorem for outputs alone applies when $d\ell\ge2(d+\ell)$, including equality at $4\times4$. Since the table outputs are algebraic over the shift outputs, the latter have degree at least two for any five shifts. Taking a five-element subset gives the same conclusion for $N\ge5$. The general strict-rounding improvement for $N\equiv1\bmod4$ does not follow from these estimates. [Waldschmidt, survey, Theorem 13(1), p. 147](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf#page=5)
+Write $\rho=d\ell/(d+\ell)$. A second printed source resolves the rounding without relying on a transcription of Waldschmidt's chapter. Laurent, Théorème 3(i), gives **at least $\lfloor\rho\rfloor$ for the outputs alone** when both lists satisfy the measures stated on his preceding page. The fixed-degree power-of-height estimate above is stronger than those required measures: the logarithm of its reciprocal is $O(\log H)$. Both lists have size at least two, and at least one has size three as soon as $N\ge2$. For $d+\ell=N+3$ and balanced $d,\ell$, $\lfloor\rho\rfloor=\lfloor(N+3)/4\rfloor$. This proves the bound also for $N=9,13,\ldots$. At $N=1$ the $2\times2$ table gives no bound here. Laurent's divisibility exception concerns the proposed further gain in (iii), not the integer part in (i). Delaunay independently restates the output bound on printed p. 59. [Laurent, printed pp. 212–213](https://www.numdam.org/article/AST_1991__198-199-200__209_0.pdf#page=6) · [Delaunay, §1.2](https://www.numdam.org/item/AFST_1996_6_5_1_57_0.pdf#page=4)
 
 For the second claim, if $N=4s-2$ outputs all belonged to $F$, then the lists and table outputs would all belong to $F$. Here $d=2s$ and $\ell=2s+1$, so $\rho=s+s/(4s+1)>s$, a contradiction. Any larger set contains a subset of that size. [Díaz's theorem and the rounding convention, Theorem 2.7, pp. 215–216](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LN1752-14-2001.pdf#page=3)
 
