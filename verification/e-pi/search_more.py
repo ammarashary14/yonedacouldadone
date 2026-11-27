@@ -9,6 +9,7 @@ NAME is a '+'-joined list from the constants of search_relations.py and
   ln5 ln6
   Omega                           the real root of x*exp(x) = 1
   e^pi  e^(pi*sqrt2)
+  e*e^pi  cos(pi*sqrt2)           exp(1+pi), and the real part of e^(i*pi*sqrt2) (a negative number)
   e^sqrt2  log1p(e^sqrt2)         the pair T, log(1+T) for T = e^sqrt(2)
   cos1                            cos(1), the real part of e^i
   log1p(e^pi)                     log(1 + e^pi)
@@ -538,6 +539,16 @@ def constant_interval(name, scale):
         return 2 * l2[0] + 2 * a, 2 * l2[1] + 2 * b
     if name == "Omega":
         return omega_interval(scale)
+    if name == "e*e^pi":
+        # e * e^pi, the exponential of 1 + pi (added November 27, 2026; the name avoids '+', the separator)
+        p = _base_constant_interval("pi", scale)
+        return exp_interval((scale + p[0], scale + p[1]), scale)
+    if name == "cos(pi*sqrt2)":
+        # real part of e^(i*pi*sqrt2); negative, since pi*sqrt2 - 2*pi lies in the third quadrant
+        # (added November 27, 2026; relies on the sign-aware monomial enclosure)
+        p = _base_constant_interval("pi", scale)
+        r = isqrt(2 * scale * scale)                  # r <= sqrt(2)*scale < r+1
+        return _cos_sin_interval(p[0] * r // scale, ceil_div(p[1] * (r + 1), scale), scale)[0]
     if name in ("e^pi", "e^(pi*sqrt2)"):
         p = _base_constant_interval("pi", scale)
         if name == "e^pi":

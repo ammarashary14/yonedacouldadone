@@ -101,6 +101,9 @@ def _constants(prec):
     c['e^(1/pi)'] = (1 / pi).exp()
     c['cos(1/pi)'] = dcos(1 / pi, prec)
     c['cos(pi*e^pi)'] = dcos(pi * c['e^pi'], prec)
+    c['cos(pi*sqrt2)'] = dcos(pi * Decimal(2).sqrt(), prec)       # eighteenth batch, November 27
+    getcontext().prec = prec + 30
+    c['e*e^pi'] = (1 + pi).exp()
     getcontext().prec = prec + 30
     c['log1p(e^pi)'] = (1 + c['e^pi']).ln()
     c['ln(pi)'] = pi.ln()
@@ -200,7 +203,10 @@ def interval_rows():
             ("pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)", 3, 525), ("pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))", 3, 525),
             ("pi+cos1+cos(sqrt2)", 4, 525), ("pi+cos1+cos(pi-sqrt3)", 4, 525), ("pi+cos(sqrt2)+cos(pi-sqrt3)", 4, 525),
             ("e^pi+cos1+cos(sqrt2)", 4, 525), ("e^pi+cos1+cos(pi-sqrt3)", 4, 525),
-            ("e^pi+cos(sqrt2)+cos(pi-sqrt3)", 4, 525)]
+            ("e^pi+cos(sqrt2)+cos(pi-sqrt3)", 4, 525),
+            # eighteenth batch (November 27): smallest instances of the cases of Remark 2.7a
+            ("e+e^pi", 8, 675), ("e^pi+e^(pi*sqrt2)", 8, 675), ("pi+e*e^pi", 8, 675),
+            ("pi+cos(pi*sqrt2)", 8, 675), ("e^pi+cos(pi*sqrt2)", 8, 675)]
     ok = True
     for name, deg, digits in rows:
         names = name.split('+')

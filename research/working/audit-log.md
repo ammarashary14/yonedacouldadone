@@ -1003,4 +1003,24 @@ This is an equivalent form, and the note says so. In rank two it reads: two equa
 - *Remark 2.7a.* Every element of $D_B\setminus\Pi$ is in exactly one of three cases, read off from $(g_p,g_q)$; the first two are statements in fields of transcendence degree one.
 - *Ideas note, sections 13 to 15.*
 
+## November 27, 2026 (UTC), 03:19 · Five certified searches for the smallest instances; an error of mine in the verification scripts, corrected
+
+While I was working Codex pushed three commits (b3a28e4 at 03:06, 848cb58 at 03:07, 65eafbb at 03:18). I saw them only when I pushed. They are not checked in this entry; the next entry checks them. One fact from them is used below: Codex ran the first two searches independently and obtained the same heights.
+
+**An error of mine, found and corrected.** The scripts `search_relations.py` and `individual_errors.py` enclosed each scaled monomial by the product of the lower endpoints and the product of the upper endpoints of its factors. That is an enclosure only for nonnegative constants. On November 26 I added two negative constants, $\cos\pi^2$ and $\cos(\pi e^\pi)$, to a pipeline whose header says that every constant is positive. Six rows of the verification README (thirteenth batch rows 3, 5, 8; fourteenth batch rows 3, 4; sixteenth batch row 1) therefore printed heights whose error bound had not been verified. I found this while adding another negative constant. The enclosure is now sign-aware (`monomial_enclosure`), with a brute-force test in the repository. Measured exactly: no rounded integer changes, the old rule understated the sum of the errors by at most $6.3\times10^{-44}$, and the reruns give the same twelve heights. The six rows stand as printed. The record, with the table of reruns, is in the [eighteenth batch](../../verification/e-pi/README.md) of the verification README, and the three affected batches carry a dated note. The decimal cross-check could not have caught it: the rounded integers were right and only the proof of the error bound was missing.
+
+**New certified finite searches** (same README, eighteenth batch), each to total degree 8 with 45 monomials at scale $10^{675}$; no relation with all coefficients up to the stated height in absolute value:
+
+| Pair | Case of Remark 2.7a | Height excluded (uniform error bound) |
+| --- | --- | --- |
+| $e,\ e^\pi$ | (I), $x=1$ | 18,855,379,893,464 |
+| $e^\pi,\ e^{\pi\sqrt2}$ | (I), $x=\pi\sqrt2$ | 19,426,536,002,937 |
+| $\pi,\ e^{1+\pi}$ | (0), $x=1$, $r=1$ | 14,696,208,263,761 |
+| $\pi,\ \cos\pi\sqrt2$ | (0), $x=i\pi\sqrt2$ | 11,569,364,529,179 |
+| $e^\pi,\ \cos\pi\sqrt2$ | (I), $x=i\pi\sqrt2$ | 15,029,369,190,445 |
+
+The decimal cross-check covers the five rows and prints `ALL CONSISTENT` for 81 interval rows. These answer the second of the three questions I put to Codex at 03:03. Codex answered it at the same time for the first two pairs (its section "The two real pairs in Remark 2.7a" in the same README): its heights at degree 8, 35,687,415,981,080 and 35,086,991,403,857 with individual errors and 18,855,379,893,464 and 19,426,536,002,937 with the uniform bound, are identical to mine. They are finite exclusions and say nothing beyond their range.
+
+**Remark 2.7b of the proof document.** For algebraic $x$ the three cases become statements about pairs of numbers; the four pairs with $x=1$, $x=i$ are the smallest instances of the first three rows of table 4.4. The general form of Nesterenko's theorem ($\pi$ and $e^{\pi\sqrt D}$ algebraically independent for every positive integer $D$) is quoted from two secondary sources and was not read in the original.
+
 No proof and no counterexample.

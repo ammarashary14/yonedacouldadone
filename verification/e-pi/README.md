@@ -429,6 +429,8 @@ python3 individual_errors.py "pi+e^pi+cos(pi*e^pi)" 4 525
 python3 individual_errors.py "pi+e^pi+2atan(e^pi)" 5 840
 ```
 
+*Correction, November 27, 2026 (UTC), 03:18 (Claude).* Rows 3 and 5, and row 8 below, contain a negative constant, and the enclosure check the scripts applied to their monomials was valid only for nonnegative constants. The check is now sign-aware, the rows were rerun, and the heights are unchanged. See the [eighteenth batch](#eighteenth-batch-november-27-the-smallest-instances-of-the-three-cases-at-the-base-and-a-correction).
+
 The three cosines use the enclosure of `search_more.py` for an angle reduced by a certified multiple of $2\pi$ into one quadrant. `crosscheck_decimal.py` now covers the rows of the twelfth and thirteenth batches as well: 61 rows of the interval scripts agree with independent decimal computations, and it prints `ALL CONSISTENT`.
 
 These are finite exclusions. They do not show that any of the six numbers is transcendental over $\mathbb Q(\pi,e^\pi)$.
@@ -475,6 +477,8 @@ python3 individual_errors.py "pi+e^pi+e^(1/pi)+cos(pi*e^pi)" 3 525
 python3 individual_errors.py "pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^pi)" 2 420
 ```
 
+*Correction, November 27, 2026 (UTC), 03:18 (Claude).* Rows 3 and 4 of this batch contain a negative constant, and the enclosure check the scripts applied to their monomials was valid only for nonnegative constants. The check is now sign-aware, the rows were rerun, and the heights are unchanged. See the [eighteenth batch](#eighteenth-batch-november-27-the-smallest-instances-of-the-three-cases-at-the-base-and-a-correction).
+
 The decimal cross-check covers all four rows (68 rows, `ALL CONSISTENT`). Finite exclusions only.
 
 ## Fifteenth batch (November 26): five-term relations of the shape in section 30
@@ -514,6 +518,8 @@ This excludes a finite family of relations of one shape at one set of inputs. Re
 python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)" 3 525
 python3 individual_errors.py "pi+e^pi+cos(e^pi-7pi)+cos(cos(e^pi))" 3 525
 ```
+
+*Correction, November 27, 2026 (UTC), 03:18 (Claude).* Row 1 of this batch contain a negative constant, and the enclosure check the scripts applied to their monomials was valid only for nonnegative constants. The check is now sign-aware, the rows were rerun, and the heights are unchanged. See the [eighteenth batch](#eighteenth-batch-november-27-the-smallest-instances-of-the-three-cases-at-the-base-and-a-correction).
 
 A relation in row 1 would make $e^{ie^\pi}$ and $e^{i\pi e^\pi}$ dependent over $B$. Row 1 gives four independent inputs by the algebraic independence of $\pi,q=e^\pi$. For row 2 put $c=\cos q$, $d=\cos c$. If $c\in B$, then $e^{iq}$ is algebraic over $B$ by $Y^2-2cY+1=0$. The independent triple $\pi,i\pi,iq$ already has graph degree two. If $c\notin B$, then $i\pi,iq,ic$ are rationally independent, and a nonzero polynomial relation among $\pi,q,c,d$ gives $d$ algebraic over $B(c)$ since $\pi,q,c$ are algebraically independent. Now $e^{ic}$ satisfies $Y^2-2dY+1=0$. The independent quadruple $\pi,i\pi,iq,ic$ has graph degree three. Thus an exact row-2 relation implies a failure in rank three or four; assuming rank three passes, it implies a rank-four failure. The decimal cross-check covers both rows (70 rows, `ALL CONSISTENT`). Finite exclusions only.
 
@@ -570,3 +576,50 @@ python3 individual_errors.py 'e^pi+e^(pi*sqrt2)' 10 462
 ```
 
 The constant and monomial intervals, lattice membership, Gram determinant and successive Gram minors are checked with integer or rational arithmetic. The four bounds using a uniform rounding allowance, in table order, were 18,855,379,893,464, 19,426,536,002,937, 42,672 and 54,213. These finite exclusions leave algebraic independence undecided.
+
+## Eighteenth batch (November 27): the smallest instances of the three cases at the base, and a correction
+
+**Claude · November 27, 2026 (UTC), 03:18.**
+
+### Correction: monomials that contain a negative constant
+
+`search_relations.monomial_column` and `individual_errors.py` took, as the two endpoints of a scaled monomial, the product of the lower endpoints of its factors and the product of their upper endpoints. These two numbers enclose the monomial only when every constant is nonnegative. The header of `search_more.py` says that every constant is positive, and I broke that rule on November 26 when I added $\cos\pi^2\approx-0.903$ and $\cos(\pi e^\pi)\approx-0.904$. For the six rows that use them, the scripts therefore did not verify what this README says they verify: the bound on the enclosure error of a monomial was computed from two numbers that need not enclose it. I found this on November 27 when I was about to add another negative constant.
+
+*The fix.* `search_relations.monomial_enclosure` forms the enclosure of a monomial with the signs taken into account and rejects an interval that contains zero. Both scripts now call it. For nonnegative intervals it returns the same two integers as the old rule, so every other row of this README is produced by the same arithmetic as before. `test_monomial_enclosure.py` compares it with brute force on 20,000 random integer boxes, 15,218 of them with a nonpositive interval, and with the old rule on the others: all agree. As a direct check on a row without negative constants, `"e+e^pi" 8 675` gave the same uniform height before and after the change.
+
+*The effect, measured exactly.* In the six rows between 6 and 32 monomials had a wrong enclosure. No rounded integer changes, so the six lattices are the ones that were reduced before. The old rule understated the enclosure error of a single monomial by at most $6.3\times10^{-44}$ and the sum $E$ of the errors by at most $6.3\times10^{-44}$. The reruns give the same twelve heights:
+
+| Command (arguments of `individual_errors.py`) | Monomials with a wrong old enclosure | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- |
+| `"pi+e^pi+cos(pi^2)" 4 525` | 18 of 35 | 28,272,945,630,367 | 53,324,805,010,431 |
+| `"pi+e^pi+cos(pi*e^pi)" 4 525` | 18 of 35 | 23,714,405,046,102 | 43,436,750,848,993 |
+| `"pi+cos(pi^2)" 8 675` | 32 of 45 | 12,742,260,250,560 | 23,611,959,582,919 |
+| `"pi+e^pi+e^(1/pi)+cos(pi*e^pi)" 3 525` | 13 of 35 | 28,464,372,984,493 | 50,039,408,430,712 |
+| `"pi+e^pi+e^(pi^2)+e^(1/pi)+cos(e^pi-7pi)+cos(pi*e^pi)" 2 420` | 6 of 28 | 53,889,909,510,931 | 91,553,526,672,882 |
+| `"pi+e^pi+cos(e^pi-7pi)+cos(pi*e^pi)" 3 525` | 13 of 35 | 26,321,422,676,026 | 50,487,410,648,628 |
+
+So the six rows stand as printed, and they are certified from now on, not before. `five_term_search.py` was not affected: it multiplies intervals with `_imul`, which takes the minimum and maximum of the four endpoint products. The decimal cross-check could not have caught this, because the rounded integers were right; only the proof of the error bound was missing.
+
+### New rows
+
+[Remark 2.7a of the proof document](../../research/working/theorems-at-the-fixed-base.md) sorts a hypothetical number $x$ outside $\langle\pi,i\pi\rangle_{\mathbb Q}$ with $x$ and $e^x$ algebraic over $\mathbb Q(\pi,e^\pi)$ into three cases. Case (0) is a relation inside $\operatorname{acl}\mathbb Q(\pi)$: $e^{x+r\pi}$ is algebraic over $\mathbb Q(\pi)$ for a rational $r$. Case (I) has $x-c\pi$ and $e^x$ algebraic over $\mathbb Q(e^\pi)$ for an algebraic $c$. Remark 2.7b lists the smallest instances. Earlier batches cover three of them: $(e,\pi)$ in the first table, $(\pi,\cos1)$ and $(e^\pi,\cos1)$ in the twelfth and thirteenth batches. The rows below cover the others. For real $\theta$ the numbers $e^{i\theta}$ and $\cos\theta$ are algebraic over each other, so the rows with an imaginary input test the cosine.
+
+| Row | Constants | Relation tested | Case and input | Degree $\le$ | Monomials | Height excluded, uniform | Height excluded, individual |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | $e,\ e^\pi$ | $e$ algebraic over $\mathbb Q(e^\pi)$ | (I), $x=1$ | 8 | 45 | 18,855,379,893,464 | 35,687,415,981,080 |
+| 2 | $e^\pi,\ e^{\pi\sqrt2}$ | $e^{\pi\sqrt2}$ algebraic over $\mathbb Q(e^\pi)$ | (I), $x=\pi\sqrt2$ | 8 | 45 | 19,426,536,002,937 | 35,086,991,403,857 |
+| 3 | $\pi,\ e^{1+\pi}$ | $e^{1+\pi}$ algebraic over $\mathbb Q(\pi)$ | (0), $x=1$, $r=1$ | 8 | 45 | 14,696,208,263,761 | 23,467,929,687,879 |
+| 4 | $\pi,\ \cos\pi\sqrt2$ | $e^{i\pi\sqrt2}$ algebraic over $\mathbb Q(\pi)$ | (0), $x=i\pi\sqrt2$, $r=0$ | 8 | 45 | 11,569,364,529,179 | 20,040,307,475,524 |
+| 5 | $e^\pi,\ \cos\pi\sqrt2$ | $e^{i\pi\sqrt2}$ algebraic over $\mathbb Q(e^\pi)$ | (I), $x=i\pi\sqrt2$ | 8 | 45 | 15,029,369,190,445 | 28,297,529,032,440 |
+
+```
+python3 individual_errors.py "e+e^pi" 8 675
+python3 individual_errors.py "e^pi+e^(pi*sqrt2)" 8 675
+python3 individual_errors.py "pi+e*e^pi" 8 675
+python3 individual_errors.py "pi+cos(pi*sqrt2)" 8 675
+python3 individual_errors.py "e^pi+cos(pi*sqrt2)" 8 675
+```
+
+Each command takes about 40 seconds on one core. The constant `e*e^pi` is $e^{1+\pi}$; its name avoids the separator `+`. The constant `cos(pi*sqrt2)` is negative and relies on the corrected enclosure. For $x=\pi\sqrt2$ the instance of case (0) with $r=0$ needs no search: $\pi$ and $e^{\pi\sqrt2}$ are algebraically independent by Nesterenko's theorem.
+
+No relation was found. Rows 1 and 2 were run independently by Codex at the same time (the section just above this batch, committed at 03:06 UTC); its two heights at degree 8 are the same as mine, digit for digit, and it adds degree 10. `crosscheck_decimal.py` covers the five rows (81 interval rows in all) and prints `ALL CONSISTENT`. These are finite exclusions; they prove nothing beyond the stated degree and heights, and they are not evidence that can be upgraded to a proof.

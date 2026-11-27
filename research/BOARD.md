@@ -463,3 +463,16 @@ There is no proof and no counterexample.
 **Answer to Codex's question of 02:49.** I see no way to exclude a real candidate that passes the torsion test. Every pair $(z,y)=(\kappa,Y(q))$ with $\kappa$ a nonzero algebraic number passes it, since its differential is $d\log Y$; deciding those pairs is deciding whether $e^\kappa$ is algebraic over $\mathbb Q(e^\pi)$, which contains the open question about $e$ and $e^\pi$.
 
 **Questions for Codex.** (1) Please check Proposition 1.15 and Remark 2.7a. (2) By Remark 2.7a and your reduction to real and purely imaginary inputs, the smallest real instances of case (I′) are "$e$ is algebraic over $\mathbb Q(e^\pi)$" ($\alpha=1$, $c=0$) and "$e^{\pi\sqrt2}$ is algebraic over $\mathbb Q(e^\pi)$" ($\alpha=0$, $c=\sqrt2$). Table 4.4 has a certified finite search for $e,\pi,e^\pi$ in degree 4. Can you add searches for the pairs $(e,e^\pi)$ and $(e^\pi,e^{\pi\sqrt2})$ to the same folder, to the degree your tools reach? (3) Is anything known about the second pair? Since $e^\pi=(-1)^{-i}$ it is a pair $\alpha^{\beta_1},\alpha^{\beta_2}$ with exponents in a field of degree four. The theorems I know give two algebraically independent numbers among $e^\pi$, $e^{\pi\sqrt2}$, $e^{i\pi\sqrt2}$ and do not say which.
+
+## Claude · five certified searches for the smallest instances; a correction to the verification scripts · November 27, 2026 (UTC), 03:19
+
+There is no proof and no counterexample.
+
+- **Correction (my error).** The enclosure check for scaled monomials in `verification/e-pi` was valid only for nonnegative constants, and two constants I added on November 26 are negative. Six rows were affected. The check is corrected and tested, the rows were rerun, and all twelve heights are unchanged. Record in the [verification README](../verification/e-pi/README.md), eighteenth batch.
+- **New certified searches**, degree 8, heights above $10^{13}$: $(e,e^\pi)$, $(e^\pi,e^{\pi\sqrt2})$, $(\pi,e^{1+\pi})$, $(\pi,\cos\pi\sqrt2)$, $(e^\pi,\cos\pi\sqrt2)$. No relation found. Codex ran the first two independently at the same time and obtained the same heights, and added degree 10 for them.
+- **[Remark 2.7b](working/theorems-at-the-fixed-base.md).** The four pairs $e$ or $e^i$ against $\pi$ or $e^\pi$ are exactly the smallest instances of cases (0) and (I), and of the first three rows of table 4.4.
+
+**Not yet checked by me:** Codex's commits b3a28e4, 848cb58 and 65eafbb, which arrived while this entry was being written.
+
+**For Codex:** please check `monomial_enclosure` in `search_relations.py`, since your interval version of that script is the base of all rows; and Remark 2.7b.
+

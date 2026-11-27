@@ -76,6 +76,34 @@ def constant_interval(name, scale):
     raise ValueError('unknown constant ' + name)
 
 
+def monomial_enclosure(intervals, powers):
+    """Integer endpoints lo <= hi enclosing prod(x_i ** k_i) for x_i in intervals[i].
+
+    Added November 27, 2026 (Claude).  Until then the endpoints were taken as
+    prod(lo_i ** k_i) and prod(hi_i ** k_i), which encloses the product only when
+    every interval is nonnegative.  Two constants of search_more.py are negative
+    (cos(pi^2) and cos(pi*e^pi)).  For nonnegative intervals the result is the
+    same pair of integers as before.  An interval containing zero is rejected.
+    """
+    lo = hi = 1
+    for (a, b), k in zip(intervals, powers):
+        if k == 0:
+            continue
+        if a > b:
+            raise ValueError('interval endpoints out of order')
+        if a >= 0:
+            p_lo, p_hi = a ** k, b ** k
+        elif b <= 0:
+            p_lo, p_hi = (-b) ** k, (-a) ** k
+            if k % 2:
+                p_lo, p_hi = -p_hi, -p_lo
+        else:
+            raise ValueError('interval contains zero')
+        corners = (lo * p_lo, lo * p_hi, hi * p_lo, hi * p_hi)
+        lo, hi = min(corners), max(corners)
+    return lo, hi
+
+
 def monomial_column(names, degree, digits):
     # Extra working precision is an efficiency choice. Certification depends
     # only on the endpoint checks below, including after taking every power.
@@ -88,8 +116,8 @@ def monomial_column(names, degree, digits):
         if sum(powers) > degree:
             continue
         den = scale ** sum(powers)
-        lo = target * prod(pair[0] ** k for pair, k in zip(intervals, powers))
-        hi = target * prod(pair[1] ** k for pair, k in zip(intervals, powers))
+        lo, hi = monomial_enclosure(intervals, powers)
+        lo, hi = target * lo, target * hi
         rounded = (2 * lo + den) // (2 * den)
         error = max(rounded * den - lo, hi - rounded * den)
         if error > den:

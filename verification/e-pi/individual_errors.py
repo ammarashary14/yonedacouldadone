@@ -32,8 +32,9 @@ def run(names, degree, digits):
         if sum(powers) > degree:
             continue
         den = scale ** sum(powers)
-        lo = target * prod(pair[0] ** k for pair, k in zip(intervals, powers))
-        hi = target * prod(pair[1] ** k for pair, k in zip(intervals, powers))
+        # sign-aware enclosure (November 27, 2026); see search_relations.monomial_enclosure
+        lo, hi = sr.monomial_enclosure(intervals, powers)
+        lo, hi = target * lo, target * hi
         rounded = (2 * lo + den) // (2 * den)
         errors.append(Fraction(max(rounded * den - lo, hi - rounded * den), den))
         values.append(rounded)

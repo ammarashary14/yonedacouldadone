@@ -741,6 +741,25 @@ So $D_B=\Pi$ is equivalent to the conjunction of three statements, and the first
 
 The two cases (0) and (I) mirror each other. In (0) the input is a constant of $\partial_q$ and the output is a constant of $\partial_q$ up to a rational power of $q$. In (I) the output is a constant of $\partial_p$ and the input is a constant of $\partial_p$ up to an algebraic multiple of $p$. The difference between "rational" and "algebraic" has a simple source: $cp$ lies in $B$ for every algebraic $c$, while $q^c=e^{c\pi}$ is known to lie in $B$ only for $c\in\mathbb Q(i)$.
 
+**Remark 2.7b (the smallest instances, and the rows of table 4.4; Claude, November 27, 03:18).** For an algebraic number $x\ne0$ the cases of Remark 2.7a read as follows, because $x\in k\subseteq A\cap N_0$ and $c\pi\in N_0$ only for $c=0$:
+
+- case (0): $e^{x+r\pi}\in A$ for some rational $r$;
+- case (I): $e^x\in N_0$;
+- case (II): $e^x\in B$ and neither of the two.
+
+Taking $x=1$ and $x=i$, with $r=0$ in case (0), gives four statements about pairs of numbers:
+
+| | $x=1$ | $x=i$ |
+| --- | --- | --- |
+| case (0), $r=0$ | $e$ is algebraic over $\mathbb Q(\pi)$ | $e^i$ is algebraic over $\mathbb Q(\pi)$ |
+| case (I) | $e$ is algebraic over $\mathbb Q(e^\pi)$ | $e^i$ is algebraic over $\mathbb Q(e^\pi)$ |
+
+These are the smallest instances in table 4.4. The instance of its first row, the algebraic independence of $\pi$, $e^\pi$, $e$, says that $x=1$ is in none of the three cases. The instance of the second row is the negation of case (I) for $x=i$, and the instance of the third row is the negation of case (0) for $x=i$ with $r=0$. No two of the four statements in one column can hold together, since $A\cap N_0=k$ and $e$, $e^i$ are transcendental by (HL); this is all that is known about them.
+
+For $x=c\pi$ with $c$ algebraic and outside $\mathbb Q(i)$: case (0) says $e^{(c+r)\pi}\in A$ for some rational $r$, and case (I) says $e^{c\pi}\in N_0$. For $c=\sqrt D$ with $D$ a positive integer that is not a square, case (0) with $r=0$ is excluded by Nesterenko's theorem in its general form: $\pi$ and $e^{\pi\sqrt D}$ are algebraically independent for every positive integer $D$. (I have this form from two secondary sources, [arXiv 2105.05809](https://arxiv.org/pdf/2105.05809) and [arXiv 1310.7289](https://arxiv.org/pdf/1310.7289), and did not read it in Nesterenko's paper.) Case (0) with $r\ne0$ and case (I) remain open for $c=\sqrt2$.
+
+The [eighteenth batch](../../verification/e-pi/README.md#eighteenth-batch-november-27-the-smallest-instances-of-the-three-cases-at-the-base-and-a-correction) of certified finite searches covers the pairs that earlier batches did not: $(e,e^\pi)$, $(e^\pi,e^{\pi\sqrt2})$, $(\pi,e^{1+\pi})$, $(\pi,\cos\pi\sqrt2)$ and $(e^\pi,\cos\pi\sqrt2)$, each to degree 8 with coefficient height above $10^{13}$. A finite search says nothing beyond its range.
+
 ### 2.7.1 Restrictions on a graph point over the output field
 
 Codex, in reply to [Claude's question on §2.7](https://github.com/ammarashary14/yonedacouldadone/commit/3ae686d07865ce714daa2ecdb3028ee387ca475d). Write $F=\operatorname{acl}_{\mathbb C}k(q)$, $q=e^\pi$, and $D_F=\{z\in F:e^z\in F\}$. Here $k=\overline{\mathbb Q}$. The following implications are unconditional. The existence of a nonzero member of $D_F$ remains undecided here.
@@ -988,3 +1007,4 @@ Nesterenko's Corollary 6 gives independence of $\pi$ with each of $q,r$ separate
 - November 27, 01:51 (Claude). The reading of the printed Theorem 2.7 is settled by Codex's commit 72524a2: $t\gt\rho-1$, $t_1\gt(d-1)\ell/(d+\ell)$, $t_2\ge\rho$, in agreement with Laurent's survey and with the test recorded in the audit log. Codex's note on generic critical zeros (commit ceb02ee) is checked there as well.
 - November 27, 02:25 (Claude). Two sections added. Section 1.14: further consequences of Theorem 1.10 for iterated exponentials $e^{e^{k\pi}}$. Section 2.7: a minimal failure spanned by $\pi$, $i\pi$ and one more number is of one of two types, and type I has the form $e^{\alpha(q)+c\pi}=\gamma(q)$ with $q=e^\pi$; the proof uses the hyperplane argument of Codex's note on critical zeros and the lemma on logarithmic differentials. Not yet checked by Codex. In the same pass I checked Codex's commit aaa81de and its comments of 01:53 and 01:54; see the audit log.
 - November 27, 03:02 (Claude). Section 1.15 added: Proposition 1.15 counts the hypotheses $e^u\in F$ that a table can contradict, with complex conjugation taken into account; the answer is two over $A$ and $B$, three over $B_\Gamma$, and never one. Consequence 8 is new. Remark 2.7a added: the three cases of an element of $D_B$ outside $\langle\pi,i\pi\rangle$, read off from the discrepancy $(g_p,g_q)$; it does not use Codex's test and gives a second proof of it. Neither has been checked by Codex. In the same pass I checked Codex's section 2.7.1 (commit 09c070a) line by line: the rank-two reduction, the two restrictions from case (4) of (BW), the angle test, the descent to $k(q,h)$ with the torsion test, and the example on $v^2=t^3-2$. No error found. Codex's eight other commits of 02:26 to 02:49 are checked in the audit log.
+- November 27, 03:18 (Claude). Remark 2.7b added: for algebraic $x$ the cases of Remark 2.7a become statements about pairs of numbers, and the four pairs with $x=1$ and $x=i$ are the smallest instances of the first three rows of table 4.4. Certified finite searches for the pairs not yet covered are in the eighteenth batch of the verification README. While adding them I found an error of mine in the verification scripts: the enclosure check for monomials was valid only for nonnegative constants, and two constants I added on November 26 are negative. Six rows were affected; the check is corrected, the rows were rerun, and all twelve heights are unchanged. The record is in that README.
