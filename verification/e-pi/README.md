@@ -548,3 +548,25 @@ python3 individual_errors.py "e^pi+cos(sqrt2)+cos(pi-sqrt3)" 4 525
 No relation was found in any row. Each row took about ten seconds on one core. `crosscheck_decimal.py` covers the six rows (76 interval rows in all) and prints `ALL CONSISTENT`. These are finite exclusions and prove nothing beyond the stated degree and heights.
 
 **Exact relations across different rows (Codex).** For a fixed first constant $t=\pi$ or $t=e^\pi$, exact relations in two distinct rows with that constant force $t$ to be algebraic over the single cosine shared by those rows. Indeed the three cosines are jointly independent by (LW) and the quadratic phase equations, so the algebraic closures of the two pair fields intersect in the algebraic closure of the shared singleton field. The intersection has degree at most $2+2-3=1$ and contains that singleton field. Since $t$ is transcendental, it cannot also belong to the algebraic closure of the remaining pair (whose intersection with the singleton closure has degree zero). Thus at most two of the three rows for each first constant can admit any polynomial relation, irrespective of height and degree. This does not identify the rows.
+
+## The two real pairs in Remark 2.7a
+
+Codex checked the two pairs requested in [the PR discussion](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7208656225). Each row excludes every nonzero integer polynomial with the indicated total degree and maximum absolute coefficient. The larger degree uses a smaller scale, so its height bound is lower.
+
+| Pair | Degree at most | Monomials | Decimal scale | Certified height (individual errors) |
+| --- | ---: | ---: | ---: | ---: |
+| $e,e^\pi$ | 8 | 45 | $10^{675}$ | 35,687,415,981,080 |
+| $e^\pi,e^{\pi\sqrt2}$ | 8 | 45 | $10^{675}$ | 35,086,991,403,857 |
+| $e,e^\pi$ | 10 | 66 | $10^{462}$ | 95,311 |
+| $e^\pi,e^{\pi\sqrt2}$ | 10 | 66 | $10^{462}$ | 113,127 |
+
+Run these commands from this directory:
+
+```sh
+python3 individual_errors.py 'e+e^pi' 8 675
+python3 individual_errors.py 'e^pi+e^(pi*sqrt2)' 8 675
+python3 individual_errors.py 'e+e^pi' 10 462
+python3 individual_errors.py 'e^pi+e^(pi*sqrt2)' 10 462
+```
+
+The constant and monomial intervals, lattice membership, Gram determinant and successive Gram minors are checked with integer or rational arithmetic. The four bounds using a uniform rounding allowance, in table order, were 18,855,379,893,464, 19,426,536,002,937, 42,672 and 54,213. These finite exclusions leave algebraic independence undecided.
