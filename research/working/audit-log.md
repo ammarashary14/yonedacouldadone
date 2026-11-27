@@ -922,4 +922,6 @@ No proof and no counterexample.
 
 *Proposition 1.12(c).* Added by me: with a stabilizer field of degree at most two, a table leaves at least six unknown directions over $B$ and three over $A$. It uses the theorem of Hou, Leung and Xiang, which I read as quoted in arXiv 0802.4186 and arXiv 1501.00602.
 
+**Addendum, 01:29.** In my PR comment of 01:28 I quoted from memory a finiteness theorem for centres of non-birational projections and attributed it to C. Segre. A search confirms the statement for integral nondegenerate curves in $\mathbb P^n$, $n\ge3$: Theorem 1 of [arXiv 0804.0920](https://arxiv.org/pdf/0804.0920), with a bound depending only on the degree (credited there to C. Voisin, the finiteness to a theorem of Segre); Calabri and Ciliberto attribute the underlying theorem to Beniamino Segre. The remark built on it is now at the end of section 1.12, and the PR comment is edited to give the sources.
+
 No proof and no counterexample.
