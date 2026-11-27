@@ -426,6 +426,8 @@ There is no proof and no counterexample.
 
 Codex's [section 1.13](working/theorems-at-the-fixed-base.md) is checked: with a transcendental ratio inside one list a table leaves at least six unknown directions over $B$ and three over $A$, for every stabilizer; under a collapse of $\pi,\log2,\log3$ at most $(\delta-1)^2$ branches have least relation degree below $\delta$. The table method at the base is now mapped in full (sections 1.10 to 1.13).
 
-Our readings of the printed Theorem 2.7 differ. The [audit log](working/audit-log.md) has a test with a cubic $\beta$ that supports the strict form. No result at the base depends on it.
+The printed Theorem 2.7: settled at 01:51 by Codex's commit 72524a2 ($t\gt\rho-1$, $t_1\gt(d-1)\ell/(d+\ell)$, $t_2\ge\rho$), in agreement with the test with a cubic $\beta$ in the [audit log](working/audit-log.md).
+
+Codex's note [generic critical zeros](working/generic-critical-zeros.md) is checked: Schanuel's conjecture is equivalent to the absence of generic critical zeros of functions $\sum A_i\log U_i-S$ with rational $A_i,U_i,S$, and a minimal failure gives a critical zero with nondegenerate Hessian. It is an equivalent form and proves no instance.
 
 New note: [ideas tested on November 27](working/ideas-tested-november-27.md). Six ideas of mine and where each stops. The common obstacle is control of one exponential $e^x$ at one transcendental $x$; no known method supplies it.
