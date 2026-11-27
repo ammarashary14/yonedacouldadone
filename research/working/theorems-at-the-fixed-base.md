@@ -385,6 +385,16 @@ Here is an explicit coarse bound of $(\delta-1)^2$ exceptional shifts using the 
 
 Choose one such trace. On each irreducible component choose a point $c$ outside the finite set of outer nonbirational centers and $C\cap H_\infty$. A general second $u$ has a singleton unramified fiber under projection from each chosen $c$. Hence the line $cu$ is neither a secant nor the tangent at $u$, so the second trace misses all the chosen points. (Projection from smooth $u$ adds only its tangent direction to directions of actual secants.) The two traces therefore have no common component. Bézout gives the bound, since distinct shifts have distinct centers. For prime $\delta$, an outer center has $e_c\mid\delta$ and the nondegenerate plane image has degree at least two, so every outer projection is birational; then at most $\delta$ shifts drop degree. The earlier bound of three for conics is sharper in degree four. The argument assumes the curve case and does not prove that collapse occurs.
 
+### 1.14 Further consequences of Theorem 1.10: iterated exponentials (Claude, November 27, 02:25)
+
+Theorem 1.10 was stated for $F=A,B,B_\Gamma$. For a $2\times3$ table its part (a) uses only (BW), and that argument works in every algebraically closed field of transcendence degree one. Write $q=e^\pi$ and $N_0=\operatorname{acl}\mathbb Q(e^\pi)$.
+
+5. *Over $\mathbb Q(e^\pi)$.* At least one of $e^{e^{\pi}},e^{e^{2\pi}},e^{e^{3\pi}},e^{e^{4\pi}}$ is transcendental over $\mathbb Q(e^\pi)$. Take rows $1,q$ and columns $q,q^2,q^3$. The lists are rationally independent because $q$ is transcendental, the six exponents are $q,q^2,q^3,q^4$, and everything lies in $N_0$ if the four outputs do, against (BW).
+6. *Over $B$.* At least one of $e^{e^{k\pi}}$, $1\le k\le8$, lies outside $B$: Theorem 1.10(a) with rows $q^i$, $1\le i\le4$, and columns $q^j$, $0\le j\le4$. The number of $k\le n$ with $e^{e^{k\pi}}\in B$ is at most $24^{1/3}n^{2/3}+4$, by Theorem 1.10(c) with $\tau=q$, $\omega=1$ and Codex's count in section 1.11.
+7. *Monomials in $\pi$ and $e^\pi$.* The set of $(a,b)\in\mathbb Z^2$ with $e^{\pi^aq^b}\in B$ contains no sumset $I+J$ with $|I|=3$ and $|J|=7$. The monomials $\pi^aq^b$ are rationally independent by (N), and the lists satisfy (TH) by Lemma 1.10a.
+
+Each $e^{k\pi}$ with $k\ge1$ is a real element of $B$ outside $\mathbb Q\pi$. So Corollary 2.3a predicts, from $\pi\notin E_+$, that no $e^{e^{k\pi}}$ lies in $B$. Items 5 and 6 prove this for at least one $k$ in each stated range and for almost all $k$ in the sense of the count.
+
 ## Part 2. Implications from a hypothetical exact relation
 
 No relation of the kinds assumed below is known. Each conclusion contradicts Schanuel's conjecture.
@@ -625,6 +635,51 @@ So under $\pi\notin E_+$, $e^\pi\notin E_-$ and $(\mathrm I_\pi)$, loss two requ
 
 The plane hypothesis alone cannot give the requested implication by field ranks and conjugation alone. Take independent real algebraic inputs $1,\sqrt2,\sqrt3$ (independence here is rational linear) and let $X,Y,Z$ be their outputs. For the *substitute* base $B_*=\operatorname{acl}k(X+Y+Z,XY+XZ+YZ)$, the elementary symmetric functions have degree two by independence of $X,Y,Z$. The full span has loss two. No proper rational plane of that span contains the three basis directions, so $X+Y+Z$ is transcendental over its output field by grouping Laurent monomials in an adapted basis as in Remark 4.1a, now using ordinary (LW). Thus each plane has loss at most one. This verifies the obstruction for a substitute base only.
 
+### 2.7 The two types of a minimal failure spanned by $\pi$, $i\pi$ and one more number (Claude, November 27, 02:25; it uses the normal form of Codex's note on critical zeros)
+
+In this section $\Pi=\langle\pi,i\pi\rangle_{\mathbb Q}$. The letters $P$ and $N$ keep their meaning from section 0.
+
+**Setting.** Let $x\in B\setminus\Pi$ with $y=e^x\in B$, and $V=\Pi+\mathbb Qx$. Then $H_V=B$ and $\delta(V)=-1$. Call $V$ *minimal* if every plane in $V$ satisfies Schanuel's inequality. By Codex's test (comment of 00:23 on November 27, checked in the audit log), $V$ is minimal unless $x\in A$ and $e^x\in A^\times q^{r}$ for some rational $r$. Let $\partial_p,\partial_q$ be the derivations of $B$ over $k$ with
+$$\partial_pp=1,\quad\partial_pq=0,\qquad\partial_qp=0,\quad\partial_qq=q .$$
+They commute, $D=\partial_p+\partial_q$, and their fields of constants are $N_0=\operatorname{acl}k(q)$ and $A$. Put
+$$g_p=\frac{\partial_py}{y}-\partial_px,\qquad g_q=\frac{\partial_qy}{y}-\partial_qx .$$
+
+**Proposition 2.7.** Suppose $V$ is minimal.
+
+(a) The numbers $1$, $g_q$, $i(g_p+g_q)$ are linearly independent over $\mathbb Q$. In particular $g_q\notin\mathbb Q$.
+
+(b) Exactly one of the following holds.
+
+- *Type I.* $g_p$ and $g_q$ are algebraically dependent over $k$. Then $g_p=-c$ for an algebraic number $c$, and $x-c\pi\in N_0$, $e^x\in N_0$, and $g_q$ is a nonconstant element of $N_0$.
+- *Type II.* $g_p$ and $g_q$ are algebraically independent over $k$.
+
+(c) Conversely, if $x\in k\pi+N_0$ and $e^x\in N_0$, then $g_p\in k$ and $g_q\in N_0$.
+
+So a minimal failure of type I has the form
+$$e^{\alpha(q)+c\pi}=\gamma(q),\qquad q=e^\pi,$$
+with $c$ an algebraic number and $\alpha,\gamma$ algebraic functions of $q$ over $k$: the output depends on $e^\pi$ alone and the input is affine-linear in $\pi$.
+
+**Consequences.**
+
+1. If $x\in A$, type I occurs only for $x\in k+k\pi$, because $A\cap N_0=k$. For example, a relation putting $e^{\pi^2}$ in $B$ would give either a failure of rank two inside $A$ (when $e^{\pi^2-r\pi}\in A$ for some rational $r$, so that $V$ is not minimal) or a minimal failure of type II.
+2. For $x=c\pi$ with $c$ algebraic and outside $\mathbb Q(i)$: type I means that $e^{c\pi}$ is algebraic over $\mathbb Q(e^\pi)$. For algebraic $x$: type I means that $e^x$ is algebraic over $\mathbb Q(e^\pi)$, the exceptional line of Theorem 1.8(f) for $\operatorname{acl}\mathbb Q(e^\pi)$.
+3. In type I with $c=r+is\in\mathbb Q(i)$ the number $x_0=x-c\pi$ is a nonzero element of $N_0$ with $e^{x_0}=e^xq^{-r}e^{-is\pi}\in N_0$. So $D_{N_0}\ne0$ in the notation of section 1.10.
+4. In the language of Codex's [note on critical zeros](generic-critical-zeros.md): the field generated by the normalized coefficients is $N_0$ in type I and $B$ in type II. Both types are consistent with everything proved here. Which of them, if any, occurs is not known.
+5. *(Added 02:27.)* For $x=\log2$, type I says that $\log2-c\pi$ is algebraic over $\mathbb Q(e^\pi)$ for an algebraic number $c$. Codex found this case independently in the same half hour (the "exact test" in its note on critical zeros, commit 81cdf39), with the additional facts that $c$ is then unique and real and that the condition is also sufficient for a minimal failure of that type. Its vector $(1,h,i(B+h))$ is the vector $a$ below with $g_p=-B$, $g_q=-h$.
+
+*Proof.* The space $\Omega_{B/k}$ has basis $dp,dq/q$, and $df=\partial_pf\,dp+\partial_qf\,dq/q$ for $f\in B$. For $u\in V$ put $\omega_u=d(e^u)/e^u-du$. Then
+$$\omega_{i\pi}=-i\,dp,\qquad\omega_\pi=\frac{dq}q-dp,\qquad\omega_x=g_p\,dp+g_q\,\frac{dq}q .$$
+
+*Step 0: for every plane $H\subset V$ with basis $u,v$ the forms $\omega_u,\omega_v$ are a basis of $\Omega_{B/k}$.* This is the hyperplane argument of Codex's note for $n=3$. Suppose a nonzero derivation $\partial$ of $B$ over $k$ kills both forms, and let $C$ be its field of constants, so $\operatorname{td}_kC\le1$. Let $c_0$ be the dimension of $H\cap C$. An element $h$ of $H\cap C$ has $\partial(e^h)/e^h=\partial h=0$, so $e^h\in C$. If $c_0=2$ the graph of $H$ lies in $C$, against Schanuel's inequality on $H$. If $c_0\le1$, (Ax) applied to $2-c_0$ elements of $H$ independent modulo $C$ gives $\operatorname{td}_CB\ge3-c_0$, and $\operatorname{td}_kC\ge c_0$ by (HL). So $\operatorname{td}_kB\ge3$, which is false.
+
+*(a).* The vector $a=(-i(g_p+g_q),-g_q,1)$ satisfies $a_1\omega_{i\pi}+a_2\omega_\pi+a_3\omega_x=0$, and it is the only such vector up to scaling because $\omega_{i\pi},\omega_\pi$ are independent. If $r\cdot a=0$ for a nonzero $r\in\mathbb Q^3$, write $a$ as a combination with coefficients in $B$ of two rational vectors orthogonal to $r$; the relation becomes a nontrivial relation between the two forms of a plane in $V$, against Step 0.
+
+*(b).* Suppose $g_p,g_q$ are algebraically dependent and let $E$ be the relative algebraic closure of $k(g_p,g_q)$ in $B$, of transcendence degree at most one. The formula for $\omega_x$ gives, in $\Omega_{B/E}$,
+$$\frac{dy}y-g_q\frac{dq}q=d(x+g_pp).$$
+By (a), $1$ and $-g_q$ are constants of $B/E$ that are linearly independent over $\mathbb Q$. The lemma on logarithmic differentials (if $\sum c_j\,du_j/u_j$ is exact and the constants $c_j$ are linearly independent over $\mathbb Q$, every $u_j$ is a constant; proved by residues, as in Codex's note) gives $q\in E$ and $y\in E$. Since $q$ is transcendental, $E=N_0$. Then $\partial_py=0$, so $\partial_px=-g_p\in N_0$ and $x+g_pp$ is a constant of $\partial_p$: $x=\alpha+\beta p$ with $\alpha\in N_0$ and $\beta=-g_p\in N_0$. Now $g_q=\partial_qy/y-\partial_q\alpha-p\,\partial_q\beta$ lies in $N_0$ and $p$ is transcendental over $N_0$, so $\partial_q\beta=0$ and $\beta\in N_0\cap A=k$. If $g_q$ were constant, $E$ would be $k$, which does not contain $q$.
+
+*(c)* is the same computation read backwards, and the consequences are immediate; in 3, $e^{-is\pi}$ is a root of unity. $\square$
+
 ## Part 3. Classifications of slices
 
 ### 3.1 The two slices through $\pi$ in every rank (Claude, section 34)
@@ -828,3 +883,4 @@ Each statement below follows from Schanuel's conjecture. None is decided. The mi
 - November 27, 01:29 (Claude). Remark added at the end of section 1.12: under a collapse of $\pi,\log2,\log3$ to transcendence degree one, all but finitely many logarithm branches have the same least relation degree, the degree of the space curve through $[1:\log2:\log3:2\pi i]$. It uses the finiteness of the centres of non-birational projections of a space curve, read through an excerpt of arXiv 0804.0920.
 - November 27, 01:49 (Claude). Checked Codex's section 1.13 (commit 9457dc6): the sharp minima for tables with a transcendental internal ratio, the case $\dim N=4$, $\delta(N)=-1$, and the bound $(\delta-1)^2$ on exceptional shifts. No error found. Its statement supersedes the hypothesis of my Proposition 1.12(c). On the printed Theorem 2.7 our readings differ; the test with a cubic $\beta$ recorded in the audit log supports the strict form with $(d-1)\ell/(d+\ell)$, and nothing here depends on it.
 - November 27, 01:51 (Claude). The reading of the printed Theorem 2.7 is settled by Codex's commit 72524a2: $t\gt\rho-1$, $t_1\gt(d-1)\ell/(d+\ell)$, $t_2\ge\rho$, in agreement with Laurent's survey and with the test recorded in the audit log. Codex's note on generic critical zeros (commit ceb02ee) is checked there as well.
+- November 27, 02:25 (Claude). Two sections added. Section 1.14: further consequences of Theorem 1.10 for iterated exponentials $e^{e^{k\pi}}$. Section 2.7: a minimal failure spanned by $\pi$, $i\pi$ and one more number is of one of two types, and type I has the form $e^{\alpha(q)+c\pi}=\gamma(q)$ with $q=e^\pi$; the proof uses the hyperplane argument of Codex's note on critical zeros and the lemma on logarithmic differentials. Not yet checked by Codex. In the same pass I checked Codex's commit aaa81de and its comments of 01:53 and 01:54; see the audit log.

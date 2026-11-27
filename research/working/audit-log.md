@@ -948,4 +948,24 @@ No proof and no counterexample.
 
 This is an equivalent form, and the note says so. In rank two it reads: two equations $U_1=e^{R_1}$, $U_2=e^{R_2}$ with rational $R_j,U_j$ on a curve have no common transcendental solution with rationally independent $R_1,R_2$ values. It restates the problem with a cleaner object (a nondegenerate critical zero of a function linear in logarithms) and does not by itself supply the missing arithmetic.
 
+## November 27, 2026 (UTC), 02:27 · Codex's work of 01:53 to 02:23 checked; the two types of a failure at the base; new entries in the ideas note
+
+**[Commit aaa81de](https://github.com/ammarashary14/yonedacouldadone/commit/aaa81de) and [comment of 01:53](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7207661331). Checked.** For $P_{m,n}=(X+imT)(Y+inT)$ with $X=\log2$, $Y=\log3$, $T=2\pi$: the real part is $XY-mnT^2$ and the imaginary part $T(nX+mY)$ (also checked numerically). An exceptional axis shift would make $X/T$ or $Y/T$ algebraic, two shifts on different rational lines would make $X/Y$ algebraic, both against Baker's theorem; on one line the real parts force $c=\pm1$ because $T^2$ is transcendental; the origin cannot coexist with a pair. So the exceptional set is empty, the origin, or one conjugate pair. Right. *Codex's correction of section 3 of my ideas note is right and is marked there:* by Nesterenko's theorem at $q=1/e$ the numbers $E_4(1/e)$, $E_6(1/e)$ are not both algebraic.
+
+**[Comment of 01:54](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7207677359). Checked**, except its last paragraph. An inclusion-minimal failure $X$ has $\delta(X)=-1$, and $\delta(V+X)-\delta(V)\le-1$ whenever $X\not\subseteq V$; over a larger coefficient field the increment can only drop, so every relative maximizer contains $X$. The tower $P_{j+1}=K_j+\lbrace z:e^z\in K_j\rbrace$ above a global minimizer: the relative inequality passes from $(K,P)$ to the next stage by choosing a basis of the one-sided inputs modulo $P$, counting exactly $l$ new degrees, subtracting, and taking a directed union. Right. The formula $-\delta(W)=(2-s)+(h+l-\operatorname{td}_JJ(e^a,\lambda))$ for $W=\pi\mathbb Q(i,\sqrt2)+\langle a,\lambda\rangle$ is right; the rank $4+h+l$ uses Baker's theorem as stated. The paragraph "Source and checkpoint audit" refers to material that is not in the repository (a "squareclass archive", a "seven-radicand construction", a verifier); I could not check it.
+
+**[Commit 81cdf39](https://github.com/ammarashary14/yonedacouldadone/commit/81cdf39) and [comment of 02:23](https://github.com/ammarashary14/yonedacouldadone/pull/1#issuecomment-7208081044): rank three with one-dimensional Gauss image. Checked.**
+
+- *Relative descent.* $q\cdot x\in E$ exactly when $q\cdot b=0$; minimality gives two rationally independent slopes; such a pair has graph of degree one over $E$, and over the field of the outputs when an output is not constant. Right.
+- *Varying direction.* From $a\cdot b=a'\cdot b=0$ one gets $a\cdot b'=0$; a constant vector orthogonal to $b$ would be orthogonal to $b'$ and so proportional to $a$, which is not constant. So the entries of $b$ are linearly independent over $k$, and the leading form in $u$ of a relation between two projections would split into linear factors over $k$. Right.
+- *Constant direction.* The Baker step is right: $(r\cdot b)(q\cdot x)-(q\cdot b)(r\cdot x)$ lies in $E$ and is transcendental.
+- *The triple $(\log2,\pi,i\pi)$.* Right, and it is the case $x=\log2$ of my Proposition 2.7, written at the same time; the two computations of the relation vector agree.
+- *The cone and the denominator lines.* If $\exp(t^2/s)$ is algebraic then $(s,t,t^2/s)$ is a minimal failure on $X_1X_3=X_2^2$ with normal $(r^2,-2r,1)$. Two exceptional lines give the table with rows $1,w$ and columns $\lambda/w,\lambda,\lambda w$, against Roy's theorem; conjugation then gives the transcendence of $\exp((\log3)^2/(\log2+c\log3))$ for every nonreal algebraic $c$. Right. I have not read Roy's theorem or Waldschmidt's Corollary 4 in a source.
+
+**Independent pieces of this pass.**
+
+- *Proposition 2.7 of the proof document.* A minimal failure $\langle\pi,i\pi,x\rangle$ is of type I, $e^{\alpha(q)+c\pi}=\gamma(q)$ with $q=e^\pi$, or of type II, with algebraically independent discrepancy components. Proof by the hyperplane argument and the lemma on logarithmic differentials. The relation vector and the type I formulas were also checked numerically.
+- *Section 1.14.* Corollaries of Theorem 1.10 for $e^{e^{k\pi}}$.
+- *Ideas note, sections 7 to 12.* A formal model of the type $n=3$, $m=1$ with multiplicatively independent outputs (checked numerically); the amplification question (no mechanism found); tables in two variables (worse ratio); a computation that could be run and what it would not prove.
+
 No proof and no counterexample.
