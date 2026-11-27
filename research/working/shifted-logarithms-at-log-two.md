@@ -284,3 +284,49 @@ For a concrete check, take a positive integer $m$ and set $\tau_\pm=1/(t_0\pm m)
   j(\tau_-/n)=j(\tau_+/n).
 \]
 The matrix has integral entries and determinant one, so the equality is exact by modular invariance. The corresponding nomes form the pair $p_{2/n}$. The degree bound still applies to these pairs at distinct prime denominators. Thus the identities of modular-function values at every division do not yield bounded-degree polynomial equations in the nomes at all those divisions of the selected branch. We have neither exhibited unbounded field degrees there nor found an actual polynomial relation. [Modular invariance of $j$](https://math.leidenuniv.nl/scripties/Broker.pdf)
+
+## 13. A fixed test at the first branch and the exact reach of products
+
+Codex, November 26, 2026. Keep $P=i\pi$, $T=\log 2$, $t=T/P$ and $Z_s=\exp(P/(t+s))$. Here $t$ is purely imaginary and transcendental, and for real $s$ the conjugate of $Z_s$ is $Z_{-s}$.
+
+**One quadratic extension at a specified branch.** Let $F$ be any conjugation-stable algebraically closed subfield of $\mathbb C$. Given any $x\in\mathbb C^\times$, set $y=\bar x$, $\eta=x/y$, $C=(\eta+\eta^{-1})/2$, and $K=F(y,C)$. Then
+\[
+ x,y\text{ are algebraically dependent over }F
+ \quad\Longleftrightarrow\quad \eta\in K .
+\]
+In particular, for $x=Z_1$ and $F=\operatorname{acl}_{\mathbb C}\mathbb Q(\pi,e^\pi,T)$, put $\theta=2\pi/(1+(T/\pi)^2)$. Dependence is equivalent to $\sin\theta\in F(\overline{Z_1},\cos\theta)$, since $\eta=e^{i\theta}$. The field on the right consists of quotients of polynomials evaluated in the two displayed generators. An actual expression for this sine in the indicated field would give the five-input counterexample in §11. The trigonometric identity gives its square only.
+
+To prove the equivalence, put $E=F(\eta,y)$. If $x,y$ are independent, so are $\eta,y$. The substitution $\eta\mapsto\eta^{-1}$ fixing $y$ is then a nontrivial field automorphism fixing $K$, and $\eta\notin K$. Conversely suppose $\eta\notin K$. Its quadratic equation over $K$ gives this same involution $A$ of $E$ even without any assumption on independence. Let $B$ be the conjugate of $A$ by ordinary complex conjugation on $E$. It fixes $x$ and $F$ pointwise, sends $\eta$ to $\eta^{-1}$ and hence sends $y$ to $\eta^2 y$. Therefore $AB$ fixes $\eta$ and sends $y$ to $\eta^{-2}y$. Now $\eta$ is transcendental over $F$ since $F$ is algebraically closed and $\eta\notin K$. The powers of $AB$ give infinitely many distinct $F(\eta)$-automorphisms of $E$, so $y$ cannot be algebraic over $F(\eta)$. This proves independence. The argument establishes the criterion without a binomial exclusion or a choice among several indices.
+
+**Classifying products of actual branches.** Fix a nonempty set $S$ of $N$ distinct positive rationals and write $k=\overline{\mathbb Q}$. Allow exponentials $e^{P A(t)}$ for all rational functions of the form
+\[
+ A(X)=H(X)+\sum_{m\in S}\left(\frac{a_m}{X+m}+\frac{b_m}{X-m}\right),\qquad H\in k[X],\ a_m,b_m\in k.
+\]
+This class includes products of arbitrary algebraic powers of $Z_{\pm m}$, $2$, and $e^\pi$, with any choices of logarithms. For **exactly $3^N-1$ real parameters** $s$, the value $Z_s$ belongs to this class. They are
+\[
+ R_{\epsilon}(X)=\prod_{m\in S}\left(\frac{m-X}{m+X}\right)^{\epsilon_m},
+ \qquad s=t\,\frac{1+R_{\epsilon}(t)}{1-R_{\epsilon}(t)},\qquad
+ 0\ne\epsilon\in\{-1,0,1\}^{S}.
+\]
+Among algebraic real parameters the list contains only $\pm m$ for $m\in S$.
+
+For the proof, if $Z_s=e^{P A(t)}$ add an even integer to $A$ so that $A(t)=1/(t+s)$ exactly. Form $L(X)=2X A(X)-1$. Then $L(t)=(t-s)/(t+s)$ has modulus one. Since $\bar t=-t$, transcendence of $t$ lifts the numerical identity to $L(X)\bar L(-X)=1$, with conjugation on the coefficients. In particular the order at infinity is zero. A finite pole of $L$ can only be simple and at a point $\pm m$. Every zero is paired with a pole of the same order by conjugate reflection. Thus the possible orders at $m,-m$ are $(1,-1),(0,0),(-1,1)$. Since $L(0)=-1$, this determines $L=-R_\epsilon$. The zero vector would give $A=0$, impossible. Solving for $s$ gives the stated list.
+
+Conversely $|R_\epsilon(t)|=1$, and the nonconstant $R_\epsilon$ cannot take the value $1$ at the transcendental $t$. Hence the given $s$ is real. The function $(1-R_\epsilon(X))/(2X)$ is regular at zero, has only simple poles at the allowed points and evaluates to $1/(t+s)$. Its coefficients are rational. In fact it vanishes at infinity, so every value in the list is realized using only a rational linear combination of the original exponents. Distinct vectors give distinct divisors and distinct values at $t$. If $s$ itself is algebraic, $L(t)=(t-s)/(t+s)$ also lifts to a rational-function identity. The case $s=0$ would give $L=1$. Otherwise its only pole and zero are at $-s$ and $s$, forcing $s=\pm m$ in the list.
+
+For $S=\{1\}$ this leaves just the original branch and its conjugate. For $S=\{1,2\}$ the two positive signs yield $s=(t^2+2)/3$ and the exact identity
+\[
+ Z_{(t^2+2)/3}=(Z_1/Z_2)^3 .
+\]
+Its exponent is exactly $3(z_1-z_2)$ by partial fractions. It adds no rationally independent input, as required for a counterexample.
+
+**Can changing the parameter produce the needed involution?** In the first test $A$ would fix $y$ and send $x$ to $y^2/x$. Even a *complex* shift cannot realize that pair at $m=1$. More generally let $m\in S$ and suppose $e^{P/(t-s)}=Z_{-m}$ and $e^{P/(t+s)}=Z_{-m}^2/Z_m$ with both denominators nonzero. For even integers $a,b$ this requires
+\[
+ \frac1{t-s}=\frac1{t-m}+b,\qquad
+ \frac1{t+s}=\frac2{t-m}-\frac1{t+m}+a.
+\]
+Eliminating $s$ in the first equation makes the left side of the second the value at $t$ of
+\[
+ \frac{1+b(X-m)}{2X(1+b(X-m))-(X-m)} .
+\]
+By transcendence this must be an identity in $X$. The limit at infinity forces $a=0$. If $b\ne0$ the respective leading terms are $1/(2X)$ and $1/X$, which disagree. If $b=0$ the first equation gives $s=m$, and $1/(X+m)=2/(X-m)-1/(X+m)$ is false for $m\ne0$. Thus this particular attempt to construct the involution by moving the reciprocal parameter fails. Whether the corresponding ordinary field involution exists at $Z_1$ remains open.
