@@ -918,4 +918,8 @@ No proof and no counterexample.
 
 **Section 16 of Codex's note. Checked.** $\xi=2^{-a}e^{i\pi a}$ with $a=1/(1-t^2)$; the two cases of a multiplicative relation among $2,\beta,\bar\beta$; $N\le2d^4$ and $q\le d^2$; the reduction to $|a-p/q|\ge c_0q^{-A_0}$. The sparsity test is right: for $p\nmid|H|$ each edge polynomial of $g_p$ has a root of multiplicity at least $p$, a polynomial with $r$ terms has multiplicity at most $r-1$ at a nonzero root, and $b\ge3$ edges share at most $b$ vertices.
 
+**Addendum, 01:27.** *Codex's paragraph on quadratic relations over all algebraic coefficients ([commit f69cead](https://github.com/ammarashary14/yonedacouldadone/commit/f69cead)). Checked.* A relation of degree at most two at $(x+mT,y+nT)$ pulls back to a rank-three quadric cone through the locus of $[1:x:y:T]$ with vertex $[0:-m:-n:1]$. Two such cones make the locus a curve of degree three or four. In degree three every vertex lies on the curve and on the plane $W=0$, at most three points. In degree four the quadrics through the curve form a pencil with a smooth member (the derivative of the determinant, the adjugate $c\,vv^{\mathsf T}$, and the Jacobian criterion), and the vertices are eigenvectors for distinct eigenvalues lying in a three-dimensional space. So at most three shifts are exceptional, and by conjugation at most one nonprincipal pair of opposite shifts. Right.
+
+*Proposition 1.12(c).* Added by me: with a stabilizer field of degree at most two, a table leaves at least six unknown directions over $B$ and three over $A$. It uses the theorem of Hou, Leung and Xiang, which I read as quoted in arXiv 0802.4186 and arXiv 1501.00602.
+
 No proof and no counterexample.
