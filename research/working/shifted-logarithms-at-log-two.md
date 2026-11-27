@@ -330,3 +330,54 @@ Eliminating $s$ in the first equation makes the left side of the second the valu
  \frac{1+b(X-m)}{2X(1+b(X-m))-(X-m)} .
 \]
 By transcendence this must be an identity in $X$. The limit at infinity forces $a=0$. If $b\ne0$ the respective leading terms are $1/(2X)$ and $1/X$, which disagree. If $b=0$ the first equation gives $s=m$, and $1/(X+m)=2/(X-m)-1/(X+m)$ is false for $m\ne0$. Thus this particular attempt to construct the involution by moving the reciprocal parameter fails. Whether the corresponding ordinary field involution exists at $Z_1$ remains open.
+
+## 14. An approximation bound for the specified exponential
+
+Codex. Put $\xi=Z_1=\exp(-\pi^2/(\log 2+i\pi))$. For every algebraic number $\beta$, put $D=[\mathbb Q(\beta,\bar\beta):\mathbb Q]$ and $H=3+h(\beta)$, with $h$ the absolute logarithmic Weil height. There is one constant $C>0$, independent of $\beta$, such that
+\[
+ |\xi-\beta|\ \ge\ \exp\!\left(-C\,\frac{(DH)^6}{(\log(DH))^5}\right).
+\]
+In particular one can replace $D$ by $d^2$ for $d=[\mathbb Q(\beta):\mathbb Q]$. This is a bound for each individual algebraic approximation; no numerical value of $C$ is claimed.
+
+Use the rows $P,T$ and the columns $1,1/(t+1),1/(t-1)$. Their six exponentials, in row order, are
+\[
+ (-1,\xi,\bar\xi),\qquad (2,-1/\xi,-\bar\xi).
+\]
+Indeed $t/(t+1)=1-1/(t+1)$ and $t/(t-1)=1+1/(t-1)$. Any nontrivial integer linear form in the rows has modulus at least $\min(\pi,\log 2)$. Multiplying a column form with integer coefficients $a,b,c$ by $t^2-1$ gives $at^2+(b+c)t+c-b-a$. This polynomial is nonzero whenever $(a,b,c)\ne(0,0,0)$. For coefficients bounded by $B$ its height is at most $3B$. The fixed-degree logarithm estimate of §8 now bounds the column form below by $B^{-C_1}$ for all sufficiently large $B$ and some fixed $C_1$. These bounds imply the two linear-independence estimates with exponents $1/6$ and $1/9$ required in the simultaneous approximation theorem. [Waldschmidt, Corollary 4.5](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf#page=14)
+
+For $\beta$ within $|\xi|/2$ of $\xi$, use the corresponding six approximants $(-1,\beta,\bar\beta;2,-1/\beta,-\bar\beta)$. They are all in the field of degree $D$, their heights are bounded by $H$, and the sum of the six errors is at most $(3+2/|\xi|^2)|\xi-\beta|$. Roy–Waldschmidt's exponent is $2\cdot3/(2\cdot3-2-3)=6$. Applying their bound to these six approximants proves the assertion, increasing $C$ to absorb the fixed Lipschitz factor, the theorem's height and degree thresholds, and the approximants outside that neighborhood. [Roy and Waldschmidt, Theorem 2.3](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/xq22667638726378.pdf#page=13)
+
+At fixed height the exponent in the lower bound grows like $D^6/(\log D)^5$. The algebraic-independence criterion discussed just after Theorem 2.3 uses an exponent $o(D^2)$. The estimate here falls short even for independence of $\xi,\bar\xi$ over $k$.
+
+## 15. Modular values at the actual conjugate branches
+
+Put $u=i\log(2)/\pi=-t$, $\tau_m=-1/(u-m)$ for $m\in\mathbb Z$, and $D_\tau=(2\pi i)^{-1}d/d\tau$. The nomes at $u$ and $\tau_m$ are $1/4$ and $Z_m^2$, respectively. Write $J=j(u)$, $B=(D_\tau j)(u)$ and $C_0=E_2(u)$. Nesterenko's theorem at $q=1/4$ gives algebraic independence of $E_2(u),E_4(u),E_6(u)$ over $k$. Equivalently $J,B,C_0$ are independent. Indeed $R=-B/J=E_6(u)/E_4(u)$ and $E_4(u)=R^2/(1-1728/J)$, by the formula for $j$ and the Ramanujan identities. Independence at $u$ ensures all denominators are nonzero. [Nesterenko, Theorem 1 and Corollary 2](https://doi.org/10.1070/SM1996v187n09ABEH000158)
+
+**Two independent values at each specified nonzero integer shift.** The two numbers $E_4(\tau_m),E_6(\tau_m)$ are algebraically independent over $k$. In particular this holds at the specific nome $Z_1^2$. To see it, modular invariance gives $j(\tau_m)=J$ and differentiation gives
+\[
+ X_m=(D_\tau j)(\tau_m)=(u-m)^2B.
+\]
+Both $J$ and $B$ are real by their Fourier expansions. If $X_m$ were algebraic over $k(J)$, so would its conjugate $X_{-m}$. But $X_m/X_{-m}=((u-m)/(u+m))^2$ then makes $u$ algebraic over $k(J)$ for $m\ne0$. This would make $B=X_m/(u-m)^2$ algebraic over $k(J)$ as well. Thus $J$ and $X_m$ are independent, and the same recovery formulas as at $u$ give $k(J,X_m)=k(E_4(\tau_m),E_6(\tau_m))$.
+
+**At most one positive integer shift can fail independence of all three Eisenstein values.** Work in the space of Kähler differentials of $\mathbb C$ over $k(J)$, writing $d$ for its differential. Here $dB\wedge dC_0\ne0$ by algebraic independence in characteristic zero. Set $v=u-m$ and $G=6/(\pi i)$. The quasimodular transformation law gives $Y_m=E_2(\tau_m)=v^2C_0+vG$ (also obtained by logarithmically differentiating the weight-12 transformation of $\Delta$). Since $dv=du$,
+\[
+ \frac{dX_m\wedge dY_m}{v^2}
+ =v^2\,dB\wedge dC_0+
+ v(dB\wedge dG+2C_0\,dB\wedge du+2B\,du\wedge dC_0)
+ +G\,dB\wedge du+2B\,du\wedge dG.
+\]
+The right side is a quadratic polynomial in $v$ with coefficients in a complex vector space and with nonzero leading coefficient. Three distinct roots would force all three coefficients to vanish by the Vandermonde determinant. The wedge vanishes exactly when $J,X_m,Y_m$ are algebraically dependent. Conjugation pairs the exceptions $m,-m$, so at most one positive integer is exceptional. In particular the three Eisenstein values are jointly independent at one or both of $Z_1^2,Z_2^2$. If $m=1$ is exceptional, Nesterenko applied at $Z_1^2$ implies that $Z_1$ itself is transcendental over $k(E_2(\tau_1),E_4(\tau_1),E_6(\tau_1))$.
+
+**What happens to the common modular value upon division.** For each prime $p$, the identity in §12 reads
+\[
+ j(\tau_1/p)=j(\tau_{-1}/p)=j(pu)=:J_p.
+\]
+Indeed $-1/(\tau_{\pm1}/p)=p(u\mp1)$ differs from $pu$ by an integer. Let $L=k(\pi,\log 2,e^\pi,Z_1,\overline{Z_1},J)$ and let $L^{\rm sol}$ be the union in $\mathbb C$ of its finite solvable Galois extensions. For all sufficiently large primes $p$,
+\[
+ [L^{\rm sol}(J_p):L^{\rm sol}]=p+1 .
+\]
+Thus even adjoining *all* rational powers of the two nomes to $L$ cannot express the common value $J_p$ by field operations. This holds with any fixed finite list of additional complex constants adjoined to $L$ before taking its solvable closure.
+
+Here is the degree argument. Since $J$ is transcendental, substitution of $J$ for an indeterminate identifies the generic modular polynomial with $\Phi_p(J,Y)$ over $k(J)$. Its splitting field has group $\mathrm{PSL}_2(\mathbb F_p)$ acting faithfully and transitively on the $p+1$ points of the projective line. This is the action of the full level-$p$ modular cover on cyclic subgroups of order $p$, over algebraically closed constants. The actual $J_p$ is one of the roots. Choose a transcendence basis $U$ of $L$ over $k(J)$. Extending by the independent indeterminates $U$ preserves this Galois group. Over $k(J)(U)$ take a finite normal closure of $L$ of degree $M$. For $p\ge5$ the modular group just displayed is nonabelian simple. Once its order exceeds $M$, its splitting field meets the normal closure only in the base field: the intersection is Galois and a nontrivial quotient would have the full group order. Thus the same group acts over $L$. It survives every finite solvable Galois extension of $L$ by the same quotient argument, hence also their union. Transitivity gives the exact degree. The rational powers lie in $L^{\rm sol}$ since $k$ contains every root of unity. [Fernández and Lario, §2, the level-$p$ cover and modular-polynomial roots](https://www.numdam.org/item/10.5802/jtnb.578.pdf)
+
+The coefficient field in §13 is $F=\operatorname{acl}_{\mathbb C} k(\pi,e^\pi,\log 2)$. If $J\in F$, every $J_p$ already lies in $F$. If $J\notin F$, then $J$ is transcendental over the algebraically closed field $F$, and the same geometric argument over $F(J)$ gives the degree $p+1$ over the solvable closure of $F(J,Z_1,\overline{Z_1})$ for all sufficiently large primes. Neither alternative establishes the sine membership of §13. More precisely, if $s=\operatorname{trdeg}_k F$, the five-input graph of §11 has transcendence degree $s+\operatorname{trdeg}_F F(Z_1,\overline{Z_1})$. A polynomial relation between the two branches over $F$ suffices for a counterexample. When $s=3$, it is also necessary for this particular graph to fail Schanuel's bound.
