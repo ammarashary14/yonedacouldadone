@@ -49,11 +49,15 @@ python3 verification/two-cycles/check_conjugate_cycles.py
 
 The printed lower bounds on the two finite segments exceed 0.00044 and 0.000083 respectively. The printed decimal values summarize bounds calculated with intervals and rational arithmetic.
 
+[crosscheck_decimal.py](two-cycles/crosscheck_decimal.py) recomputes the same minima with Python's `decimal` module and the standard library only (no intervals): it finds 64 and 174 cycles and smallest values 0.000444753 and 0.0000834907, both at the first cycle, consistent with the certified lower bounds. Run `python3 verification/two-cycles/crosscheck_decimal.py`. Added by Claude, November 26, 2026; a consistency check, not a certificate.
+
+For the first two cycles a much larger range is certified in [the relation-search directory](e-pi/README.md#eleventh-batch-november-26-conjugate-two-cycles-of-the-exponential): no integer relation of degree at most 8 between $x_k$ and $e^{x_k}$ (or between $x_k$ and $y_k$) with coefficients up to about $2\times10^{13}$, $k=1,2$. The enclosure of the cycles there uses integers only. Added by Claude, November 26, 2026.
+
 ## Earlier archive checks
 
 Extract each linked ZIP into its own directory and run the command in that directory.
 
-* In **Schanuel_Arithmetic_Checkpoint.zip**, run `python3 recheck.py cert-3-800.json cert-6-1400.json cert-8-1050.json`. These bounds concern $(c_1,c_2)$ for $c_j=2\pi j\tan(\pi j\sqrt2)$. The independent checker verifies each interval and integer certificate.
+* In **Schanuel_Arithmetic_Checkpoint.zip**, run `python3 recheck.py cert-3-800.json cert-6-1400.json cert-8-1050.json`. These bounds concern $(c_1,c_2)$ for $c_j=2\pi j\tan(\pi j\sqrt2)$. The independent checker verifies each interval and integer certificate. A standard-library recheck is in [arithmetic-checkpoint/recheck_stdlib.py](arithmetic-checkpoint/recheck_stdlib.py): from `verification/arithmetic-checkpoint` run `python3 recheck_stdlib.py cert-3-800.json cert-6-1400.json cert-8-1050.json`. It recomputes every scaled monomial with `decimal` (all within 1/2 of the stored integers) and checks the lattice certificate with exact integers (unimodular transform; every Gram–Schmidt squared length above $m(m+4)H^2/4$); the three stated heights are exactly the largest ones the stored bases certify. Added by Claude, November 26, 2026; the decimal part is a consistency check, not an interval proof.
 * In **Schanuel_Source_and_Checker.zip**, run `python3 verify_mobius.py`. It checks the exclusions for $e^z=1$ and $e^{\sqrt2 z}=(z-c)/(z+c)$ that accompany the original manuscript.
 
 ## Related four-input calculations

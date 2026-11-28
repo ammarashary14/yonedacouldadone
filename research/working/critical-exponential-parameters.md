@@ -1,0 +1,21 @@
+# Which algebraic parameters can give these critical zeros?
+
+Put $k=\overline{\mathbb Q}$ and let $E$ be the $k$-linear span of $1$ and all logarithms of nonzero algebraic numbers. Put $A=\{a\in k:e^a\in E\}$. For each nonzero algebraic $h$, at most two algebraic $a$ satisfy $a,a+h\in A$.
+
+Indeed Roy's strong six-exponentials theorem gives $\dim_k(E\cap w^{-1} E)\le2$ whenever $w\notin k$. Otherwise use rows $1,w$ and three independent members of the intersection as columns. Apply this with $w=e^h$, transcendental by Hermite–Lindemann. For each eligible $a$, $e^a$ lies in the intersection. Distinct such $e^a$ are linearly independent over $k$ by Lindemann–Weierstrass. Sources: [Waldschmidt's survey on Roy's strong form, p. 5](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LegacyRamanujan2013Text.pdf#page=5) and [transcendence course notes, §4](https://pub.math.leidenuniv.nl/~evertsejh/dio14-4.pdf).
+
+In particular any arithmetic progression of length $N$ and nonzero algebraic step contains at most $(1+\sqrt{1+16(N-1)})/2$ members of $A$. If it contains $m$ of them, their $\binom m2$ positive index differences run over $N-1$ possibilities, each used at most twice. The bound also applies to $\{a\in k:\exp(e^a)\text{ is algebraic}\}$.
+
+At a purely imaginary nonzero algebraic $h$, the two named values $\exp(e^h)$ and $\exp(e^{2h})$ cannot both be algebraic. If $h,2h\in A$ then $\bar h=-h\in A$ as well since $E$ is conjugation stable, and $0\in A$. The three pairs $(-h,0),(0,h),(h,2h)$ violate the two-pair bound.
+
+These statements apply directly to critical values with nonconstant logarithm arguments. For each nonzero algebraic $a$, on the branch with $\log(e^a)=a$ take
+$$
+ F(t)=L+tQ'(t)(\log t-a)-Q(t),
+$$
+where $Q\in k[t]$ is nonconstant and $L\in E$ is expressed as a constant linear combination of logarithms of algebraic numbers and algebraic constants. Since $F'(t)=(tQ'(t))'(\log t-a)$ and $(tQ')'$ is a nonzero polynomial over $k$, the only $k$-generic critical argument on any branch is $t=e^a$. It is nondegenerate and has value $L-Q(e^a)$. For $Q(t)=t$ the parameter set allowing a generic critical zero as $L$ varies is exactly $A$ (apart from $a=0$, which is excluded). For any $a\ne0$ the space of polynomials of degree at most $d$ satisfying $Q(e^a)\in E$ has dimension at most $\min(d+1,\lfloor(d+4)/2\rfloor)$. Let $t_0=e^a$, which is transcendental, and put $W=E\cap k[t_0]_{\le d}$. The intersection of $W$ and $t_0 W$ has dimension at most two by Roy. Their sum lies in the $(d+2)$-dimensional space of polynomials of degree at most $d+1$. This proves the assertion. These uniform restrictions leave open whether a particular real parameter, for instance $a=1$, can occur.
+
+## Two named cases with ordinary unshifted logarithms
+
+Let $X=\log A_0,\ Y=\log B_0$ be real logarithms of multiplicatively independent positive algebraic bases, $r=Y/X$ and $Z=\exp(Y^2/X)$. Then $X,r$ are transcendental by Hermite–Lindemann and Gel'fond–Schneider, respectively. Theorem 13(4) in [Waldschmidt's survey, printed p. 147](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf#page=5) applies to the two lists $(1,r)$ and $(X,Y)$. The first row of exponentials consists of the algebraic $A_0,B_0$. The theorem therefore gives $\operatorname{td}_k k(X,Y,Z)\ge2$.
+
+For every rational plane $H$ in $V=X\langle 1,r,r^2\rangle_{\mathbb Q}$ apart from $\langle X,Y\rangle_{\mathbb Q}$, the closure of the graph field of $H$ is $\operatorname{acl}_{\mathbb C} k(X,Y,Z)$. Two basis inputs $Xf(r),Xg(r)$ recover $r$ up to algebraicity via the nonconstant rational function $f/g$, and then recover $X,Y$. A vector in $H$ with nonzero coefficient on $Xr^2$ recovers $Z$ up to algebraicity by taking its exponential and removing rational powers of the two algebraic bases. The reverse inclusion follows by the same rational rescaling. This proves Schanuel's rank-two inequality for all these planes, including both $\langle X,Y^2/X\rangle_{\mathbb Q}$ and $\langle Y,Y^2/X\rangle_{\mathbb Q}$. It leaves open $\langle X,Y\rangle_{\mathbb Q}$ and the assertion that $Z$ is transcendental over $k(X,Y)$. The six-exponentials theorem on $(1,r)$ and $(X/r,X,Xr)$ additionally shows that $e^{X^2/Y}$ and $e^{Y^2/X}$ cannot both be algebraic.

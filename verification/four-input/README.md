@@ -29,3 +29,12 @@ Form a lattice basis with one row per monomial. Each row consists of its row of 
 The transformation supplied with the certificate gives another basis for the same lattice. The verifier checks its integer determinant is 1 or -1. For the transformed basis, let D_j denote the determinant of the Gram matrix of the first j rows, and put D_0=1. The squared norm of the jth orthogonalized row is D_j/D_(j-1). Given a nonzero lattice vector, take the last nonzero coefficient in its expression in the transformed basis and project perpendicular to the preceding rows. This gives the lower bound min_j D_j/D_(j-1) for the squared length of any nonzero lattice vector. The verifier computes these positive determinants and compares the upper and lower bounds with exact integer arithmetic.
 
 The conclusion is limited to the two stated bounds. The unrestricted transcendence degree of this fixed tuple is unresolved.
+
+## Independent cross-check without MPFI
+
+`crosscheck_decimal.py` recomputes the monomials with Python's `decimal` module at 760 digits (Gauss–Legendre for pi, Newton for the cube root, Taylor series for sine and cosine, library exponential) and compares them with the stored integers. The degree is read off the monomial count:
+
+    python3 crosscheck_decimal.py cubic2048.rounded
+    python3 crosscheck_decimal.py certificates/degree4-1632.rounded
+
+For all five stored files every integer is within 1/2 of the recomputed value (largest distances 0.490629 for `cubic2048`, 0.481277 for `degree2-2048`, 0.490927 for `degree3-1024`, 0.497451 for `degree4-1632`, 0.499585 for `degree5-1024`), and `verify.py` reproduces the five certified heights in the table of the main verification page. This is a consistency check by a second method, not an interval proof; the rigorous enclosure is the MPFI calculation above. Added by Claude, November 26, 2026.
